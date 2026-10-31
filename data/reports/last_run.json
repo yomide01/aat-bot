@@ -1,34 +1,34 @@
 {
-  "niche": "funny_moments",
-  "subniche_label": "Pure Comedy & Contagious Laughter",
-  "seed_topic": "Ranking Clips That Made The Cameraman Lose It",
+  "niche": "crazy_moments",
+  "subniche_label": "Crazy Stunts & Adrenaline Moments",
+  "seed_topic": "Ranking Crazy Moments With Zero Fear",
   "analytics_overview": {
     "subscribers": 4,
-    "total_views": 6519,
-    "total_videos": 4,
+    "total_views": 8019,
+    "total_videos": 3,
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 2528,
-        "watch_minutes": 506,
-        "share_pct": 88.3
+        "views": 4639,
+        "watch_minutes": 1056,
+        "share_pct": 90.9
       },
       {
         "source": "YT_SEARCH",
-        "views": 288,
-        "watch_minutes": 33,
-        "share_pct": 10.1
+        "views": 397,
+        "watch_minutes": 56,
+        "share_pct": 7.8
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 28,
-        "watch_minutes": 4,
-        "share_pct": 1.0
+        "views": 38,
+        "watch_minutes": 6,
+        "share_pct": 0.7
       },
       {
         "source": "YT_CHANNEL",
-        "views": 15,
-        "watch_minutes": 2,
+        "views": 23,
+        "watch_minutes": 4,
         "share_pct": 0.5
       },
       {
@@ -41,108 +41,92 @@
         "source": "SUBSCRIBER",
         "views": 2,
         "watch_minutes": 0,
-        "share_pct": 0.1
+        "share_pct": 0.0
+      },
+      {
+        "source": "NOTIFICATION",
+        "views": 1,
+        "watch_minutes": 0,
+        "share_pct": 0.0
       }
     ],
     "top_countries": [
       {
         "country": "US",
-        "views": 1839,
-        "watch_minutes": 329,
-        "avg_view_pct": 49.5,
-        "share_pct": 84.2
+        "views": 2845,
+        "watch_minutes": 604,
+        "avg_view_pct": 47.1,
+        "share_pct": 76.9
       },
       {
         "country": "ID",
-        "views": 105,
-        "watch_minutes": 18,
-        "avg_view_pct": 55.2,
-        "share_pct": 4.8
-      },
-      {
-        "country": "GB",
-        "views": 67,
-        "watch_minutes": 16,
-        "avg_view_pct": 47.8,
-        "share_pct": 3.1
-      },
-      {
-        "country": "NG",
-        "views": 47,
-        "watch_minutes": 7,
-        "avg_view_pct": 52.8,
-        "share_pct": 2.2
+        "views": 248,
+        "watch_minutes": 57,
+        "avg_view_pct": 49.4,
+        "share_pct": 6.7
       },
       {
         "country": "IN",
-        "views": 46,
-        "watch_minutes": 4,
-        "avg_view_pct": 33.1,
-        "share_pct": 2.1
+        "views": 155,
+        "watch_minutes": 33,
+        "avg_view_pct": 47.5,
+        "share_pct": 4.2
       },
       {
         "country": "BR",
-        "views": 32,
-        "watch_minutes": 8,
-        "avg_view_pct": 48.5,
-        "share_pct": 1.5
+        "views": 112,
+        "watch_minutes": 26,
+        "avg_view_pct": 46.1,
+        "share_pct": 3.0
       },
       {
-        "country": "TR",
-        "views": 24,
-        "watch_minutes": 3,
-        "avg_view_pct": 29.7,
-        "share_pct": 1.1
+        "country": "PH",
+        "views": 109,
+        "watch_minutes": 26,
+        "avg_view_pct": 42.0,
+        "share_pct": 2.9
+      },
+      {
+        "country": "GB",
+        "views": 102,
+        "watch_minutes": 24,
+        "avg_view_pct": 44.4,
+        "share_pct": 2.8
+      },
+      {
+        "country": "MX",
+        "views": 69,
+        "watch_minutes": 16,
+        "avg_view_pct": 37.7,
+        "share_pct": 1.9
       },
       {
         "country": "AU",
-        "views": 23,
-        "watch_minutes": 6,
-        "avg_view_pct": 46.6,
-        "share_pct": 1.1
+        "views": 59,
+        "watch_minutes": 15,
+        "avg_view_pct": 43.9,
+        "share_pct": 1.6
       }
     ],
-    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 3,323 views)",
+    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,401 views)",
     "published_videos": [
-      {
-        "id": "NXIdavVuL4g",
-        "title": "Ranking Epic Fails That Defy All Logic #Shorts",
-        "published_wat": "2026-10-30 19:01 WAT",
-        "hour_wat": 19,
-        "day_of_week": "Friday",
-        "age_hours": 1.9,
-        "duration_sec": 49,
-        "views": 1,
-        "velocity_vph": 0.5,
-        "likes": 0,
-        "like_rate_pct": 0.0,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 0.0,
-        "avg_view_pct": 0.0,
-        "watch_minutes": 0,
-        "shares": 0,
-        "subs_gained": 0,
-        "algo_tier": "WARMING_UP (Early Seed Testing)",
-        "url": "https://www.youtube.com/shorts/NXIdavVuL4g"
-      },
       {
         "id": "lYsvH9X9tgI",
         "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
         "published_wat": "2026-10-29 23:50 WAT",
         "hour_wat": 23,
         "day_of_week": "Thursday",
-        "age_hours": 21.1,
+        "age_hours": 44.5,
         "duration_sec": 57,
-        "views": 1888,
-        "velocity_vph": 89.5,
-        "likes": 37,
-        "like_rate_pct": 1.96,
+        "views": 2295,
+        "velocity_vph": 51.6,
+        "likes": 41,
+        "like_rate_pct": 1.79,
         "comments": 0,
         "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 0.0,
-        "avg_view_pct": 0.0,
-        "watch_minutes": 0,
+        "avg_view_duration_sec": 26.0,
+        "avg_view_pct": 46.6,
+        "watch_minutes": 369,
         "shares": 0,
         "subs_gained": 0,
         "algo_tier": "BREAKOUT_SEED (High Algorithmic Push)",
@@ -154,17 +138,17 @@
         "published_wat": "2026-10-28 19:15 WAT",
         "hour_wat": 19,
         "day_of_week": "Wednesday",
-        "age_hours": 49.7,
+        "age_hours": 73.1,
         "duration_sec": 52,
-        "views": 3323,
-        "velocity_vph": 66.9,
-        "likes": 30,
-        "like_rate_pct": 0.9,
+        "views": 4401,
+        "velocity_vph": 61.1,
+        "likes": 37,
+        "like_rate_pct": 0.84,
         "comments": 0,
         "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 26.0,
-        "avg_view_pct": 50.6,
-        "watch_minutes": 413,
+        "avg_view_duration_sec": 24.0,
+        "avg_view_pct": 46.5,
+        "watch_minutes": 619,
         "shares": 0,
         "subs_gained": 2,
         "algo_tier": "BREAKOUT_SEED (High Algorithmic Push)",
@@ -176,17 +160,17 @@
         "published_wat": "2026-10-27 21:08 WAT",
         "hour_wat": 21,
         "day_of_week": "Tuesday",
-        "age_hours": 71.8,
+        "age_hours": 95.2,
         "duration_sec": 22,
-        "views": 1307,
-        "velocity_vph": 18.2,
+        "views": 1323,
+        "velocity_vph": 18.4,
         "likes": 21,
-        "like_rate_pct": 1.61,
+        "like_rate_pct": 1.59,
         "comments": 0,
         "comment_rate_pct": 0.0,
         "avg_view_duration_sec": 15.0,
-        "avg_view_pct": 72.6,
-        "watch_minutes": 111,
+        "avg_view_pct": 72.7,
+        "watch_minutes": 115,
         "shares": 1,
         "subs_gained": 0,
         "algo_tier": "HEALTHY_SEED (Strong Test Pool)",
@@ -195,163 +179,178 @@
     ]
   },
   "strategy": {
-    "shadowban_or_seed_status": "No shadowban present. Channel is in an active algorithmic seed state with 88.3% Shorts Feed traffic and multiple videos reaching 1.3k\u20133.3k views. Seed testing takes between 2 to 6 hours to initiate on new uploads.",
+    "shadowban_or_seed_status": "The channel is in a healthy, active algorithmic seed phase. With 90.9% of traffic coming directly from the Shorts Feed (4,639 feed views) and zero shadowban indicators, YouTube's system is actively allocating test buckets. The system favors videos that achieve >24 seconds of absolute Average View Duration (AVD), pushing 50s+ videos into BREAKOUT_SEED tier while capping shorter 22s clips in lower tiers due to lower total watch duration.",
     "per_video_autopsy": [
       {
-        "title": "Ranking Epic Fails That Defy All Logic #Shorts",
-        "metrics": "1 view | 0 likes | 49s runtime | Uploaded 19:01 WAT",
-        "verdict": "Too early in the seed lifecycle (only 1.9h live). Algorithm is still indexing topic tags and queuing the initial test cohort."
-      },
-      {
         "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
-        "metrics": "1,888 views | 89.5 v/hr | 1.96% like ratio | 57s runtime | Uploaded 23:50 WAT",
-        "verdict": "Strong current momentum. Late-night WAT upload hit morning feeds in Asian markets and US overnight traffic, driving solid engagement."
+        "metrics": "57s runtime | 2,295 views | 51.6 v/hr | 1.79% Like Ratio | 0 Comments | AVD 26.0s (46.6% AVP)",
+        "verdict": "Strong performance driven by high absolute watch time (26s). Despite the tired parenthetical gimmick, the long duration allowed viewers to stay engaged through multiple clip transitions, keeping velocity above 50 v/hr."
       },
       {
         "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
-        "metrics": "3,323 views | 66.9 v/hr | 0.90% like ratio | 52s runtime | 26.0s AVD (50.6% AVP)",
-        "verdict": "Best overall view count. A strong 26-second total watch duration and ideal 19:15 WAT release time aligned with peak US audience hours."
+        "metrics": "52s runtime | 4,401 views | 61.1 v/hr | 0.84% Like Ratio | 0 Comments | AVD 24.0s (46.5% AVP)",
+        "verdict": "Best historical performer on the channel. High visual curiosity ('Look Like CGI') paired with a prime WAT upload window created maximum momentum. Low like ratio (0.84%) signals high view-through interest but weak emotional resonance."
       },
       {
         "title": "Ranking The Funniest Cameraman Laughs (Wait For #1!) #Shorts",
-        "metrics": "1,307 views | 18.2 v/hr | 1.61% like ratio | 22s runtime | 15.0s AVD (72.6% AVP)",
-        "verdict": "High retention percentage (72.6%) due to short 22s length, but total watch duration (15s) was too short for a major breakout."
+        "metrics": "22s runtime | 1,323 views | 18.4 v/hr | 1.59% Like Ratio | 0 Comments | AVD 15.0s (72.7% AVP)",
+        "verdict": "Stalled in HEALTHY_SEED. High percentage retention (72.7%) wasn't enough to trigger algorithmic breakout because total watch duration was only 15 seconds. Proves that YouTube prioritizes total raw watch time over percentage completion."
       }
     ],
-    "viral_vs_stalled_reason": "Outperformers combine total watch time exceeding 25 seconds with uploads timed between 19:00 and 20:00 WAT. Shorter or off-peak videos stall out because lower raw watch seconds give the algorithm less incentive to push outside initial test pools.",
-    "engagement_diagnosis": "0 total comments across 6.5k views indicates passive viewer consumption. Title gimmicks like '(Wait For #1!)' are being ignored. Audience conversion requires a genuine, specific question anchored directly to a clip's outcome rather than repetitive parentheticals.",
-    "peak_timing_insight": "19:00 - 20:00 WAT directly hits 14:00 - 15:00 EST in North America (our 84.2% US base), capturing prime afternoon viewing hours before falling off into late night.",
-    "ranking_tactic": "Structure clips by escalation of visual scale rather than numerical arbitrary quality. Lead with an immediate, high-velocity motion event on Clip 5, build momentum through increasing chaos, and end on a clean, unresolved visual cliffhanger.",
-    "editing_pacing_sec": 9.5,
-    "packaging_directive": "Drop all repetitive parenthetical formulas, 'Ranking The...' titles, and clickbait prompts. Use concise, grounded observation titles such as: '5 Times Physics Broke In Broad Daylight #Shorts'.",
-    "like_rate_pct": 1.35,
+    "viral_vs_stalled_reason": "The divide between our 4k+ view breakout and 1.3k stalled video comes down to Total Watch Time (AVD) over Percentage Retention (AVP). The algorithm pushed 50s+ videos because 24\u201326 seconds of raw attention signals higher session value than a 15-second view on a 22-second clip. Furthermore, uploading during US peak hours (19:15 WAT / 2:15 PM EST) matches our 76.9% US audience demographic.",
+    "engagement_diagnosis": "0 total comments across 8,000+ views indicates that viewers consume the content passively without feeling compelled to participate. Repeating generic parentheticals like '(Wait For #1!)' or '(Did #2 Rob #1?)' has worn out its welcome and created blind spots. To drive organic comments without gimmicks, we must introduce an unmentioned, striking visual element or an subtle error in clip 3 that triggers the innate viewer urge to correct or point it out.",
+    "peak_timing_insight": "19:15 WAT (West Africa Time) is our clear winning upload slot. Since 76.9% of our audience is located in the United States, 19:15 WAT maps directly to 14:15 EST / 11:15 PST\u2014capturing US users during lunch breaks and early afternoon scrolling hours.",
+    "ranking_tactic": "Abandon rigid numerical '1 to 5' rankings with forced comparison titles. Instead, structure today's 5 clips as an 'Escalation Arc'\u2014starting with a relatable, slightly absurd situation and scaling up in intensity so each clip feels visually more unbelievable than the last, naturally driving the viewer to watch the full sequence without relying on forced countdown gimmicks.",
+    "editing_pacing_sec": 9.2,
+    "packaging_directive": "Pivot from generic listicle titles to specific visual curiosity titles that state a premise directly without parenthetical tricks or 'Ranking' prefixes (e.g., '5 Clips That Feel Completely Unscripted' or 'When Skill Overpowers Pure Luck'). Keep descriptions minimalist with 2 clean hashtags to maintain focus on the visual payoff.",
+    "like_rate_pct": 1.23,
     "comment_rate_pct": 0.0,
-    "active_model": "gemini-3.6-flash"
+    "active_model": "gemini-3.5-flash"
   },
   "viral_queries": [
-    "contagious laughter funny moment",
-    "try not to laugh viral clip",
-    "unexpected funny moment caught on camera",
-    "hilarious reaction video"
+    "insane stunt caught on camera",
+    "crazy parkour jump moment",
+    "1 in a million luck caught on camera",
+    "extreme reflex save"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@peterprankster/video/7338563395706162478",
+      "url": "https://www.tiktok.com/@itsnickholiday/video/7512928449955155246",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@ladbible/video/7536160969177959682",
+      "url": "https://www.tiktok.com/@lainey_and_ben/video/7321108377583586593",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@updatingshow/video/7194543167935401259",
-      "reason": "skipped or empty after yt-dlp match_filter"
+      "url": "https://www.tiktok.com/@nancysolisss/video/7504906474150317354",
+      "reason": "rejected: viral=7.5 humor=8.0 funny=True"
     },
     {
-      "url": "https://www.tiktok.com/@theimprovguy/video/7319627649133939998",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@worthfeed099/video/7285793742857047339",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@rafael_4224/video/7566319047000788232",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@tedtoks/video/7504699744531303711",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@cringe.hq/video/7498698574465666326",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@parishilton/video/7385788671804312863",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@jaytycomedyclips/video/7165975459010710790",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@clip.das/video/7228656828790476059",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@peterprankster/video/7307786148703751466",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@areyouafanofanimalstoo/video/7669724233366342942",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@sesieunli/video/7675579296836029714",
-      "reason": "ERROR: [TikTok] 7675579296836029714: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@contagiouslaughter_/video/7377021708751916320",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@squashbucket.productions/video/7616900977978887454",
+      "url": "https://www.tiktok.com/@oswaldbillybarthomeul/video/7539991903983439117",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@imtoolie/video/7632418316467932429",
+      "url": "https://www.tiktok.com/@real.insane.videos/video/7392313917692742943",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@insaneshayne/video/7496237497878465834",
+      "reason": "rejected: proxy encode failed"
+    },
+    {
+      "url": "https://www.tiktok.com/@real.insane.videos/video/7342915388742716714",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@marlonwebb/video/7440552133335715118",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@ryancarter170/video/6939434004634471682",
+      "reason": "compilation title rejected"
+    },
+    {
+      "url": "https://www.tiktok.com/@cp24breakingnews/video/7553337620453920018",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@news.com.au/video/7628804287094672648",
+      "reason": "rejected: viral=5.0 humor=3.5 funny=False"
+    },
+    {
+      "url": "https://www.tiktok.com/@xqueenkalin/video/7621354349817613582",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@viral_classics/video/7536250702910328086",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@kayla.g21/video/7455828557701451054",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@afvofficial/video/7504393647048199470",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@moneyplane7/video/7639065500215004438",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@bakedpotatoo3/video/7681764271759445262",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@ustaadna/video/7641868216083467541",
+      "reason": "ERROR: [TikTok] 7641868216083467541: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@getlostwebsite/video/7552934071127739670",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@chris_young50/video/7680124756816858388",
+      "reason": "rejected: viral=4.2 humor=4.5 funny=False"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7312152788157648174",
+      "reason": "ERROR: [TikTok] 7312152788157648174: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@litchi_76_/video/7257229915496418586",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@guinnessworldrecords/video/7462727053243174176",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@funnymax48/video/7700592145706601750",
+      "url": "https://www.tiktok.com/@crazygames/video/7543248623811808544",
+      "reason": "rejected: compilation/news edit"
+    },
+    {
+      "url": "https://www.tiktok.com/@surprisesinlife808/video/7565850648420371742",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@extremeofficial/video/7437571123786698016",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@winchumbo/video/7429564005708057898",
       "reason": "skipped or empty after yt-dlp match_filter"
     }
   ],
   "candidates": 30,
-  "scored": 6,
+  "scored": 3,
   "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "5 Times The Cameraman Completely Lost It Laughing #Shorts",
+  "final_title": "When Pure Momentum Overpowers Gravity #Shorts",
   "segments": [
     {
-      "rank": 5,
-      "rank_label": "Desi Dance Chaos",
-      "what_happens": "A girl dances energetically on a movie set with cannons in the background while text mocks love marriage.",
-      "start_sec": 0.0,
-      "duration": 6.41,
-      "raw_duration": 6.408005
-    },
-    {
-      "rank": 4,
-      "rank_label": "Short King Quest",
-      "what_happens": "A blindfolded woman feels men's heights in a game, playfully passes over tall guys, and gleefully picks a guy who is shorter than her, causing instant contagious laughter.",
-      "start_sec": 0.0,
-      "duration": 14.91,
-      "raw_duration": 14.905011
-    },
-    {
       "rank": 3,
-      "rank_label": "INSTANT LAUGHTER",
-      "what_happens": "A man plays a funny song or snippet for his friend at a table, who immediately cracks up and buries his face in uncontrollable laughter.",
+      "rank_label": "Massive Roof Jump",
+      "what_happens": "A parkour athlete runs across a rooftop, leaps over a massive gap between buildings, and lands smoothly on gravel.",
       "start_sec": 0.0,
-      "duration": 13.3,
-      "raw_duration": 27.9035
+      "duration": 10.5,
+      "raw_duration": 10.5
     },
     {
       "rank": 2,
-      "rank_label": "The Wheezing Dog",
-      "what_happens": "A cameraman wheezes with hysterical laughter while filming their dog, who reacts with a series of bizarrely hilarious facial expressions.",
+      "rank_label": "Vertigo Ledge Grab",
+      "what_happens": "A parkour athlete leaps over a dizzying rooftop drop in Paris and catches a narrow ledge with zero fear.",
       "start_sec": 0.0,
-      "duration": 5.25,
-      "raw_duration": 5.247007
+      "duration": 9.59,
+      "raw_duration": 9.589002
     },
     {
       "rank": 1,
-      "rank_label": "The Stage Bed Fail",
-      "what_happens": "A husband testing a staged display bed while house hunting accidentally breaks it, causing the cameraman to burst into uncontrollable, contagious laughter.",
+      "rank_label": "Skyline Wall Flip",
+      "what_happens": "A woman sprints up a giant curved wall structure, launches high into the air performing a mid-air flip, and lands to celebrate with the crowd.",
       "start_sec": 0.0,
-      "duration": 17.3,
-      "raw_duration": 17.300998
+      "duration": 15.07,
+      "raw_duration": 15.069002
     }
   ]
 }

@@ -61,6 +61,10 @@ class Packaging(unittest.TestCase):
         issues = pg.claim_issues(bad, "CAMERAMAN LOSES IT", self.TOPIC, matching=1, total=5, verified=False)
         self.assertTrue(issues, "title claiming 5 cameraman clips must be flagged when only 1 clip shows it")
 
+    def test_single_everyday_word_from_the_topic_is_not_a_false_claim(self):
+        topic = "Ranking Embarrassing Moments That Hurt To Watch"
+        self.assertEqual(pg.claim_issues("The Most Embarrassing Rink Wall Slide Ever #Shorts", "CRINGE ALERT", topic, 3, 5, False), [])
+
     def test_truthful_title_passes(self):
         self.assertEqual(pg.claim_issues("A Bed Collapse And 4 More Wild Reactions #Shorts", "WILD REACTIONS", self.TOPIC, 1, 5, False), [])
 

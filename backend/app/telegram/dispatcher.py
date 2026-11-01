@@ -53,9 +53,10 @@ class TelegramHumanDispatcher:
         clips = ranked_clips or []
         total_dur = round(sum(float(c.get("duration") or 0) for c in clips), 1) if clips else 0
         qa = qa_review or {}
-        qa_score = qa.get("viral_score", 9.0)
-        qa_model = qa.get("reviewed_by_model", "Gemini 3")
-        qa_note = clean_md(str(qa.get("director_notes") or "Full setup & payoff verified"))[:85]
+        qa_ran = qa.get("qa_ran", qa.get("viral_score") is not None) and qa.get("viral_score") is not None
+        qa_model = qa.get("reviewed_by_model", "Gemini")
+        qa_note = clean_md(str(qa.get("director_notes") or ("Reviewed" if qa_ran else "QA did not run")))[:85]
+        qa_line = f"🧠 QA ({qa_model}): {qa.get('viral_score')}/10 — {qa_note}" if qa_ran else f"🧠 QA: not run — {qa_note}"
 
         rank_icons = {5: "5️⃣", 4: "4️⃣", 3: "3️⃣", 2: "2️⃣", 1: "1️⃣"}
         lineup_rows = []
@@ -77,7 +78,7 @@ class TelegramHumanDispatcher:
             f"━━━━━━━━━━━━━━━━━━\n"
             f"📌 {clean_title}\n"
             f"🏷️ {clean_niche} • 🎯 {clean_hook}{dur_badge}\n"
-            f"🧠 QA ({qa_model}): {qa_score}/10 — {qa_note}\n\n"
+            f"{qa_line}\n\n"
             f"🏆 RANKED LINEUP (#5 → #1)\n"
             f"{lineup_block}\n"
             f"━━━━━━━━━━━━━━━━━━\n"

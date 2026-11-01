@@ -8,6 +8,8 @@ import httpx
 from ..core.config import settings, DATA_DIR
 from ..core.logger import logger
 from ..sourcing.funny_scorer import MODEL_POOL, ordered_active_models, record_model_error
+from ..core.text import shorten
+from . import algorithm_playbook as ap
 
 _LAST_USED_MODEL: str = "gemini-3.8-flash"
 
@@ -50,14 +52,15 @@ class GeminiCreatorBrain:
         self.api_key = api_key
         self.model = model
 
-    def _ordered_models(self) -> List[str]:
-        return ordered_active_models()
+    def _ordered_models(self, light: bool = False, has_video: bool = False) -> List[str]:
+        return ordered_active_models(light=light, kind="video" if has_video else "text")
 
     def _call_gemini_json(
         self,
         parts: List[Dict[str, Any]],
         temperature: float = 0.35,
         timeout: float = 40.0,
+        light: bool = False,
     ) -> Dict[str, Any]:
         global _LAST_USED_MODEL
         payload = {
@@ -65,10 +68,10 @@ class GeminiCreatorBrain:
             "generationConfig": {"response_mime_type": "application/json", "temperature": temperature},
         }
         last_err = None
-        for model_name in self._ordered_models():
+        for model_name in self._ordered_models(light, has_video=any("inline_data" in p for p in parts)):
             endpoint = f"{self.BASE_URL}/{model_name}:generateContent"
             try:
-                with httpx.Client(timeout=timeout, headers={"x-goog-api-key": self.api_key}) as client:
+                with httpx.Client(timeout=httpx.Timeout(timeout, connect=10.0), headers={"x-goog-api-key": self.api_key}) as client:
                     resp = client.post(endpoint, json=payload)
                 if resp.status_code in (429, 500, 503, 404):
                     record_model_error(model_name, resp.status_code, resp.text[:600])
@@ -95,6 +98,8 @@ class GeminiCreatorBrain:
         and synthesizes a custom, non-repetitive strategy based on what the data actually shows.
         """
         recent_videos = analytics_data.get("recent_videos") or []
+        ap.annotate_relative_performance(recent_videos)  # honest labels instead of invented "algorithm tiers"
+        diag = ap.diagnose(analytics_data)
         report = analytics_data.get("report") or {}
         traffic_sources = analytics_data.get("traffic_sources") or []
         top_countries = analytics_data.get("top_countries") or []
@@ -134,51 +139,45 @@ class GeminiCreatorBrain:
         )
         past_titles_block = "\n".join(f"- {t}" for t in (used_titles or [])[:12]) or "None"
 
+        facts = "\n".join(f"- {f}" for f in diag["findings"]) + "".join(f"\n- (caveat) {c}" for c in diag["caveats"])
         prompt = (
-            "You are an intelligent, adaptive human YouTube Shorts strategist and channel director.\n"
-            "CRITICAL RULE: Do NOT give stiff, canned, or repetitive advice. Look at `Previously Used Titles` below "
-            "and NEVER repeat a title formula, parenthetical gimmick (such as repeating '(Wait For #1!)' or '(Did #2 Rob #1?)'), "
-            "or engagement trick that was already used on the recent uploads!\n\n"
-            f"=== LIVE CHANNEL TELEMETRY ===\n"
-            f"• Subscribers: {subs} (+{subs_gained} gained) | Total Live Views Across Catalog: {max(total_views, total_recent_views):,} | Published Shorts: {vid_count}\n"
-            f"• Aggregate Like-to-View Ratio: {like_rate:.2f}% ({total_recent_likes} likes / {total_recent_views:,} views)\n"
-            f"• Aggregate Comment-to-View Ratio: {comment_rate:.3f}% ({total_recent_comments} comments)\n"
-            f"• Tracked Analytics Window: AvgViewDuration={avg_view_dur}s, AvgViewPercentage={avg_view_pct:.1f}%, Shares={shares}\n"
-            f"• Traffic Source Split: {traffic_block}\n"
-            f"• Top Audience Countries & Retention: {country_block}\n"
-            f"• Best Historical Upload Window (Nigeria Time): {best_window_wat}\n\n"
-            f"=== EVERY PUBLISHED VIDEO ON THE CHANNEL ({vid_count} Total) ===\n"
-            f"{videos_block}\n\n"
-            f"=== PREVIOUSLY USED TITLES (DO NOT REPEAT THESE FORMULAS OR GIMMICKS) ===\n"
-            f"{past_titles_block}\n\n"
-            "Think from first principles about how YouTube Shorts viewers and the algorithm actually behave:\n"
-            "1. `shadowban_or_seed_status`: Analyze our real Shorts Feed %, YouTube Search %, retention %, and view velocity across all videos.\n"
-            "2. `per_video_autopsy`: Give a genuine, insightful breakdown for EVERY single published video above—comparing its runtime, upload hour in WAT, velocity (views/hr), like %, and why viewers reacted the way they did.\n"
-            "3. `viral_vs_stalled_reason`: Compare our highest-performing videos against lower-performing ones (runtime, pacing, topic appeal, and timezone alignment with our US + Nigeria audience).\n"
-            "4. `engagement_diagnosis`: Diagnose our current likes, shares, subscribers, and comments honestly, and propose a FRESH, organic human way to spark viewer conversation today (without repeating old gimmicks).\n"
-            "5. `peak_timing_insight`: Explain how our upload hours in Nigeria time (WAT) map to our real viewer countries.\n"
-            "6. `ranking_tactic`: Decide the smartest editorial arc for today's 5 clips based on what our channel hasn't done yet (e.g. building a story arc, leading with the most absurd visual detail, contrasting styles, or spotlighting a specific jaw-dropping moment).\n"
-            "7. `editing_pacing_sec`: Choose the ideal per-clip target duration (between 8.5 and 11.0 seconds) based on our retention vs. watch-time curve.\n"
-            "8. `packaging_directive`: Propose a fresh, natural human creator title & description approach for today's video that avoids every cliché already in `Previously Used Titles`.\n\n"
-            "Return strict JSON:\n"
-            "{\n"
-            "  \"shadowban_or_seed_status\": \"...\",\n"
-            "  \"per_video_autopsy\": [\n"
-            "    {\"title\": \"...\", \"metrics\": \"...\", \"verdict\": \"...\"}\n"
-            "  ],\n"
-            "  \"viral_vs_stalled_reason\": \"...\",\n"
-            "  \"engagement_diagnosis\": \"...\",\n"
-            "  \"peak_timing_insight\": \"...\",\n"
-            "  \"ranking_tactic\": \"...\",\n"
-            "  \"editing_pacing_sec\": 9.5,\n"
-            "  \"packaging_directive\": \"...\"\n"
-            "}"
+            "You are the strategist for a small YouTube Shorts COMEDY compilation channel. Be honest, plain and brief.\n\n"
+            f"{ap.PLAYBOOK}\n\n"
+            "=== FACTS COMPUTED FROM THE CHANNEL'S REAL DATA (never contradict these) ===\n"
+            f"{facts}\n\n"
+            f"=== TELEMETRY ===\n"
+            f"• Subscribers: {subs} | Total views: {max(total_views, total_recent_views):,} | Shorts: {vid_count}\n"
+            f"• Likes/views: {like_rate:.2f}% | Comments/views: {comment_rate:.3f}% | Shares: {shares}\n"
+            f"• Traffic: {traffic_block}\n"
+            f"• Audience: {country_block}\n\n"
+            f"=== EVERY PUBLISHED VIDEO ({vid_count}) ===\n{videos_block}\n\n"
+            f"=== PREVIOUSLY USED TITLES (do not reuse their formulas or gimmicks) ===\n{past_titles_block}\n\n"
+            "RULES: 1) Use ONLY the playbook and the data above. Never invent algorithm tiers, phases or view thresholds. "
+            "2) Do not claim a best upload hour or best video length from so few videos. "
+            "3) Every video must be genuinely FUNNY, whatever the sub-niche. "
+            "4) Never suggest fake errors or misleading details to bait comments; a genuine question about a real moment in the clips is fine. "
+            "5) EVERY text field is ONE plain sentence, at most 140 characters, no jargon.\n\n"
+            "Fill these fields:\n"
+            "`shadowban_or_seed_status`: is the channel still being distributed, based on the facts.\n"
+            "`per_video_autopsy`: for EVERY video, one short verdict (max 100 chars) using its real numbers.\n"
+            "`viral_vs_stalled_reason`: the most likely reason the best video beat the weakest, or say there is not enough data.\n"
+            "`engagement_diagnosis`: what the likes/comments/shares/subscribers say, plus ONE genuine way to spark reactions today.\n"
+            "`peak_timing_insight`: what can honestly be said about upload timing.\n"
+            "`ranking_tactic`: the order/arc for today's 5 clips so the funniest payoff lands where viewers are most likely still watching.\n"
+            "`editing_pacing_sec`: seconds per clip between 8.0 and 11.5.\n"
+            "`packaging_directive`: how today's title should hook in the first words while staying TRUE to the clips.\n\n"
+            "Return strict JSON with exactly these keys: shadowban_or_seed_status, per_video_autopsy (list of "
+            "{title, metrics, verdict}), viral_vs_stalled_reason, engagement_diagnosis, peak_timing_insight, "
+            "ranking_tactic, editing_pacing_sec, packaging_directive."
         )
 
         try:
             res = self._call_gemini_json([{"text": prompt}], temperature=0.4, timeout=40.0)
             pacing = max(8.0, min(float(res.get("editing_pacing_sec", 9.5)), 11.5))
             res["editing_pacing_sec"] = pacing
+            for k in ("shadowban_or_seed_status", "viral_vs_stalled_reason", "engagement_diagnosis", "peak_timing_insight",
+                      "ranking_tactic", "packaging_directive"):
+                res[k] = shorten(res.get(k, ""), 160)
             res["like_rate_pct"] = round(like_rate, 2)
             res["comment_rate_pct"] = round(comment_rate, 3)
             res["active_model"] = _LAST_USED_MODEL
@@ -195,38 +194,24 @@ class GeminiCreatorBrain:
         autopsies = [
             {
                 "title": v.get("title", ""),
-                "metrics": f"{v.get('views', 0):,} views ({v.get('velocity_vph', 0)}/hr), {v.get('likes', 0)} likes ({v.get('like_rate_pct', 0)}%), {v.get('duration_sec', 0)}s, posted {v.get('published_wat', '')}",
-                "verdict": f"{v.get('algo_tier')} — {v.get('duration_sec', 0)}s runtime with {v.get('like_rate_pct', 0)}% like conversion.",
+                "metrics": f"{int(v.get('views', 0)):,} views, {v.get('avg_view_pct') or '?'}% watched, {v.get('duration_sec', 0)}s",
+                "verdict": f"{v.get('algo_tier')}.",
             }
             for v in recent_videos
         ]
+        f = diag["findings"]
         return {
-            "shadowban_or_seed_status": (
-                f"Healthy organic distribution — {total_recent_views:,} views across {vid_count} Shorts ({traffic_block}), "
-                f"led by {country_block}."
-            ),
+            "shadowban_or_seed_status": f[0] if f else "Not enough data yet.",
             "per_video_autopsy": autopsies,
-            "viral_vs_stalled_reason": (
-                f"Full-payoff 50s+ compilations ({best_window_wat}) generated more than double the total watch minutes "
-                "of shorter 22s edits."
-            ),
-            "engagement_diagnosis": (
-                f"{total_recent_likes} likes ({like_rate:.2f}%) and {subs} subscribers show strong viewer satisfaction; "
-                "spotlighting a specific standout detail from the clips in the title and caption will invite natural viewer reactions."
-            ),
-            "peak_timing_insight": (
-                "Uploading in the late afternoon / early evening WAT window aligns Nigeria/UK evening scrolling "
-                "with daytime/afternoon US traffic."
-            ),
-            "ranking_tactic": (
-                "Order the 5 clips so each rank escalates naturally in surprise and energy, opening with immediate visual motion "
-                "and saving the most unforgettable payoff for #1."
-            ),
+            "viral_vs_stalled_reason": "Too few videos to say why one beat another; keep testing one change at a time.",
+            "engagement_diagnosis": next((x for x in f if x.startswith("Engagement")), "Engagement looks normal for the channel size."),
+            "peak_timing_insight": "Not enough videos to judge the best upload hour.",
+            "ranking_tactic": "Open on the funniest visual, escalate, and save the biggest laugh for #1.",
             "editing_pacing_sec": 9.5,
-            "packaging_directive": "Write a specific, conversational human title centered on the most memorable scene in today's clips without repeating past title suffixes.",
+            "packaging_directive": "Write a specific title that names the funniest moment shown and stays true to the clips.",
             "like_rate_pct": round(like_rate, 2),
             "comment_rate_pct": round(comment_rate, 3),
-            "active_model": _LAST_USED_MODEL,
+            "active_model": "rules (AI unavailable)",
         }
 
     def curate_and_rank_top_clips(
@@ -483,12 +468,18 @@ class GeminiCreatorBrain:
             "ok must be false if there is any issue."
         )
         try:
-            data = self._call_gemini_json([{"text": prompt}], temperature=0.0)
+            data = self._call_gemini_json([{"text": prompt}], temperature=0.0, light=True)
             issues = [str(i) for i in (data.get("issues") or []) if str(i).strip()]
             return {"ok": bool(data.get("ok", not issues)) and not issues, "issues": issues, "checked": True}
         except Exception as exc:
             logger.warning(f"Packaging fact-check unavailable: {exc}")
             return {"ok": True, "issues": [], "checked": False}
+
+    @staticmethod
+    def _qa_unavailable(why: str) -> Dict[str, Any]:
+        """Honest result when QA could not run. (It used to return a made-up 8.5/10 'approved'.)"""
+        return {"approved": None, "viral_score": None, "qa_ran": False, "missing_setup_ranks": [], "early_cut_ranks": [],
+                "boring_or_weak_ranks": [], "label_fixes": {}, "title_problems": [], "director_notes": f"QA did not run: {why}"}
 
     def review_video_with_gemini_vision(
         self,
@@ -523,19 +514,12 @@ class GeminiCreatorBrain:
         media_parts = []
         if proxy_video.exists() and 1000 < proxy_video.stat().st_size < 12 * 1024 * 1024:
             b64_vid = base64.b64encode(proxy_video.read_bytes()).decode("utf-8")
-            media_parts.append({"inline_data": {"mime_type": "video/mp4", "data": b64_vid}})
+            # video_metadata.fps: default sampling is 1 frame/second, which misses quick payoffs and reactions
+            media_parts.append({"inline_data": {"mime_type": "video/mp4", "data": b64_vid}, "video_metadata": {"fps": settings.GEMINI_QA_FPS}})
             proxy_video.unlink(missing_ok=True)
 
         if not media_parts:
-            return {
-                "approved": True,
-                "viral_score": 8.5,
-                "missing_setup_ranks": [],
-                "early_cut_ranks": [],
-                "boring_or_weak_ranks": [],
-                "label_fixes": {},
-                "director_notes": "Compiled cleanly",
-            }
+            return self._qa_unavailable("could not prepare the video for review")
 
         clips_manifest = ""
         if ranked_clips:
@@ -553,6 +537,9 @@ class GeminiCreatorBrain:
             "2. `early_cut_ranks`: Did any segment cut off TOO EARLY at the end before the viewer could see the final result/payoff/reaction?\n"
             "3. `boring_or_weak_ranks`: Did any segment feel boring, unfunny, confusing, or weak so it should be swapped out for a better reserve clip?\n"
             "4. `label_fixes`: If any rank's on-screen `Label` promises something that does not visually happen in that segment, provide a corrected 2-3 word label (e.g. `{\"1\": \"Instant Regret\"}`).\n\n"
+            "5. `title_problems`: List every claim in the title '" + expected_title + "' that is NOT true of what you actually SAW and HEARD in this video "
+            "(wrong subject, wrong count, something that never happens). Empty list if the title is truthful.\n"
+            "6. Also LISTEN: judge laughter, reactions and comedic timing from the audio, not just the picture. A segment nobody would laugh at belongs in `boring_or_weak_ranks`.\n"
             "Return strict JSON:\n"
             "{\n"
             "  \"approved\": true,\n"
@@ -561,6 +548,7 @@ class GeminiCreatorBrain:
             "  \"early_cut_ranks\": [],\n"
             "  \"boring_or_weak_ranks\": [],\n"
             "  \"label_fixes\": {},\n"
+            "  \"title_problems\": [],\n"
             "  \"director_notes\": \"Concise 1-sentence human summary of the compilation's pacing and humor\"\n"
             "}"
         )
@@ -571,6 +559,9 @@ class GeminiCreatorBrain:
                     res[key] = []
             if not isinstance(res.get("label_fixes"), dict):
                 res["label_fixes"] = {}
+            if not isinstance(res.get("title_problems"), list):
+                res["title_problems"] = []
+            res["qa_ran"] = True
             res["reviewed_by_model"] = _LAST_USED_MODEL
             logger.info(
                 f"[bold magenta]Final Director QA ({_LAST_USED_MODEL}):[/bold magenta] "
@@ -582,12 +573,4 @@ class GeminiCreatorBrain:
         except Exception as e:
             logger.warning(f"Gemini QA fallback: {e}")
 
-        return {
-            "approved": True,
-            "viral_score": 8.5,
-            "missing_setup_ranks": [],
-            "early_cut_ranks": [],
-            "boring_or_weak_ranks": [],
-            "label_fixes": {},
-            "director_notes": "Full story arcs & framing verified",
-        }
+        return self._qa_unavailable("no Gemini model answered")

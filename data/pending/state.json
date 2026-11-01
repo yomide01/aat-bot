@@ -1,5 +1,5 @@
 {
-  "status": "awaiting",
+  "status": "posting",
   "run_id": "41307383372",
   "artifact": "aat-pending",
   "topic": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
@@ -576,9 +576,9 @@
   ],
   "category_id": "23",
   "video_name": "master_youtube_shorts.mp4",
-  "tg_offset": 556777444,
+  "tg_offset": 556777445,
   "video_id": "",
   "url": "",
-  "updated": "2026-11-01 12:44:46 UTC",
-  "updated_ts": 1793537086
+  "updated": "2026-11-01 12:49:29 UTC",
+  "updated_ts": 1793537369
 }

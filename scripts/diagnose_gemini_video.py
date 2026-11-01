@@ -41,4 +41,3 @@ for m in MODEL_POOL:
 msg = "AUDIO TEST (truth: 5 beeps) -> " + " || ".join(rows)
 print(msg)
 print("::notice title=gemini::" + msg[:1900])
-# run 5

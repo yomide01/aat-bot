@@ -26,19 +26,36 @@ from ..core.config import DATA_DIR, settings
 from ..core.logger import logger
 
 # Every name below was confirmed to exist for this project's API key (ListModels) and to accept generateContent.
-# Order = best video judgement first. All are Flash / Flash-Lite models, which have free-tier quota; Pro models are
-# deliberately NOT here (they are paid). Models that are overloaded or out of quota are skipped automatically (model_health).
-MODEL_POOL = [
+# All are Flash / Flash-Lite models, which have free-tier quota; Pro models are deliberately NOT here (they are paid).
+# Models that are overloaded or out of quota are skipped automatically (model_health).
+#
+# Order is based on live tests of this key (see scripts/diagnose_gemini_video.py):
+#  * gemini-2.5-flash is the only model that reported AUDIO tokens and heard sounds consistently, it caught 7/8 quick
+#    visual flashes at 4 fps, and it answers in 1-3 s. So it WATCHES video first (humor lives in laughter and timing).
+#  * gemini-3.8 / 3.7 Flash took 54-127 s for a one-word reply and often return 503, so they are last resorts.
+VIDEO_POOL = [
+    "gemini-2.5-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+    "gemini-3-flash-preview",
     "gemini-3.8-flash",
     "gemini-3.7-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+]
+MODEL_POOL = VIDEO_POOL
+# Writing/strategy (no video): the fast newer models first.
+TEXT_POOL = [
     "gemini-3.6-flash",
     "gemini-3.5-flash",
     "gemini-3-flash-preview",
     "gemini-2.5-flash",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
 ]
-# Text-only chores (fact-checks etc.) go to the cheaper Lite models first, saving the strong models' free quota for watching video.
+# Simple fact-check chores go to the Lite models first, saving the strong models' free quota for watching video.
 LIGHT_POOL = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.6-flash", "gemini-3.5-flash"]
 
 from ..ai import model_health  # noqa: E402
@@ -46,8 +63,10 @@ from ..ai import model_health  # noqa: E402
 SHARED_COOLDOWN_UNTIL: Dict[str, float] = model_health.COOLDOWN_UNTIL
 
 
-def ordered_active_models(light: bool = False) -> List[str]:
-    return model_health.ordered(LIGHT_POOL if light else MODEL_POOL)
+def ordered_active_models(light: bool = False, kind: str = "video") -> List[str]:
+    """kind: 'video' (watching clips), 'text' (writing/strategy). light=True overrides for cheap fact-checks."""
+    pool = LIGHT_POOL if light else (TEXT_POOL if kind == "text" else VIDEO_POOL)
+    return model_health.ordered(pool)
 
 
 def record_model_error(model_name: str, status_code: int = 0, body_text: str = "") -> None:

@@ -63,3 +63,4 @@ for label, meta in (("default fps (1)", None), ("fps=8", {"fps": 8})):
     txt = r["candidates"][0]["content"]["parts"][0]["text"]
     det = {d["modality"]: d["tokenCount"] for d in r.get("usageMetadata", {}).get("promptTokensDetails", [])}
     note(f"VIDEO {label}: answer={txt.strip()[:200]} | prompt tokens by type={det}")
+# run 1793509801

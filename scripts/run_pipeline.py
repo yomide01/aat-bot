@@ -224,6 +224,9 @@ def prepare(niche: str, topic: str, count: int = 5) -> None:
     (pending_dir / "local_job.json").write_text(json.dumps(job, indent=2), encoding="utf-8")
     report["video"] = result["video_path"]
     report["final_title"] = result["title"]
+    report["packaging_guard"] = result.get("packaging_guard", "")
+    report["clips_matching_concept"] = f"{result.get('premise_matching', '?')}/{len(result.get('final_clips') or [])}"
+    report["qa_summary"] = {k: (result.get("qa") or {}).get(k) for k in ("qa_ran", "viral_score", "qa_rounds", "self_healed", "reviewed_by_model")}
     report["segments"] = [
         {
             "rank": c.get("rank"),

@@ -34,10 +34,12 @@ note(f"MODELS listed ({st}): " + ", ".join(n for n in names if "gemini" in n and
 
 from backend.app.sourcing.funny_scorer import MODEL_POOL
 rows = []
+healthy = []
 for m in MODEL_POOL:
     t0 = time.time()
     st, r = call(f"/models/{m}:generateContent", {"contents": [{"parts": [{"text": "Reply with the word: ok"}]}]}, timeout=150)
     rows.append(f"{m}={'OK' if st == 200 else 'HTTP ' + str(st)} {time.time() - t0:.0f}s")
+    if st == 200: healthy.append(m)
 note("POOL (status, seconds for a 1-word reply): " + " | ".join(rows))
 
 # 2/3. a synthetic video: 8 color flashes (0.25s each, red,green,blue,yellow,white,magenta,cyan,orange) + 4 beeps
@@ -52,19 +54,21 @@ flt += f"concat=n={len(colors)}:v=1:a=0[v]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-f", "lavfi", "-i", "aevalsrc='sin(2*PI*880*t)*lt(mod(t,0.5),0.12)':d=2:s=16000",
                 "-filter_complex", flt, "-map", "[v]", "-map", f"{len(colors)}:a", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(vid)], check=True)
 b64 = base64.b64encode(vid.read_bytes()).decode()
-model = "gemini-3.5-flash"
+models_to_test = [m for m in ("gemini-2.5-flash", "gemini-3.6-flash") if m in healthy] or healthy[:1]
 q = ("This 2-second video shows full-screen color flashes. List every color in order, then say how many separate beeps you hear. "
      "Return JSON {\"colors\": [..], \"beeps\": n}.")
-out = []
-for label, meta in (("default fps (1)", None), ("fps=8", {"fps": 8})):
-    part = {"inline_data": {"mime_type": "video/mp4", "data": b64}}
-    if meta: part["video_metadata"] = meta
-    st, r = call(f"/models/{model}:generateContent", {"contents": [{"parts": [part, {"text": q}]}],
-                 "generationConfig": {"response_mime_type": "application/json", "temperature": 0}})
-    if st != 200:
-        out.append(f"{label}: HTTP {st} {r}"); continue
-    txt = r["candidates"][0]["content"]["parts"][0]["text"]
-    det = {d["modality"]: d["tokenCount"] for d in r.get("usageMetadata", {}).get("promptTokensDetails", [])}
-    out.append(f"{label}: answer={' '.join(txt.split())[:170]} | tokens={det}")
-note(f"VIDEO TEST on {model} (truth: red,green,blue,yellow,white,magenta,cyan,orange + 4 beeps) -> " + " || ".join(out))
-# run 2
+for model in models_to_test:
+  out = []
+  for label, meta in (("default fps (1)", None), ("fps=8", {"fps": 8})):
+      part = {"inline_data": {"mime_type": "video/mp4", "data": b64}}
+      if meta: part["video_metadata"] = meta
+      st, r = call(f"/models/{model}:generateContent", {"contents": [{"parts": [part, {"text": q}]}],
+                   "generationConfig": {"response_mime_type": "application/json", "temperature": 0}})
+      if st != 200:
+          out.append(f"{label}: HTTP {st} {r}"); continue
+      txt = r["candidates"][0]["content"]["parts"][0]["text"]
+      det = {d["modality"]: d["tokenCount"] for d in r.get("usageMetadata", {}).get("promptTokensDetails", [])}
+      out.append(f"{label}: answer={' '.join(txt.split())[:170]} | tokens={det}")
+  note(f"VIDEO TEST on {model} (truth: red,green,blue,yellow,white,magenta,cyan,orange + 4 beeps) -> " + " || ".join(out))
+  # run 2
+# run 3

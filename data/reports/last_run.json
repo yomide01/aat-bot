@@ -1,27 +1,27 @@
 {
-  "niche": "crazy_moments",
-  "subniche_label": "Crazy Stunts & Adrenaline Moments",
-  "seed_topic": "Ranking Crazy Moments With Zero Fear",
+  "niche": "embarrassing_moments",
+  "subniche_label": "Most Embarrassing Moments Caught on Camera",
+  "seed_topic": "Ranking Embarrassing Moments That Hurt To Watch",
   "analytics_overview": {
-    "subscribers": 4,
-    "total_views": 8019,
-    "total_videos": 3,
+    "subscribers": 5,
+    "total_views": 8649,
+    "total_videos": 4,
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 4639,
-        "watch_minutes": 1056,
+        "views": 4636,
+        "watch_minutes": 1055,
         "share_pct": 90.9
       },
       {
         "source": "YT_SEARCH",
-        "views": 397,
+        "views": 398,
         "watch_minutes": 56,
         "share_pct": 7.8
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 38,
+        "views": 37,
         "watch_minutes": 6,
         "share_pct": 0.7
       },
@@ -38,14 +38,14 @@
         "share_pct": 0.1
       },
       {
-        "source": "SUBSCRIBER",
-        "views": 2,
+        "source": "NOTIFICATION",
+        "views": 3,
         "watch_minutes": 0,
-        "share_pct": 0.0
+        "share_pct": 0.1
       },
       {
-        "source": "NOTIFICATION",
-        "views": 1,
+        "source": "SUBSCRIBER",
+        "views": 2,
         "watch_minutes": 0,
         "share_pct": 0.0
       }
@@ -108,20 +108,42 @@
         "share_pct": 1.6
       }
     ],
-    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,401 views)",
+    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,591 views)",
     "published_videos": [
+      {
+        "id": "pleUQzO5Oyo",
+        "title": "When Pure Momentum Overpowers Gravity #Shorts",
+        "published_wat": "2026-10-31 21:10 WAT",
+        "hour_wat": 21,
+        "day_of_week": "Saturday",
+        "age_hours": 16.5,
+        "duration_sec": 36,
+        "views": 10,
+        "velocity_vph": 0.6,
+        "likes": 0,
+        "like_rate_pct": 0.0,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 0.0,
+        "avg_view_pct": 0.0,
+        "watch_minutes": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "algo_tier": "too new to judge (under 24h)",
+        "url": "https://www.youtube.com/shorts/pleUQzO5Oyo"
+      },
       {
         "id": "lYsvH9X9tgI",
         "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
         "published_wat": "2026-10-29 23:50 WAT",
         "hour_wat": 23,
         "day_of_week": "Thursday",
-        "age_hours": 44.5,
+        "age_hours": 61.8,
         "duration_sec": 57,
-        "views": 2295,
-        "velocity_vph": 51.6,
-        "likes": 41,
-        "like_rate_pct": 1.79,
+        "views": 2725,
+        "velocity_vph": 44.1,
+        "likes": 47,
+        "like_rate_pct": 1.72,
         "comments": 0,
         "comment_rate_pct": 0.0,
         "avg_view_duration_sec": 26.0,
@@ -129,7 +151,7 @@
         "watch_minutes": 369,
         "shares": 0,
         "subs_gained": 0,
-        "algo_tier": "BREAKOUT_SEED (High Algorithmic Push)",
+        "algo_tier": "35% above your median",
         "url": "https://www.youtube.com/shorts/lYsvH9X9tgI"
       },
       {
@@ -138,12 +160,12 @@
         "published_wat": "2026-10-28 19:15 WAT",
         "hour_wat": 19,
         "day_of_week": "Wednesday",
-        "age_hours": 73.1,
+        "age_hours": 90.4,
         "duration_sec": 52,
-        "views": 4401,
-        "velocity_vph": 61.1,
+        "views": 4591,
+        "velocity_vph": 63.8,
         "likes": 37,
-        "like_rate_pct": 0.84,
+        "like_rate_pct": 0.81,
         "comments": 0,
         "comment_rate_pct": 0.0,
         "avg_view_duration_sec": 24.0,
@@ -151,7 +173,7 @@
         "watch_minutes": 619,
         "shares": 0,
         "subs_gained": 2,
-        "algo_tier": "BREAKOUT_SEED (High Algorithmic Push)",
+        "algo_tier": "127% above your median",
         "url": "https://www.youtube.com/shorts/aQeSmZ8ru9I"
       },
       {
@@ -160,7 +182,7 @@
         "published_wat": "2026-10-27 21:08 WAT",
         "hour_wat": 21,
         "day_of_week": "Tuesday",
-        "age_hours": 95.2,
+        "age_hours": 112.5,
         "duration_sec": 22,
         "views": 1323,
         "velocity_vph": 18.4,
@@ -170,187 +192,140 @@
         "comment_rate_pct": 0.0,
         "avg_view_duration_sec": 15.0,
         "avg_view_pct": 72.7,
-        "watch_minutes": 115,
+        "watch_minutes": 114,
         "shares": 1,
         "subs_gained": 0,
-        "algo_tier": "HEALTHY_SEED (Strong Test Pool)",
+        "algo_tier": "35% below your median",
         "url": "https://www.youtube.com/shorts/bUkmWrxpERU"
       }
     ]
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel is in a healthy, active algorithmic seed phase. With 90.9% of traffic coming directly from the Shorts Feed (4,639 feed views) and zero shadowban indicators, YouTube's system is actively allocating test buckets. The system favors videos that achieve >24 seconds of absolute Average View Duration (AVD), pushing 50s+ videos into BREAKOUT_SEED tier while capping shorter 22s clips in lower tiers due to lower total watch duration.",
+    "shadowban_or_seed_status": "The channel is actively being distributed in the Shorts feed with over 90% of views coming from it, showing no signs of suppression.",
     "per_video_autopsy": [
       {
+        "title": "When Pure Momentum Overpowers Gravity #Shorts",
+        "metrics": "10 views, 0% likes, 0 comments",
+        "verdict": "It is under 24 hours old and too early to evaluate performance."
+      },
+      {
         "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
-        "metrics": "57s runtime | 2,295 views | 51.6 v/hr | 1.79% Like Ratio | 0 Comments | AVD 26.0s (46.6% AVP)",
-        "verdict": "Strong performance driven by high absolute watch time (26s). Despite the tired parenthetical gimmick, the long duration allowed viewers to stay engaged through multiple clip transitions, keeping velocity above 50 v/hr."
+        "metrics": "2,725 views, 1.72% likes, 46.6% AVP",
+        "verdict": "Decent view volume but weak retention due to a 57-second runtime."
       },
       {
         "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
-        "metrics": "52s runtime | 4,401 views | 61.1 v/hr | 0.84% Like Ratio | 0 Comments | AVD 24.0s (46.5% AVP)",
-        "verdict": "Best historical performer on the channel. High visual curiosity ('Look Like CGI') paired with a prime WAT upload window created maximum momentum. Low like ratio (0.84%) signals high view-through interest but weak emotional resonance."
+        "metrics": "4,591 views, 0.81% likes, 46.5% AVP",
+        "verdict": "Highest view count on the channel, though audience engagement remains extremely low."
       },
       {
         "title": "Ranking The Funniest Cameraman Laughs (Wait For #1!) #Shorts",
-        "metrics": "22s runtime | 1,323 views | 18.4 v/hr | 1.59% Like Ratio | 0 Comments | AVD 15.0s (72.7% AVP)",
-        "verdict": "Stalled in HEALTHY_SEED. High percentage retention (72.7%) wasn't enough to trigger algorithmic breakout because total watch duration was only 15 seconds. Proves that YouTube prioritizes total raw watch time over percentage completion."
+        "metrics": "1,323 views, 1.59% likes, 72.7% AVP",
+        "verdict": "High retention rate of 72.7% was helped by a much shorter 22-second length."
       }
     ],
-    "viral_vs_stalled_reason": "The divide between our 4k+ view breakout and 1.3k stalled video comes down to Total Watch Time (AVD) over Percentage Retention (AVP). The algorithm pushed 50s+ videos because 24\u201326 seconds of raw attention signals higher session value than a 15-second view on a 22-second clip. Furthermore, uploading during US peak hours (19:15 WAT / 2:15 PM EST) matches our 76.9% US audience demographic.",
-    "engagement_diagnosis": "0 total comments across 8,000+ views indicates that viewers consume the content passively without feeling compelled to participate. Repeating generic parentheticals like '(Wait For #1!)' or '(Did #2 Rob #1?)' has worn out its welcome and created blind spots. To drive organic comments without gimmicks, we must introduce an unmentioned, striking visual element or an subtle error in clip 3 that triggers the innate viewer urge to correct or point it out.",
-    "peak_timing_insight": "19:15 WAT (West Africa Time) is our clear winning upload slot. Since 76.9% of our audience is located in the United States, 19:15 WAT maps directly to 14:15 EST / 11:15 PST\u2014capturing US users during lunch breaks and early afternoon scrolling hours.",
-    "ranking_tactic": "Abandon rigid numerical '1 to 5' rankings with forced comparison titles. Instead, structure today's 5 clips as an 'Escalation Arc'\u2014starting with a relatable, slightly absurd situation and scaling up in intensity so each clip feels visually more unbelievable than the last, naturally driving the viewer to watch the full sequence without relying on forced countdown gimmicks.",
-    "editing_pacing_sec": 9.2,
-    "packaging_directive": "Pivot from generic listicle titles to specific visual curiosity titles that state a premise directly without parenthetical tricks or 'Ranking' prefixes (e.g., '5 Clips That Feel Completely Unscripted' or 'When Skill Overpowers Pure Luck'). Keep descriptions minimalist with 2 clean hashtags to maintain focus on the visual payoff.",
-    "like_rate_pct": 1.23,
+    "viral_vs_stalled_reason": "The top video featured a strong initial concept, but four videos are not enough data to prove a clear pattern.",
+    "engagement_diagnosis": "Viewers are watching without interacting, so ask a genuine question about which funny clip was actually best.",
+    "peak_timing_insight": "With only four published videos, it is impossible to determine an optimal upload hour yet.",
+    "ranking_tactic": "Place the second funniest clip first to hook viewers immediately and put your absolute funniest clip at number three.",
+    "editing_pacing_sec": 8.5,
+    "packaging_directive": "Lead with an honest, hilarious claim about the clips that delivers immediately without using clickbait gimmicks.",
+    "like_rate_pct": 1.21,
     "comment_rate_pct": 0.0,
-    "active_model": "gemini-3.5-flash"
+    "active_model": "gemini-3.6-flash"
   },
   "viral_queries": [
-    "insane stunt caught on camera",
-    "crazy parkour jump moment",
-    "1 in a million luck caught on camera",
-    "extreme reflex save"
+    "embarrassing moment caught on camera",
+    "people dying inside funny",
+    "awkward public fail moment",
+    "premature celebration fail"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@itsnickholiday/video/7512928449955155246",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@lainey_and_ben/video/7321108377583586593",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@nancysolisss/video/7504906474150317354",
-      "reason": "rejected: viral=7.5 humor=8.0 funny=True"
-    },
-    {
-      "url": "https://www.tiktok.com/@oswaldbillybarthomeul/video/7539991903983439117",
+      "url": "https://www.tiktok.com/@toniandryanpodcast/video/7426539381428686088",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@real.insane.videos/video/7392313917692742943",
+      "url": "https://www.tiktok.com/@pirateprincessjess/video/7373446240626822442",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@insaneshayne/video/7496237497878465834",
-      "reason": "rejected: proxy encode failed"
-    },
-    {
-      "url": "https://www.tiktok.com/@real.insane.videos/video/7342915388742716714",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@marlonwebb/video/7440552133335715118",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@ryancarter170/video/6939434004634471682",
+      "url": "https://www.tiktok.com/@snl.tv1/video/7312455647566564641",
       "reason": "compilation title rejected"
     },
     {
-      "url": "https://www.tiktok.com/@cp24breakingnews/video/7553337620453920018",
+      "url": "https://www.tiktok.com/@katievanslyke/video/7459531440624192814",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@news.com.au/video/7628804287094672648",
-      "reason": "rejected: viral=5.0 humor=3.5 funny=False"
+      "url": "https://www.tiktok.com/@snl.tv1/video/7312404427875290400",
+      "reason": "compilation title rejected"
     },
     {
-      "url": "https://www.tiktok.com/@xqueenkalin/video/7621354349817613582",
+      "url": "https://www.tiktok.com/@annieoquigley/video/7503584515126988034",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@viral_classics/video/7536250702910328086",
+      "url": "https://www.tiktok.com/@stony_3605/video/7503309680379219205",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@kayla.g21/video/7455828557701451054",
+      "url": "https://www.tiktok.com/@callmedann.y/video/7507422398724001054",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@afvofficial/video/7504393647048199470",
+      "url": "https://www.tiktok.com/@simplyfoodbyty/video/7654599055363869966",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@moneyplane7/video/7639065500215004438",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@bakedpotatoo3/video/7681764271759445262",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@ustaadna/video/7641868216083467541",
-      "reason": "ERROR: [TikTok] 7641868216083467541: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@getlostwebsite/video/7552934071127739670",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@chris_young50/video/7680124756816858388",
-      "reason": "rejected: viral=4.2 humor=4.5 funny=False"
-    },
-    {
-      "url": "https://www.tiktok.com/@espn/video/7312152788157648174",
-      "reason": "ERROR: [TikTok] 7312152788157648174: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@litchi_76_/video/7257229915496418586",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@guinnessworldrecords/video/7462727053243174176",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@crazygames/video/7543248623811808544",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@surprisesinlife808/video/7565850648420371742",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@extremeofficial/video/7437571123786698016",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@winchumbo/video/7429564005708057898",
-      "reason": "skipped or empty after yt-dlp match_filter"
+      "url": "https://www.tiktok.com/@the.specials.official/video/7623865905533062402",
+      "reason": "rejected: viral=8.8 humor=8.6 funny=True"
     }
   ],
   "candidates": 30,
-  "scored": 3,
+  "scored": 9,
   "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "When Pure Momentum Overpowers Gravity #Shorts",
+  "final_title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
   "segments": [
     {
-      "rank": 3,
-      "rank_label": "Massive Roof Jump",
-      "what_happens": "A parkour athlete runs across a rooftop, leaps over a massive gap between buildings, and lands smoothly on gravel.",
+      "rank": 5,
+      "rank_label": "Elevator Crash",
+      "what_happens": "A woman filming a 'cute clip' in an elevator mirror is interrupted by a man who walks in, blocks her shot, and then loudly comments, \"I smell that shit.\"",
       "start_sec": 0.0,
-      "duration": 10.5,
-      "raw_duration": 10.5
+      "duration": 7.8,
+      "raw_duration": 7.8
+    },
+    {
+      "rank": 4,
+      "rank_label": "Security Party",
+      "what_happens": "A young woman, just hired for a new job, is caught on security camera performing an uninhibited, joyful dance in a parking lot.",
+      "start_sec": 0.0,
+      "duration": 9.97,
+      "raw_duration": 9.966667
+    },
+    {
+      "rank": 3,
+      "rank_label": "Liability Friend",
+      "what_happens": "Two friends sit on a bench, one introduces the other as a 'liability'. The friend then makes an incredibly inappropriate comment about cancer, causing the first friend to react in horrified embarrassment.",
+      "start_sec": 0.0,
+      "duration": 20.43,
+      "raw_duration": 20.433333
     },
     {
       "rank": 2,
-      "rank_label": "Vertigo Ledge Grab",
-      "what_happens": "A parkour athlete leaps over a dizzying rooftop drop in Paris and catches a narrow ledge with zero fear.",
+      "rank_label": "Static Hair Shock",
+      "what_happens": "A woman in a car poses and adjusts her hair, only for it to suddenly stand straight up due to static electricity, causing her to smile awkwardly.",
       "start_sec": 0.0,
-      "duration": 9.59,
-      "raw_duration": 9.589002
+      "duration": 13.37,
+      "raw_duration": 13.372993
     },
     {
       "rank": 1,
-      "rank_label": "Skyline Wall Flip",
-      "what_happens": "A woman sprints up a giant curved wall structure, launches high into the air performing a mid-air flip, and lands to celebrate with the crowd.",
+      "rank_label": "Rink Wall Slide",
+      "what_happens": "A figure skater attempts a move, falls, and slides awkwardly across the ice, ending up against the rink wall.",
       "start_sec": 0.0,
-      "duration": 15.07,
-      "raw_duration": 15.069002
+      "duration": 8.13,
+      "raw_duration": 8.133333
     }
   ]
 }

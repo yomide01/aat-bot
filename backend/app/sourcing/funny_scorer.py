@@ -25,37 +25,33 @@ import httpx
 from ..core.config import DATA_DIR, settings
 from ..core.logger import logger
 
+# Every name below was confirmed to exist for this project's API key (ListModels) and to accept generateContent.
+# Order = best video judgement first. All are Flash / Flash-Lite models, which have free-tier quota; Pro models are
+# deliberately NOT here (they are paid). Models that are overloaded or out of quota are skipped automatically (model_health).
 MODEL_POOL = [
     "gemini-3.8-flash",
     "gemini-3.7-flash",
     "gemini-3.6-flash",
     "gemini-3.5-flash",
     "gemini-3-flash-preview",
+    "gemini-2.5-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-2.5-flash",
 ]
+# Text-only chores (fact-checks etc.) go to the cheaper Lite models first, saving the strong models' free quota for watching video.
+LIGHT_POOL = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.6-flash", "gemini-3.5-flash"]
 
-SHARED_COOLDOWN_UNTIL: Dict[str, float] = {}
+from ..ai import model_health  # noqa: E402
+
+SHARED_COOLDOWN_UNTIL: Dict[str, float] = model_health.COOLDOWN_UNTIL
 
 
-def ordered_active_models() -> List[str]:
-    now = time.time()
-    ready = [m for m in MODEL_POOL if SHARED_COOLDOWN_UNTIL.get(m, 0.0) <= now]
-    cooling = [m for m in MODEL_POOL if SHARED_COOLDOWN_UNTIL.get(m, 0.0) > now]
-    return ready + cooling
+def ordered_active_models(light: bool = False) -> List[str]:
+    return model_health.ordered(LIGHT_POOL if light else MODEL_POOL)
 
 
 def record_model_error(model_name: str, status_code: int = 0, body_text: str = "") -> None:
-    if status_code == 404:
-        SHARED_COOLDOWN_UNTIL[model_name] = time.time() + 3600.0
-    elif status_code == 429:
-        if "PerDay" in body_text or "retryDelay" in body_text:
-            SHARED_COOLDOWN_UNTIL[model_name] = time.time() + 3600.0
-        else:
-            SHARED_COOLDOWN_UNTIL[model_name] = time.time() + 65.0
-    else:
-        SHARED_COOLDOWN_UNTIL[model_name] = time.time() + 30.0
+    model_health.record(model_name, status_code, body_text)
 
 
 def _gemini(parts: List[Dict[str, Any]], timeout: float = 40.0) -> Tuple[Any, str]:
@@ -68,7 +64,7 @@ def _gemini(parts: List[Dict[str, Any]], timeout: float = 40.0) -> Tuple[Any, st
     for model_name in ordered_active_models():
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
         try:
-            with httpx.Client(timeout=timeout, headers={"x-goog-api-key": settings.GEMINI_API_KEY}) as c:
+            with httpx.Client(timeout=httpx.Timeout(timeout, connect=10.0), headers={"x-goog-api-key": settings.GEMINI_API_KEY}) as c:
                 r = c.post(url, json=payload)
             if r.status_code in (429, 500, 503, 404):
                 record_model_error(model_name, r.status_code, r.text[:600])
@@ -242,7 +238,8 @@ def score_clip_visually(
             "}"
         )
         parts = [
-            {"inline_data": {"mime_type": "video/mp4", "data": b64_video}},
+            # video_metadata.fps: without it Gemini looks at ONE frame per second and misses quick fails and reactions
+            {"inline_data": {"mime_type": "video/mp4", "data": b64_video}, "video_metadata": {"fps": settings.GEMINI_VIDEO_FPS}},
             {"text": prompt},
         ]
         res, used_model = _gemini(parts)

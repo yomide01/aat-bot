@@ -13,6 +13,11 @@ from ..core.config import DATA_DIR
 # West Africa Time (Lagos) is permanently UTC+1 (no DST).
 LAGOS_TZ = timezone(timedelta(hours=1))
 
+COMEDY_RULE = (
+    "EVERY clip must ALSO be genuinely FUNNY: a viewer should laugh or grin at the absurdity, awkwardness or timing. "
+    "Pure danger, pure skill, pure cuteness or pure shock with no humor is NOT acceptable."
+)
+
 SUB_NICHES: List[Dict[str, Any]] = [
     {
         "id": "epic_fails",
@@ -33,8 +38,8 @@ SUB_NICHES: List[Dict[str, Any]] = [
     },
     {
         "id": "football_moments",
-        "label": "Insane Football Moments",
-        "topic": "Ranking 1-in-a-Million Football Moments",
+        "label": "Funniest & Craziest Football Moments",
+        "topic": "Ranking Football Moments So Wild They're Funny",
         "vibe": "football_skill",
         "vibe_rules": (
             "MUST show real football/soccer gameplay: an insane goal, ankle-breaker skill, goalkeeper save, "
@@ -101,8 +106,8 @@ SUB_NICHES: List[Dict[str, Any]] = [
     },
     {
         "id": "wild_moments",
-        "label": "Wild Caught-On-Camera Moments",
-        "topic": "Ranking Wild Moments Nobody Would Believe If Not Filmed",
+        "label": "Wild Moments That Are Weirdly Hilarious",
+        "topic": "Ranking Wild Moments That Are Somehow Hilarious",
         "vibe": "wild_crazy",
         "vibe_rules": (
             "MUST show a wild, shocking, or unbelievable real-life event caught on camera (close call, crazy nature/weather, "
@@ -118,8 +123,8 @@ SUB_NICHES: List[Dict[str, Any]] = [
     },
     {
         "id": "crazy_moments",
-        "label": "Crazy Stunts & Adrenaline Moments",
-        "topic": "Ranking Crazy Moments With Zero Fear",
+        "label": "Crazy Stunts & Hilarious Close Calls",
+        "topic": "Ranking Crazy Stunts You Can't Watch Without Laughing",
         "vibe": "wild_crazy",
         "vibe_rules": (
             "MUST show a high-energy stunt, parkour jump, extreme save, or jaw-dropping physical feat. "
@@ -168,8 +173,8 @@ SUB_NICHES: List[Dict[str, Any]] = [
     },
     {
         "id": "basketball_highlights",
-        "label": "Coldest Basketball & Ankle-Breaker Moments",
-        "topic": "Ranking Coldest Basketball Moments Caught On Camera",
+        "label": "Basketball Moments That Had Everyone Losing It",
+        "topic": "Ranking Basketball Moments That Had Everyone Losing It",
         "vibe": "sports_highlight",
         "vibe_rules": (
             "MUST show basketball action: a nasty ankle-breaker, poster dunk, buzzer beater, or hilarious basketball blunder."
@@ -184,8 +189,8 @@ SUB_NICHES: List[Dict[str, Any]] = [
     },
     {
         "id": "cute_moments",
-        "label": "Wholesome & Cute Moments",
-        "topic": "Ranking Wholesome Moments That Melted Everyone's Heart",
+        "label": "Wholesome Moments That Are Also Hilarious",
+        "topic": "Ranking Wholesome Moments That Are Secretly Hilarious",
         "vibe": "cute_wholesome",
         "vibe_rules": (
             "MUST be genuinely adorable, wholesome, or heartwarming (cute baby/toddler reaction, wholesome surprise, or adorable pet antic)."
@@ -200,8 +205,8 @@ SUB_NICHES: List[Dict[str, Any]] = [
     },
     {
         "id": "plot_twists",
-        "label": "Unexpected Plot Twists",
-        "topic": "Ranking Plot Twists Nobody Saw Coming",
+        "label": "Plot Twists That Had Everyone Laughing",
+        "topic": "Ranking Plot Twists That Are Hilarious",
         "vibe": "plot_twist",
         "vibe_rules": (
             "MUST have a clear setup followed by an unexpected twist ending in the final seconds."
@@ -248,8 +253,8 @@ SUB_NICHES: List[Dict[str, Any]] = [
     },
     {
         "id": "skills_200iq",
-        "label": "200 IQ God-Tier Human Skills",
-        "topic": "Ranking 200 IQ Moments That Look Like CGI",
+        "label": "200 IQ Moves That Are Hilariously Smooth",
+        "topic": "Ranking 200 IQ Moves That Are Hilariously Smooth",
         "vibe": "genius_skill",
         "vibe_rules": (
             "MUST show an extraordinary human skill, dad reflex save, or precision trick shot."
@@ -365,6 +370,11 @@ def record_used_subniche(subniche_id: str) -> List[str]:
     return updated
 
 
+for _n in SUB_NICHES:
+    if COMEDY_RULE not in _n["vibe_rules"]:
+        _n["vibe_rules"] = _n["vibe_rules"].rstrip() + " " + COMEDY_RULE
+
+
 def for_today(
     niche: str = "",
     topic: str = "",
@@ -410,5 +420,7 @@ def for_today(
     if custom_topic and custom_topic.lower() not in {"top 5 funniest fails", "top 5 funniest moments"}:
         chosen["topic"] = custom_topic
 
+    if COMEDY_RULE not in chosen["vibe_rules"]:
+        chosen["vibe_rules"] = chosen["vibe_rules"].rstrip() + " " + COMEDY_RULE
     chosen["queries"] = list(chosen["viral_queries"])
     return chosen

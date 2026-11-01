@@ -22,6 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from backend.app.core.config import DATA_DIR
 from backend.app.core.logger import logger
+from backend.app.ai import algorithm_playbook as ap
+from backend.app.ai import model_health
+from backend.app.telegram.format import build_started_message
 
 
 def _flush_report(report: dict) -> None:
@@ -43,6 +46,12 @@ def _cap_vault(keys: List[str]) -> List[str]:
 
 
 def prepare(niche: str, topic: str, count: int = 5) -> None:
+    import atexit
+    _gh_token = os.environ.get("GITHUB_TOKEN", "")
+    resting = model_health.load(_gh_token)
+    if resting:
+        logger.info(f"{resting} Gemini model(s) are resting (overloaded or out of free quota); skipping them until they recover.")
+    atexit.register(lambda: model_health.save(_gh_token))
     from backend.app.orchestrator.approval import load_state, save_state, is_state_stale, watch
     from backend.app.orchestrator.pipeline import ViralVideoPipeline
     from backend.app.sourcing.niches import for_today, record_used_subniche
@@ -105,24 +114,9 @@ def prepare(niche: str, topic: str, count: int = 5) -> None:
     vibe_rules = str(chosen.get("vibe_rules", ""))
     viral_queries = [str(q) for q in chosen.get("viral_queries", chosen["queries"])]
 
-    autopsy_lines = []
-    for a in (strategy.get("per_video_autopsy") or [])[:4]:
-        autopsy_lines.append(f"  - {a.get('title', '')[:44]}: {a.get('verdict', '')[:110]}")
-    autopsy_block = ("\n🔬 Per-Video Catalog Autopsy:\n" + "\n".join(autopsy_lines)) if autopsy_lines else ""
-
+    diag = ap.diagnose(analytics)
     inbox.send(
-        f"🎬 Autonomous Ranking Build Started! ({strategy.get('active_model', 'gemini-3.8-flash')})\n"
-        f"• Sub-Niche: {sub_label} ({yt_niche})\n"
-        f"• Concept: {seed_topic}\n"
-        f"• Channel Totals: {analytics.get('subscribers', 0)} subs | {analytics.get('total_views', 0):,} views across {analytics.get('total_videos', 0)} Shorts\n"
-        f"• Dedup Vault: {len(used_clip_ids)} past clips & {len(used_titles)} past titles blocked\n\n"
-        f"🧠 Forensic YouTube Shorts Diagnosis:\n"
-        f"• Seed/Traffic Status: {strategy.get('shadowban_or_seed_status', 'Healthy')}\n"
-        f"• Why Top Video Won: {strategy.get('viral_vs_stalled_reason', '')}\n"
-        f"• Conversion & Comment Trigger: {strategy.get('engagement_diagnosis', '')}\n"
-        f"• Peak Timing Insight: {strategy.get('peak_timing_insight', '')}\n"
-        f"• Today's Adaptation: {strategy.get('ranking_tactic', '')} (~{target_pacing:.1f}s/clip full payoff)"
-        f"{autopsy_block}"
+        build_started_message(sub_label, seed_topic, analytics, diag, strategy, target_pacing)
     )
 
     report: Dict[str, Any] = {

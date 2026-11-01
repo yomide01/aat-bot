@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     # Google Gemini AI Brain (Video + Audio Multimodal Director — 3.8 Flash / 4 Argon Pool)
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.8-flash"
+    # Gemini samples video at only 1 frame/second unless told otherwise, which misses fast fails and reactions.
+    GEMINI_VIDEO_FPS: float = 4.0   # when judging a raw clip
+    GEMINI_QA_FPS: float = 3.0      # when re-watching the finished (longer) video
 
     # YouTube Official Data API v3 OAuth Credentials (for posting Shorts)
     YOUTUBE_CLIENT_ID: str = ""

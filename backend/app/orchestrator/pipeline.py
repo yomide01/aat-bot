@@ -171,13 +171,13 @@ class ViralVideoPipeline:
         # Clips that really show the premise first, then by score.
         return sorted(scored, key=lambda c: (bool(c.get("premise_shown")), c["funny_score"]), reverse=True)
 
-    def _package_with_guard(self, niche, topic, clips, credits_str, trending_titles, used_titles, strategy) -> Dict[str, Any]:
+    def _package_with_guard(self, niche, topic, clips, credits_str, trending_titles, used_titles, strategy, extra_notes=None) -> Dict[str, Any]:
         """Writes the title/banner/description, then fact-checks it against what the clips really show.
         Rewrites once with the problems listed; if it is still not truthful, uses a plain packaging built only from the clips."""
         total = len(clips)
         matching = sum(1 for c in clips if c.get("premise_shown"))
         verified = total > 0 and matching == total
-        notes: List[str] = []
+        notes: List[str] = list(extra_notes or [])  # e.g. problems the QA found by watching the finished video
         for attempt in range(2):
             pk = self.brain.generate_dynamic_short_packaging(
                 niche_id=niche, seed_topic=topic, ranked_clips=clips, credits_text=credits_str,
@@ -350,18 +350,23 @@ class ViralVideoPipeline:
             expected_title=dynamic_title,
             ranked_clips=clips,
         )
+        qa_result["qa_rounds"] = 1
 
-        # Active Self-Healing Director Gate: Fix missing setups, early cuts, weak clips, or label mismatches!
-        missing_setup_ranks = {int(r) for r in (qa_result.get("missing_setup_ranks") or []) if str(r).isdigit()}
-        early_ranks = {int(r) for r in (qa_result.get("early_cut_ranks") or []) if str(r).isdigit()}
-        boring_ranks = {int(r) for r in (qa_result.get("boring_or_weak_ranks") or []) if str(r).isdigit()}
-        label_fixes = {str(k): str(v) for k, v in (qa_result.get("label_fixes") or {}).items() if v}
+        # Director gate: fix what the reviewer found, then WATCH THE FIXED VIDEO AGAIN (up to 2 rounds),
+        # so the version that gets approved is the version that was actually reviewed.
+        for qa_round in range(2):
+            missing_setup_ranks = {int(r) for r in (qa_result.get("missing_setup_ranks") or []) if str(r).isdigit()}
+            early_ranks = {int(r) for r in (qa_result.get("early_cut_ranks") or []) if str(r).isdigit()}
+            boring_ranks = {int(r) for r in (qa_result.get("boring_or_weak_ranks") or []) if str(r).isdigit()}
+            label_fixes = {str(k): str(v) for k, v in (qa_result.get("label_fixes") or {}).items() if v}
+            title_problems = [str(x) for x in (qa_result.get("title_problems") or []) if str(x).strip()]
+            if not (missing_setup_ranks or early_ranks or boring_ranks or label_fixes or title_problems):
+                break
 
-        if missing_setup_ranks or early_ranks or boring_ranks or label_fixes:
             logger.info(
-                f"[bold yellow]Self-Healing Director Gate Triggered:[/bold yellow] "
+                f"[bold yellow]Self-Healing Director Gate (round {qa_round + 1}):[/bold yellow] "
                 f"MissingSetup={sorted(missing_setup_ranks)} | EarlyCut={sorted(early_ranks)} | "
-                f"Boring={sorted(boring_ranks)} | LabelFixes={label_fixes}"
+                f"Boring={sorted(boring_ranks)} | LabelFixes={label_fixes} | TitleProblems={title_problems}"
             )
             modified = False
             swapped = False
@@ -391,22 +396,36 @@ class ViralVideoPipeline:
                     c["duration"] = round(max(6.0, raw_d - float(c.get("start_sec", 0.0))), 2)
                     modified = True
 
-            if modified:
-                credits_str = credit_line(clips)
-                if swapped or label_fixes:
-                    # The clips changed after the title was written: write and fact-check it again for the FINAL lineup.
-                    packaging = self._package_with_guard(niche, topic, clips, credits_str, trending_titles, used_titles, strategy_directives)
-                    dynamic_title = packaging["video_title"]
-                    banner_header = packaging["banner_title"]
-                    dynamic_desc = packaging["description"]
-                    dynamic_tags = packaging["tags"]
-                    category_id = packaging["category_id"]
-                self.compiler.assemble_full_ranking_video(
-                    title=banner_header,
-                    clips=clips,
-                    output_path=final_master,
+            if title_problems:
+                modified = True  # the title needs rewriting even if no clip changed
+            if not modified:
+                break  # nothing we can change (e.g. no reserve clips left)
+
+            credits_str = credit_line(clips)
+            if swapped or label_fixes or title_problems:
+                # Clips or the truth of the title changed: write and fact-check the packaging again for the FINAL lineup.
+                packaging = self._package_with_guard(
+                    niche, topic, clips, credits_str, trending_titles, used_titles, strategy_directives,
+                    extra_notes=[f"the finished video does not support this claim: {t}" for t in title_problems],
                 )
-                qa_result["self_healed"] = True
+                dynamic_title = packaging["video_title"]
+                banner_header = packaging["banner_title"]
+                dynamic_desc = packaging["description"]
+                dynamic_tags = packaging["tags"]
+                category_id = packaging["category_id"]
+            self.compiler.assemble_full_ranking_video(
+                title=banner_header,
+                clips=clips,
+                output_path=final_master,
+            )
+            # Re-watch the rebuilt video like a human would before trusting it.
+            qa_result = self.brain.review_video_with_gemini_vision(
+                final_master,
+                expected_title=dynamic_title,
+                ranked_clips=clips,
+            )
+            qa_result["self_healed"] = True
+            qa_result["qa_rounds"] = qa_round + 2
 
         state_file = DATA_DIR / "telegram_state.json"
         current_state = {}

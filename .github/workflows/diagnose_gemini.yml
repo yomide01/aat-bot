@@ -2,6 +2,9 @@ name: Diagnose Gemini (models, video+audio, frame rate)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/models-qa-algorithm]
+    paths: ['scripts/diagnose_gemini_video.py']
 
 jobs:
   diagnose:

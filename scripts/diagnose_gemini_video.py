@@ -8,8 +8,9 @@ KEY = os.environ["GEMINI_API_KEY"]
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 
+import time
 def note(msg):
-    print(msg); print("::notice title=gemini::" + msg.replace("\n", " ")[:900])
+    print(msg); print("::notice title=gemini::" + msg.replace("\n", " ")[:1500])
 
 
 def call(path, body=None, method="POST", timeout=120):
@@ -32,10 +33,12 @@ names = sorted(m["name"].split("/")[1] for m in d.get("models", []) if "generate
 note(f"MODELS listed ({st}): " + ", ".join(n for n in names if "gemini" in n and "embedding" not in n)[:700])
 
 from backend.app.sourcing.funny_scorer import MODEL_POOL
+rows = []
 for m in MODEL_POOL:
-    st, r = call(f"/models/{m}:generateContent", {"contents": [{"parts": [{"text": "Reply with the word: ok"}]}]}, timeout=60)
-    ok = st == 200
-    note(f"POOL {m}: " + ("OK" if ok else f"HTTP {st} {str(r)[:110]}") + ("" if m in names or not names else " [not in model list]"))
+    t0 = time.time()
+    st, r = call(f"/models/{m}:generateContent", {"contents": [{"parts": [{"text": "Reply with the word: ok"}]}]}, timeout=150)
+    rows.append(f"{m}={'OK' if st == 200 else 'HTTP ' + str(st)} {time.time() - t0:.0f}s")
+note("POOL (status, seconds for a 1-word reply): " + " | ".join(rows))
 
 # 2/3. a synthetic video: 8 color flashes (0.25s each, red,green,blue,yellow,white,magenta,cyan,orange) + 4 beeps
 tmp = Path(tempfile.mkdtemp()); vid = tmp / "t.mp4"
@@ -49,18 +52,19 @@ flt += f"concat=n={len(colors)}:v=1:a=0[v]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-f", "lavfi", "-i", "aevalsrc='sin(2*PI*880*t)*lt(mod(t,0.5),0.12)':d=2:s=16000",
                 "-filter_complex", flt, "-map", "[v]", "-map", f"{len(colors)}:a", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(vid)], check=True)
 b64 = base64.b64encode(vid.read_bytes()).decode()
-model = next((m for m in MODEL_POOL if call(f"/models/{m}:generateContent", {"contents": [{"parts": [{"text": "ok"}]}]}, timeout=60)[0] == 200), None)
-note(f"VIDEO TEST model: {model}")
+model = "gemini-3.5-flash"
 q = ("This 2-second video shows full-screen color flashes. List every color in order, then say how many separate beeps you hear. "
      "Return JSON {\"colors\": [..], \"beeps\": n}.")
+out = []
 for label, meta in (("default fps (1)", None), ("fps=8", {"fps": 8})):
     part = {"inline_data": {"mime_type": "video/mp4", "data": b64}}
     if meta: part["video_metadata"] = meta
     st, r = call(f"/models/{model}:generateContent", {"contents": [{"parts": [part, {"text": q}]}],
                  "generationConfig": {"response_mime_type": "application/json", "temperature": 0}})
     if st != 200:
-        note(f"VIDEO {label}: HTTP {st} {r}"); continue
+        out.append(f"{label}: HTTP {st} {r}"); continue
     txt = r["candidates"][0]["content"]["parts"][0]["text"]
     det = {d["modality"]: d["tokenCount"] for d in r.get("usageMetadata", {}).get("promptTokensDetails", [])}
-    note(f"VIDEO {label}: answer={txt.strip()[:200]} | prompt tokens by type={det}")
-# run 1793509801
+    out.append(f"{label}: answer={' '.join(txt.split())[:170]} | tokens={det}")
+note(f"VIDEO TEST on {model} (truth: red,green,blue,yellow,white,magenta,cyan,orange + 4 beeps) -> " + " || ".join(out))
+# run 2

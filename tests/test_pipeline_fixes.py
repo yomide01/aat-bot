@@ -94,6 +94,16 @@ class CaptionMatchesVideo(unittest.TestCase):
         self.assertNotIn("cameraman", (res["title"] + res["banner_title"]).lower())
         self.assertTrue(res["packaging_guard"].startswith("fallback"))
 
+    def test_third_attempt_drops_the_concept_and_gets_a_real_title_before_any_bland_fallback(self):
+        scored = [clip(i, premise=(i == 1)) for i in range(1, 7)]
+        bad = "5 Times The Cameraman Completely Lost It Laughing #Shorts"
+        brain = FakeBrain([bad, bad, "Rink Wall Slide And 4 More Cringe Disasters #Shorts"])
+        res = self.run_compile(brain, scored)
+        self.assertEqual(len(brain.calls), 3)
+        self.assertIn("no pre-chosen concept", brain.calls[2]["seed_topic"])
+        self.assertEqual(res["title"], "Rink Wall Slide And 4 More Cringe Disasters #Shorts")
+        self.assertEqual(res["packaging_guard"], "passed (grounded rewrite)")
+
     def test_concept_title_allowed_when_every_clip_really_matches(self):
         scored = [clip(i, premise=True) for i in range(1, 7)]
         brain = FakeBrain(["5 Times The Cameraman Completely Lost It Laughing #Shorts"])

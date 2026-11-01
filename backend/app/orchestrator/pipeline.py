@@ -192,8 +192,29 @@ class ViralVideoPipeline:
                 pk["guard"] = "passed" if attempt == 0 else "passed after rewrite"
                 return pk
             logger.warning(f"Packaging rejected by fact-check (attempt {attempt + 1}): {notes}")
+        first_notes = list(notes)
+        # Third try: forget the pre-chosen concept entirely (it is what keeps getting parroted) and title the video
+        # purely from what the clips really show. Still checked against the concept's words and fact-checked.
+        try:
+            pk = self.brain.generate_dynamic_short_packaging(
+                niche_id=niche, seed_topic="(no pre-chosen concept: title it ONLY from the real clip descriptions)", ranked_clips=clips,
+                credits_text=credits_str, trending_titles=trending_titles, used_titles=used_titles, strategy_directives=strategy,
+                premise_verified=False, matching_count=matching, revision_notes=first_notes or None,
+            )
+            if str(pk.get("banner_title", "")).startswith("("):
+                pk["banner_title"] = packaging_guard.safe_packaging(niche, clips, "23")["banner_title"]
+            notes = packaging_guard.claim_issues(pk["video_title"], pk["banner_title"], topic, matching, total, False)
+            if not notes:
+                chk = self.brain.verify_packaging_claims(pk["video_title"], pk["banner_title"], pk["description"], clips)
+                notes = [] if chk.get("ok", True) else list(chk.get("issues") or ["unspecified false claim"])
+            if not notes:
+                pk["guard"] = "passed (grounded rewrite)"
+                return pk
+            first_notes += notes
+        except Exception as exc:  # never let packaging crash the run
+            logger.warning(f"Grounded title attempt failed: {exc}")
         pk = packaging_guard.safe_packaging(niche, clips, self.brain.CATEGORY_MAP.get(niche, "23"))
-        pk["guard"] = "fallback: " + "; ".join(notes)[:200]
+        pk["guard"] = "fallback: " + "; ".join(first_notes)[:300]
         return pk
 
     def _fallback_score(self, clip: Dict[str, Any], topic: str) -> float:
@@ -494,4 +515,5 @@ class ViralVideoPipeline:
             "credits": credits_str,
             "final_clips": clips,
             "packaging_guard": packaging.get("guard", ""),
+            "premise_matching": sum(1 for c in clips if c.get("premise_shown")),
         }

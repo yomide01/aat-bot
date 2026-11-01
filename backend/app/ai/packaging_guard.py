@@ -32,7 +32,9 @@ def claim_issues(title: str, banner: str, topic: str, matching: int, total: int,
     used = [w for w in words if w in text]
     if _norm(title).startswith(_norm(topic)[:30]) and _norm(topic):
         issues.append("the title just repeats the pre-chosen concept, but not every clip shows it")
-    if words and len(used) >= min(2, len(words)):
+    # A single everyday word ("embarrassing") can be truthfully used; only a multi-word echo of the concept is suspicious.
+    # Subtler cases are handled by the independent AI fact-check against the real clip descriptions.
+    if len(words) >= 2 and len(used) >= 2:
         issues.append(f"the title/banner claims the concept ({', '.join(used)}) but only {matching} of {total} clips actually show it")
     for m in COUNT_RE.finditer(title):
         n = int(m.group(1)) if m.group(1).isdigit() else WORDNUM[m.group(1).lower()]

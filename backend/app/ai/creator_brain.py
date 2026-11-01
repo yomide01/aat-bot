@@ -52,8 +52,8 @@ class GeminiCreatorBrain:
         self.api_key = api_key
         self.model = model
 
-    def _ordered_models(self, light: bool = False) -> List[str]:
-        return ordered_active_models(light=light)
+    def _ordered_models(self, light: bool = False, has_video: bool = False) -> List[str]:
+        return ordered_active_models(light=light, kind="video" if has_video else "text")
 
     def _call_gemini_json(
         self,
@@ -68,7 +68,7 @@ class GeminiCreatorBrain:
             "generationConfig": {"response_mime_type": "application/json", "temperature": temperature},
         }
         last_err = None
-        for model_name in self._ordered_models(light):
+        for model_name in self._ordered_models(light, has_video=any("inline_data" in p for p in parts)):
             endpoint = f"{self.BASE_URL}/{model_name}:generateContent"
             try:
                 with httpx.Client(timeout=httpx.Timeout(timeout, connect=10.0), headers={"x-goog-api-key": self.api_key}) as client:

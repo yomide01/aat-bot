@@ -1,10 +1,7 @@
-name: Diagnose Gemini (models, video+audio, frame rate)
+name: Diagnose Gemini (does each model hear audio?)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/models-qa-algorithm]
-    paths: ['scripts/diagnose_gemini_video.py']
 
 jobs:
   diagnose:

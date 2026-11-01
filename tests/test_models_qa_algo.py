@@ -44,20 +44,32 @@ class Models(unittest.TestCase):
 
     def test_resting_models_are_tried_last_and_memory_survives_between_runs(self):
         mh.COOLDOWN_UNTIL.clear()
-        mh.record("gemini-3.8-flash", 503, "")
-        mh.record("gemini-3.5-flash", 429, "limit: 0")
+        mh.record("gemini-2.5-flash", 503, "")
+        mh.record("gemini-3.6-flash", 429, "limit: 0")
         order = fs.ordered_active_models()
-        self.assertEqual(order[0], "gemini-3.7-flash")
-        self.assertEqual(set(order[-2:]), {"gemini-3.8-flash", "gemini-3.5-flash"})
-        self.assertEqual(order[-1], "gemini-3.5-flash")        # longest rest goes last
+        self.assertEqual(order[0], "gemini-3.5-flash")
+        self.assertEqual(set(order[-2:]), {"gemini-2.5-flash", "gemini-3.6-flash"})
+        self.assertEqual(order[-1], "gemini-3.6-flash")        # longest rest goes last
         saved = {}
         with mock.patch("backend.app.core.gh_files.write_text", lambda path, text, token, msg: saved.update(path=path, text=text)):
             self.assertTrue(mh.save("tok"))
         mh.COOLDOWN_UNTIL.clear()
         with mock.patch("backend.app.core.gh_files.read_text", lambda path, token: saved["text"]):
             self.assertEqual(mh.load("tok"), 2)                # next run starts already knowing
-        self.assertEqual(fs.ordered_active_models()[0], "gemini-3.7-flash")
+        self.assertEqual(fs.ordered_active_models()[0], "gemini-3.5-flash")
         mh.COOLDOWN_UNTIL.clear()
+
+    def test_video_watching_prefers_the_model_that_hears_audio_and_is_fast(self):
+        mh.COOLDOWN_UNTIL.clear()
+        self.assertEqual(fs.ordered_active_models()[0], "gemini-2.5-flash")                    # verified: hears audio, 1-3 s
+        self.assertEqual(fs.ordered_active_models(kind="text")[0], "gemini-3.6-flash")         # writing: fast newer model
+        self.assertEqual(fs.ordered_active_models(light=True)[0], "gemini-3.5-flash-lite")     # fact-check: cheapest
+        # the slow / frequently overloaded models are last resorts in both pools
+        self.assertEqual(set(fs.VIDEO_POOL[4:6]), {"gemini-3.8-flash", "gemini-3.7-flash"})
+        self.assertEqual(set(fs.TEXT_POOL[4:6]), {"gemini-3.8-flash", "gemini-3.7-flash"})
+        brain = GeminiCreatorBrain.__new__(GeminiCreatorBrain)
+        self.assertEqual(brain._ordered_models(has_video=True)[0], "gemini-2.5-flash")
+        self.assertEqual(brain._ordered_models(has_video=False)[0], "gemini-3.6-flash")
 
 
 class WatchesLikeAHuman(unittest.TestCase):

@@ -395,14 +395,7 @@ class YouTubeShortsClient:
                             shares = int(deep.get("shares") or 0)
                             subs_gained = int(deep.get("subscribersGained") or 0)
 
-                            if views >= 2000 or velocity_vph >= 55.0:
-                                algo_tier = "BREAKOUT_SEED (High Algorithmic Push)"
-                            elif views >= 1000:
-                                algo_tier = "HEALTHY_SEED (Strong Test Pool)"
-                            elif age_hrs < 12.0:
-                                algo_tier = "WARMING_UP (Early Seed Testing)"
-                            else:
-                                algo_tier = "CAPPED_SEED (Stalled Before Phase 2)"
+                            algo_tier = ""  # filled in honestly (vs. the channel median) by algorithm_playbook
 
                             analytics_summary["recent_videos"].append({
                                 "id": vid_id,

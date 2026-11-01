@@ -54,12 +54,12 @@ flt += f"concat=n={len(colors)}:v=1:a=0[v]"
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-f", "lavfi", "-i", "aevalsrc='sin(2*PI*880*t)*lt(mod(t,0.5),0.12)':d=2:s=16000",
                 "-filter_complex", flt, "-map", "[v]", "-map", f"{len(colors)}:a", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(vid)], check=True)
 b64 = base64.b64encode(vid.read_bytes()).decode()
-models_to_test = [m for m in ("gemini-2.5-flash", "gemini-3.6-flash") if m in healthy] or healthy[:1]
+models_to_test = [m for m in ("gemini-2.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite") if m in healthy][:2] or healthy[:1]
 q = ("This 2-second video shows full-screen color flashes. List every color in order, then say how many separate beeps you hear. "
      "Return JSON {\"colors\": [..], \"beeps\": n}.")
 for model in models_to_test:
   out = []
-  for label, meta in (("default fps (1)", None), ("fps=8", {"fps": 8})):
+  for label, meta in (("old default (1 fps)", None), ("NEW bot setting (4 fps)", {"fps": 4.0})):
       part = {"inline_data": {"mime_type": "video/mp4", "data": b64}}
       if meta: part["video_metadata"] = meta
       st, r = call(f"/models/{model}:generateContent", {"contents": [{"parts": [part, {"text": q}]}],
@@ -71,4 +71,4 @@ for model in models_to_test:
       out.append(f"{label}: answer={' '.join(txt.split())[:170]} | tokens={det}")
   note(f"VIDEO TEST on {model} (truth: red,green,blue,yellow,white,magenta,cyan,orange + 4 beeps) -> " + " || ".join(out))
   # run 2
-# run 3
+# run 4

@@ -1,11 +1,11 @@
 {
-  "niche": "embarrassing_moments",
-  "subniche_label": "Most Embarrassing Moments Caught on Camera",
-  "seed_topic": "Ranking Embarrassing Moments That Hurt To Watch",
+  "niche": "wedding_party_fails",
+  "subniche_label": "Wedding & Party Disasters",
+  "seed_topic": "Ranking Party Moments That Turned Into Pure Chaos",
   "analytics_overview": {
-    "subscribers": 5,
-    "total_views": 8649,
-    "total_videos": 4,
+    "subscribers": 6,
+    "total_views": 10082,
+    "total_videos": 5,
     "traffic_sources": [
       {
         "source": "SHORTS",
@@ -108,17 +108,39 @@
         "share_pct": 1.6
       }
     ],
-    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,591 views)",
+    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,598 views)",
     "published_videos": [
+      {
+        "id": "FGb-Qwk3Yjg",
+        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
+        "published_wat": "2026-11-01 13:49 WAT",
+        "hour_wat": 13,
+        "day_of_week": "Sunday",
+        "age_hours": 6.9,
+        "duration_sec": 60,
+        "views": 1143,
+        "velocity_vph": 165.7,
+        "likes": 31,
+        "like_rate_pct": 2.71,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 0.0,
+        "avg_view_pct": 0.0,
+        "watch_minutes": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "algo_tier": "too new to judge (under 24h)",
+        "url": "https://www.youtube.com/shorts/FGb-Qwk3Yjg"
+      },
       {
         "id": "pleUQzO5Oyo",
         "title": "When Pure Momentum Overpowers Gravity #Shorts",
         "published_wat": "2026-10-31 21:10 WAT",
         "hour_wat": 21,
         "day_of_week": "Saturday",
-        "age_hours": 16.5,
+        "age_hours": 23.6,
         "duration_sec": 36,
-        "views": 10,
+        "views": 15,
         "velocity_vph": 0.6,
         "likes": 0,
         "like_rate_pct": 0.0,
@@ -138,12 +160,12 @@
         "published_wat": "2026-10-29 23:50 WAT",
         "hour_wat": 23,
         "day_of_week": "Thursday",
-        "age_hours": 61.8,
+        "age_hours": 68.9,
         "duration_sec": 57,
-        "views": 2725,
-        "velocity_vph": 44.1,
-        "likes": 47,
-        "like_rate_pct": 1.72,
+        "views": 2999,
+        "velocity_vph": 43.5,
+        "likes": 50,
+        "like_rate_pct": 1.67,
         "comments": 0,
         "comment_rate_pct": 0.0,
         "avg_view_duration_sec": 26.0,
@@ -151,7 +173,7 @@
         "watch_minutes": 369,
         "shares": 0,
         "subs_gained": 0,
-        "algo_tier": "35% above your median",
+        "algo_tier": "126% above your median",
         "url": "https://www.youtube.com/shorts/lYsvH9X9tgI"
       },
       {
@@ -160,12 +182,12 @@
         "published_wat": "2026-10-28 19:15 WAT",
         "hour_wat": 19,
         "day_of_week": "Wednesday",
-        "age_hours": 90.4,
+        "age_hours": 97.5,
         "duration_sec": 52,
-        "views": 4591,
-        "velocity_vph": 63.8,
+        "views": 4598,
+        "velocity_vph": 63.9,
         "likes": 37,
-        "like_rate_pct": 0.81,
+        "like_rate_pct": 0.8,
         "comments": 0,
         "comment_rate_pct": 0.0,
         "avg_view_duration_sec": 24.0,
@@ -173,7 +195,7 @@
         "watch_minutes": 619,
         "shares": 0,
         "subs_gained": 2,
-        "algo_tier": "127% above your median",
+        "algo_tier": "246% above your median",
         "url": "https://www.youtube.com/shorts/aQeSmZ8ru9I"
       },
       {
@@ -182,12 +204,12 @@
         "published_wat": "2026-10-27 21:08 WAT",
         "hour_wat": 21,
         "day_of_week": "Tuesday",
-        "age_hours": 112.5,
+        "age_hours": 119.6,
         "duration_sec": 22,
-        "views": 1323,
+        "views": 1327,
         "velocity_vph": 18.4,
         "likes": 21,
-        "like_rate_pct": 1.59,
+        "like_rate_pct": 1.58,
         "comments": 0,
         "comment_rate_pct": 0.0,
         "avg_view_duration_sec": 15.0,
@@ -195,137 +217,134 @@
         "watch_minutes": 114,
         "shares": 1,
         "subs_gained": 0,
-        "algo_tier": "35% below your median",
+        "algo_tier": "0% above your median",
         "url": "https://www.youtube.com/shorts/bUkmWrxpERU"
       }
     ]
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel is actively being distributed in the Shorts feed with over 90% of views coming from it, showing no signs of suppression.",
+    "shadowban_or_seed_status": "YouTube is actively serving your Shorts to feeds with over 90% feed traffic, so your channel is not suppressed.",
     "per_video_autopsy": [
       {
+        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
+        "metrics": "1,143 views | 2.71% likes | 0 comments",
+        "verdict": "Too new to judge final reach, but initial view rate and likes are decent."
+      },
+      {
         "title": "When Pure Momentum Overpowers Gravity #Shorts",
-        "metrics": "10 views, 0% likes, 0 comments",
-        "verdict": "It is under 24 hours old and too early to evaluate performance."
+        "metrics": "15 views | 0.0% likes | 0 comments",
+        "verdict": "Too early to judge final performance since it was published under 24 hours ago."
       },
       {
         "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
-        "metrics": "2,725 views, 1.72% likes, 46.6% AVP",
-        "verdict": "Decent view volume but weak retention due to a 57-second runtime."
+        "metrics": "2,999 views | 1.67% likes | 46.6% AVP",
+        "verdict": "Got solid reach, but retention under 50% limited further distribution."
       },
       {
         "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
-        "metrics": "4,591 views, 0.81% likes, 46.5% AVP",
-        "verdict": "Highest view count on the channel, though audience engagement remains extremely low."
+        "metrics": "4,598 views | 0.80% likes | 46.5% AVP",
+        "verdict": "Highest views on the channel, yet very low like rates suggest passive watching."
       },
       {
         "title": "Ranking The Funniest Cameraman Laughs (Wait For #1!) #Shorts",
-        "metrics": "1,323 views, 1.59% likes, 72.7% AVP",
-        "verdict": "High retention rate of 72.7% was helped by a much shorter 22-second length."
+        "metrics": "1,327 views | 1.58% likes | 72.7% AVP",
+        "verdict": "Shorter length drove high 72.7% retention, showing strong hold potential."
       }
     ],
-    "viral_vs_stalled_reason": "The top video featured a strong initial concept, but four videos are not enough data to prove a clear pattern.",
-    "engagement_diagnosis": "Viewers are watching without interacting, so ask a genuine question about which funny clip was actually best.",
-    "peak_timing_insight": "With only four published videos, it is impossible to determine an optimal upload hour yet.",
-    "ranking_tactic": "Place the second funniest clip first to hook viewers immediately and put your absolute funniest clip at number three.",
-    "editing_pacing_sec": 8.5,
-    "packaging_directive": "Lead with an honest, hilarious claim about the clips that delivers immediately without using clickbait gimmicks.",
-    "like_rate_pct": 1.21,
+    "viral_vs_stalled_reason": "With only five videos published so far, there is not enough channel data to determine a single cause for view differences.",
+    "engagement_diagnosis": "Viewers watch but rarely interact, so ask a genuine question about a clip's moment to prompt real comments.",
+    "peak_timing_insight": "With only five uploads on record, it is impossible to determine a best upload hour yet.",
+    "ranking_tactic": "Put your fastest hook first, solid clips in the middle, and save the absolute funniest clip for the final payoff.",
+    "editing_pacing_sec": 9.5,
+    "packaging_directive": "State the funny premise directly in the first four words of the title without using repeated bait phrases.",
+    "like_rate_pct": 1.38,
     "comment_rate_pct": 0.0,
     "active_model": "gemini-3.6-flash"
   },
   "viral_queries": [
-    "embarrassing moment caught on camera",
-    "people dying inside funny",
-    "awkward public fail moment",
-    "premature celebration fail"
+    "wedding fail funny moment",
+    "dance floor fail caught on camera",
+    "birthday cake fail hilarious",
+    "party fail moment"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@toniandryanpodcast/video/7426539381428686088",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@pirateprincessjess/video/7373446240626822442",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@snl.tv1/video/7312455647566564641",
-      "reason": "compilation title rejected"
-    },
-    {
-      "url": "https://www.tiktok.com/@katievanslyke/video/7459531440624192814",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@snl.tv1/video/7312404427875290400",
-      "reason": "compilation title rejected"
-    },
-    {
-      "url": "https://www.tiktok.com/@annieoquigley/video/7503584515126988034",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@stony_3605/video/7503309680379219205",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@callmedann.y/video/7507422398724001054",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@simplyfoodbyty/video/7654599055363869966",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@the.specials.official/video/7623865905533062402",
+      "url": "https://www.tiktok.com/@imjoshhuggett/video/7343769268997082375",
       "reason": "rejected: viral=8.8 humor=8.6 funny=True"
+    },
+    {
+      "url": "https://www.tiktok.com/@overtime/video/7533098604450336055",
+      "reason": "ERROR: [TikTok] 7533098604450336055: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@ndasdnr/video/7436911895103212822",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@amandascheller/video/7343776362940960006",
+      "reason": "ERROR: [TikTok] 7343776362940960006: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@outtakesandbloopers/video/7368940788312526113",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7477698700299488543",
+      "reason": "skipped: max 1 clip per creator (espn)"
+    },
+    {
+      "url": "https://www.tiktok.com/@trend_trove90/video/7496571369736490248",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@kevinmwik/video/7574800845502450966",
+      "reason": "rejected: viral=6.5 humor=7.0 funny=True"
     }
   ],
   "candidates": 30,
   "scored": 9,
   "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
+  "final_title": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
   "segments": [
     {
       "rank": 5,
-      "rank_label": "Elevator Crash",
-      "what_happens": "A woman filming a 'cute clip' in an elevator mirror is interrupted by a man who walks in, blocks her shot, and then loudly comments, \"I smell that shit.\"",
+      "rank_label": "Best Man Vomit",
+      "what_happens": "A groomsman violently vomits during a wedding ceremony right as the officiant announces the newly married couple.",
       "start_sec": 0.0,
-      "duration": 7.8,
-      "raw_duration": 7.8
+      "duration": 13.8,
+      "raw_duration": 23.4
     },
     {
       "rank": 4,
-      "rank_label": "Security Party",
-      "what_happens": "A young woman, just hired for a new job, is caught on security camera performing an uninhibited, joyful dance in a parking lot.",
+      "rank_label": "Backflip Disaster",
+      "what_happens": "A guest hype-dancing at a wedding attempts an ambitious backflip trick over a friend, crashing flat on the floor.",
       "start_sec": 0.0,
-      "duration": 9.97,
-      "raw_duration": 9.966667
+      "duration": 10.4,
+      "raw_duration": 10.40254
     },
     {
       "rank": 3,
-      "rank_label": "Liability Friend",
-      "what_happens": "Two friends sit on a bench, one introduces the other as a 'liability'. The friend then makes an incredibly inappropriate comment about cancer, causing the first friend to react in horrified embarrassment.",
+      "rank_label": "Cameraman Ditch",
+      "what_happens": "A wedding cameraman attempts an acrobatic low-angle shot, falls backward into a ditch, then recovers, smiling, as the wedding party looks on in shock.",
       "start_sec": 0.0,
-      "duration": 20.43,
-      "raw_duration": 20.433333
+      "duration": 16.44,
+      "raw_duration": 16.438005
     },
     {
       "rank": 2,
-      "rank_label": "Static Hair Shock",
-      "what_happens": "A woman in a car poses and adjusts her hair, only for it to suddenly stand straight up due to static electricity, causing her to smile awkwardly.",
+      "rank_label": "Altar Dip Fail",
+      "what_happens": "A groom attempts an ambitious wedding dip kiss, loses his balance, and tumbles backward to the ground with his bride.",
       "start_sec": 0.0,
-      "duration": 13.37,
-      "raw_duration": 13.372993
+      "duration": 12.42,
+      "raw_duration": 12.415986
     },
     {
       "rank": 1,
-      "rank_label": "Rink Wall Slide",
-      "what_happens": "A figure skater attempts a move, falls, and slides awkwardly across the ice, ending up against the rink wall.",
+      "rank_label": "Grandma Tower Drop",
+      "what_happens": "Grandma pulls a glass from the bottom row of a wedding champagne tower, bringing down the entire glass pyramid before taking a casual sip.",
       "start_sec": 0.0,
-      "duration": 8.13,
-      "raw_duration": 8.133333
+      "duration": 17.51,
+      "raw_duration": 17.512993
     }
   ]
 }

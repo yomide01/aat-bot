@@ -1,49 +1,32 @@
-# Environment & Secrets (CRITICAL - NEVER COMMIT)
+# Secrets
 .env
 .env.*
-*.env
+!.env.example
 *.pem
 *.key
 *client_secret*.json
-backend/.env
-data/private/
 
-# Python caches
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-env/
-venv/
-ENV/
+*.egg-info/
 build/
 dist/
-*.egg-info/
+.venv/
+venv/
 
-# Media, Temp Video Renders & Local State
-data/clips/*
-data/output/*
-data/reports/*
-data/score_frames/
-data/*.json
-data/banner_*.png
-data/ranking_concat.txt
-data/rank_segment_*.mp4
-data/pending/local_job.json
-!data/clips/.gitkeep
-!data/output/.gitkeep
+# Runtime scratch (downloads, renders, pending job). Persistent bot state lives on the `bot-state` branch.
+/data/
+
+# Media
 *.mp4
 *.mp3
 *.wav
 *.mkv
 *.webm
 
-# OS & Editor files
+# Editors / OS
 .DS_Store
 Thumbs.db
-desktop.ini
 .vscode/
 .idea/
-*.swp
-*.swo

@@ -1,5 +1,5 @@
 {
-  "status": "awaiting",
+  "status": "posting",
   "run_id": "41343258711",
   "artifact": "aat-pending",
   "topic": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
@@ -678,9 +678,9 @@
   ],
   "category_id": "23",
   "video_name": "master_youtube_shorts.mp4",
-  "tg_offset": 556777445,
+  "tg_offset": 556777469,
   "video_id": "",
   "url": "",
-  "updated": "2026-11-01 20:33:35 UTC",
-  "updated_ts": 1793565215
+  "updated": "2026-11-02 01:24:24 UTC",
+  "updated_ts": 1793582664
 }

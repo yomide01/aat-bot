@@ -1,0 +1,350 @@
+{
+  "niche": "wedding_party_fails",
+  "subniche_label": "Wedding & Party Disasters",
+  "seed_topic": "Ranking Party Moments That Turned Into Pure Chaos",
+  "analytics_overview": {
+    "subscribers": 6,
+    "total_views": 10082,
+    "total_videos": 5,
+    "traffic_sources": [
+      {
+        "source": "SHORTS",
+        "views": 4636,
+        "watch_minutes": 1055,
+        "share_pct": 90.9
+      },
+      {
+        "source": "YT_SEARCH",
+        "views": 398,
+        "watch_minutes": 56,
+        "share_pct": 7.8
+      },
+      {
+        "source": "YT_OTHER_PAGE",
+        "views": 37,
+        "watch_minutes": 6,
+        "share_pct": 0.7
+      },
+      {
+        "source": "YT_CHANNEL",
+        "views": 23,
+        "watch_minutes": 4,
+        "share_pct": 0.5
+      },
+      {
+        "source": "EXT_URL",
+        "views": 3,
+        "watch_minutes": 0,
+        "share_pct": 0.1
+      },
+      {
+        "source": "NOTIFICATION",
+        "views": 3,
+        "watch_minutes": 0,
+        "share_pct": 0.1
+      },
+      {
+        "source": "SUBSCRIBER",
+        "views": 2,
+        "watch_minutes": 0,
+        "share_pct": 0.0
+      }
+    ],
+    "top_countries": [
+      {
+        "country": "US",
+        "views": 2845,
+        "watch_minutes": 604,
+        "avg_view_pct": 47.1,
+        "share_pct": 76.9
+      },
+      {
+        "country": "ID",
+        "views": 248,
+        "watch_minutes": 57,
+        "avg_view_pct": 49.4,
+        "share_pct": 6.7
+      },
+      {
+        "country": "IN",
+        "views": 155,
+        "watch_minutes": 33,
+        "avg_view_pct": 47.5,
+        "share_pct": 4.2
+      },
+      {
+        "country": "BR",
+        "views": 112,
+        "watch_minutes": 26,
+        "avg_view_pct": 46.1,
+        "share_pct": 3.0
+      },
+      {
+        "country": "PH",
+        "views": 109,
+        "watch_minutes": 26,
+        "avg_view_pct": 42.0,
+        "share_pct": 2.9
+      },
+      {
+        "country": "GB",
+        "views": 102,
+        "watch_minutes": 24,
+        "avg_view_pct": 44.4,
+        "share_pct": 2.8
+      },
+      {
+        "country": "MX",
+        "views": 69,
+        "watch_minutes": 16,
+        "avg_view_pct": 37.7,
+        "share_pct": 1.9
+      },
+      {
+        "country": "AU",
+        "views": 59,
+        "watch_minutes": 15,
+        "avg_view_pct": 43.9,
+        "share_pct": 1.6
+      }
+    ],
+    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,598 views)",
+    "published_videos": [
+      {
+        "id": "FGb-Qwk3Yjg",
+        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
+        "published_wat": "2026-11-01 13:49 WAT",
+        "hour_wat": 13,
+        "day_of_week": "Sunday",
+        "age_hours": 6.9,
+        "duration_sec": 60,
+        "views": 1143,
+        "velocity_vph": 165.7,
+        "likes": 31,
+        "like_rate_pct": 2.71,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 0.0,
+        "avg_view_pct": 0.0,
+        "watch_minutes": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "algo_tier": "too new to judge (under 24h)",
+        "url": "https://www.youtube.com/shorts/FGb-Qwk3Yjg"
+      },
+      {
+        "id": "pleUQzO5Oyo",
+        "title": "When Pure Momentum Overpowers Gravity #Shorts",
+        "published_wat": "2026-10-31 21:10 WAT",
+        "hour_wat": 21,
+        "day_of_week": "Saturday",
+        "age_hours": 23.6,
+        "duration_sec": 36,
+        "views": 15,
+        "velocity_vph": 0.6,
+        "likes": 0,
+        "like_rate_pct": 0.0,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 0.0,
+        "avg_view_pct": 0.0,
+        "watch_minutes": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "algo_tier": "too new to judge (under 24h)",
+        "url": "https://www.youtube.com/shorts/pleUQzO5Oyo"
+      },
+      {
+        "id": "lYsvH9X9tgI",
+        "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
+        "published_wat": "2026-10-29 23:50 WAT",
+        "hour_wat": 23,
+        "day_of_week": "Thursday",
+        "age_hours": 68.9,
+        "duration_sec": 57,
+        "views": 2999,
+        "velocity_vph": 43.5,
+        "likes": 50,
+        "like_rate_pct": 1.67,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 26.0,
+        "avg_view_pct": 46.6,
+        "watch_minutes": 369,
+        "shares": 0,
+        "subs_gained": 0,
+        "algo_tier": "126% above your median",
+        "url": "https://www.youtube.com/shorts/lYsvH9X9tgI"
+      },
+      {
+        "id": "aQeSmZ8ru9I",
+        "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
+        "published_wat": "2026-10-28 19:15 WAT",
+        "hour_wat": 19,
+        "day_of_week": "Wednesday",
+        "age_hours": 97.5,
+        "duration_sec": 52,
+        "views": 4598,
+        "velocity_vph": 63.9,
+        "likes": 37,
+        "like_rate_pct": 0.8,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 24.0,
+        "avg_view_pct": 46.5,
+        "watch_minutes": 619,
+        "shares": 0,
+        "subs_gained": 2,
+        "algo_tier": "246% above your median",
+        "url": "https://www.youtube.com/shorts/aQeSmZ8ru9I"
+      },
+      {
+        "id": "bUkmWrxpERU",
+        "title": "Ranking The Funniest Cameraman Laughs (Wait For #1!) #Shorts",
+        "published_wat": "2026-10-27 21:08 WAT",
+        "hour_wat": 21,
+        "day_of_week": "Tuesday",
+        "age_hours": 119.6,
+        "duration_sec": 22,
+        "views": 1327,
+        "velocity_vph": 18.4,
+        "likes": 21,
+        "like_rate_pct": 1.58,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 15.0,
+        "avg_view_pct": 72.7,
+        "watch_minutes": 114,
+        "shares": 1,
+        "subs_gained": 0,
+        "algo_tier": "0% above your median",
+        "url": "https://www.youtube.com/shorts/bUkmWrxpERU"
+      }
+    ]
+  },
+  "strategy": {
+    "shadowban_or_seed_status": "YouTube is actively serving your Shorts to feeds with over 90% feed traffic, so your channel is not suppressed.",
+    "per_video_autopsy": [
+      {
+        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
+        "metrics": "1,143 views | 2.71% likes | 0 comments",
+        "verdict": "Too new to judge final reach, but initial view rate and likes are decent."
+      },
+      {
+        "title": "When Pure Momentum Overpowers Gravity #Shorts",
+        "metrics": "15 views | 0.0% likes | 0 comments",
+        "verdict": "Too early to judge final performance since it was published under 24 hours ago."
+      },
+      {
+        "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
+        "metrics": "2,999 views | 1.67% likes | 46.6% AVP",
+        "verdict": "Got solid reach, but retention under 50% limited further distribution."
+      },
+      {
+        "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
+        "metrics": "4,598 views | 0.80% likes | 46.5% AVP",
+        "verdict": "Highest views on the channel, yet very low like rates suggest passive watching."
+      },
+      {
+        "title": "Ranking The Funniest Cameraman Laughs (Wait For #1!) #Shorts",
+        "metrics": "1,327 views | 1.58% likes | 72.7% AVP",
+        "verdict": "Shorter length drove high 72.7% retention, showing strong hold potential."
+      }
+    ],
+    "viral_vs_stalled_reason": "With only five videos published so far, there is not enough channel data to determine a single cause for view differences.",
+    "engagement_diagnosis": "Viewers watch but rarely interact, so ask a genuine question about a clip's moment to prompt real comments.",
+    "peak_timing_insight": "With only five uploads on record, it is impossible to determine a best upload hour yet.",
+    "ranking_tactic": "Put your fastest hook first, solid clips in the middle, and save the absolute funniest clip for the final payoff.",
+    "editing_pacing_sec": 9.5,
+    "packaging_directive": "State the funny premise directly in the first four words of the title without using repeated bait phrases.",
+    "like_rate_pct": 1.38,
+    "comment_rate_pct": 0.0,
+    "active_model": "gemini-3.6-flash"
+  },
+  "viral_queries": [
+    "wedding fail funny moment",
+    "dance floor fail caught on camera",
+    "birthday cake fail hilarious",
+    "party fail moment"
+  ],
+  "failures": [
+    {
+      "url": "https://www.tiktok.com/@imjoshhuggett/video/7343769268997082375",
+      "reason": "rejected: viral=8.8 humor=8.6 funny=True"
+    },
+    {
+      "url": "https://www.tiktok.com/@overtime/video/7533098604450336055",
+      "reason": "ERROR: [TikTok] 7533098604450336055: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@ndasdnr/video/7436911895103212822",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@amandascheller/video/7343776362940960006",
+      "reason": "ERROR: [TikTok] 7343776362940960006: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@outtakesandbloopers/video/7368940788312526113",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7477698700299488543",
+      "reason": "skipped: max 1 clip per creator (espn)"
+    },
+    {
+      "url": "https://www.tiktok.com/@trend_trove90/video/7496571369736490248",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@kevinmwik/video/7574800845502450966",
+      "reason": "rejected: viral=6.5 humor=7.0 funny=True"
+    }
+  ],
+  "candidates": 30,
+  "scored": 9,
+  "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
+  "final_title": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
+  "segments": [
+    {
+      "rank": 5,
+      "rank_label": "Best Man Vomit",
+      "what_happens": "A groomsman violently vomits during a wedding ceremony right as the officiant announces the newly married couple.",
+      "start_sec": 0.0,
+      "duration": 13.8,
+      "raw_duration": 23.4
+    },
+    {
+      "rank": 4,
+      "rank_label": "Backflip Disaster",
+      "what_happens": "A guest hype-dancing at a wedding attempts an ambitious backflip trick over a friend, crashing flat on the floor.",
+      "start_sec": 0.0,
+      "duration": 10.4,
+      "raw_duration": 10.40254
+    },
+    {
+      "rank": 3,
+      "rank_label": "Cameraman Ditch",
+      "what_happens": "A wedding cameraman attempts an acrobatic low-angle shot, falls backward into a ditch, then recovers, smiling, as the wedding party looks on in shock.",
+      "start_sec": 0.0,
+      "duration": 16.44,
+      "raw_duration": 16.438005
+    },
+    {
+      "rank": 2,
+      "rank_label": "Altar Dip Fail",
+      "what_happens": "A groom attempts an ambitious wedding dip kiss, loses his balance, and tumbles backward to the ground with his bride.",
+      "start_sec": 0.0,
+      "duration": 12.42,
+      "raw_duration": 12.415986
+    },
+    {
+      "rank": 1,
+      "rank_label": "Grandma Tower Drop",
+      "what_happens": "Grandma pulls a glass from the bottom row of a wedding champagne tower, bringing down the entire glass pyramid before taking a casual sip.",
+      "start_sec": 0.0,
+      "duration": 17.51,
+      "raw_duration": 17.512993
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "status": "awaiting",
+  "status": "posting",
   "run_id": "41718959421",
   "artifact": "aat-pending",
   "topic": "5 Moments Ranked: #1 Is Sassy Math Lesson #Shorts",
@@ -840,9 +840,9 @@
   ],
   "category_id": "15",
   "video_name": "master_youtube_shorts.mp4",
-  "tg_offset": 556777478,
+  "tg_offset": 556777479,
   "video_id": "",
   "url": "",
-  "updated": "2026-11-03 21:20:59 UTC",
-  "updated_ts": 1793740859
+  "updated": "2026-11-03 21:25:46 UTC",
+  "updated_ts": 1793741146
 }

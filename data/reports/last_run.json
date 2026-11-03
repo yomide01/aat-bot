@@ -1,406 +1,186 @@
 {
-  "niche": "football_moments",
-  "subniche_label": "Funniest & Craziest Football Moments",
-  "seed_topic": "Ranking Football Moments So Wild They're Funny",
+  "niche": "cute_moments",
+  "subniche_label": "Wholesome Moments That Are Also Hilarious",
+  "seed_topic": "Ranking Wholesome Moments That Are Secretly Hilarious",
   "analytics_overview": {
-    "subscribers": 6,
-    "total_views": 10805,
-    "total_videos": 4,
-    "traffic_sources": [
-      {
-        "source": "SHORTS",
-        "views": 8016,
-        "watch_minutes": 1972,
-        "share_pct": 91.8
-      },
-      {
-        "source": "YT_SEARCH",
-        "views": 590,
-        "watch_minutes": 107,
-        "share_pct": 6.8
-      },
-      {
-        "source": "YT_CHANNEL",
-        "views": 61,
-        "watch_minutes": 11,
-        "share_pct": 0.7
-      },
-      {
-        "source": "YT_OTHER_PAGE",
-        "views": 52,
-        "watch_minutes": 11,
-        "share_pct": 0.6
-      },
-      {
-        "source": "EXT_URL",
-        "views": 3,
-        "watch_minutes": 0,
-        "share_pct": 0.0
-      },
-      {
-        "source": "NOTIFICATION",
-        "views": 3,
-        "watch_minutes": 0,
-        "share_pct": 0.0
-      },
-      {
-        "source": "SUBSCRIBER",
-        "views": 2,
-        "watch_minutes": 0,
-        "share_pct": 0.0
-      },
-      {
-        "source": "NO_LINK_OTHER",
-        "views": 1,
-        "watch_minutes": 0,
-        "share_pct": 0.0
-      }
-    ],
-    "top_countries": [
-      {
-        "country": "US",
-        "views": 3349,
-        "watch_minutes": 756,
-        "avg_view_pct": 47.1,
-        "share_pct": 61.2
-      },
-      {
-        "country": "ID",
-        "views": 556,
-        "watch_minutes": 146,
-        "avg_view_pct": 50.4,
-        "share_pct": 10.2
-      },
-      {
-        "country": "IN",
-        "views": 450,
-        "watch_minutes": 116,
-        "avg_view_pct": 50.9,
-        "share_pct": 8.2
-      },
-      {
-        "country": "PH",
-        "views": 321,
-        "watch_minutes": 85,
-        "avg_view_pct": 45.6,
-        "share_pct": 5.9
-      },
-      {
-        "country": "GB",
-        "views": 272,
-        "watch_minutes": 68,
-        "avg_view_pct": 42.8,
-        "share_pct": 5.0
-      },
-      {
-        "country": "BR",
-        "views": 194,
-        "watch_minutes": 44,
-        "avg_view_pct": 44.0,
-        "share_pct": 3.5
-      },
-      {
-        "country": "MX",
-        "views": 181,
-        "watch_minutes": 45,
-        "avg_view_pct": 40.4,
-        "share_pct": 3.3
-      },
-      {
-        "country": "DE",
-        "views": 146,
-        "watch_minutes": 42,
-        "avg_view_pct": 47.2,
-        "share_pct": 2.7
-      }
-    ],
-    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,608 views)",
-    "published_videos": [
-      {
-        "id": "teSfS3vls0w",
-        "title": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
-        "published_wat": "2026-11-02 02:25 WAT",
-        "hour_wat": 2,
-        "day_of_week": "Monday",
-        "age_hours": 21.7,
-        "duration_sec": 71,
-        "views": 1279,
-        "velocity_vph": 58.9,
-        "likes": 28,
-        "like_rate_pct": 2.19,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 0.0,
-        "avg_view_pct": 0.0,
-        "watch_minutes": 0,
-        "shares": 0,
-        "subs_gained": 0,
-        "algo_tier": "too new to judge (under 24h)",
-        "url": "https://www.youtube.com/shorts/teSfS3vls0w"
-      },
-      {
-        "id": "FGb-Qwk3Yjg",
-        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
-        "published_wat": "2026-11-01 13:49 WAT",
-        "hour_wat": 13,
-        "day_of_week": "Sunday",
-        "age_hours": 34.3,
-        "duration_sec": 60,
-        "views": 1282,
-        "velocity_vph": 37.4,
-        "likes": 32,
-        "like_rate_pct": 2.5,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 0.0,
-        "avg_view_pct": 0.0,
-        "watch_minutes": 0,
-        "shares": 0,
-        "subs_gained": 0,
-        "algo_tier": "48% below your median",
-        "url": "https://www.youtube.com/shorts/FGb-Qwk3Yjg"
-      },
-      {
-        "id": "lYsvH9X9tgI",
-        "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
-        "published_wat": "2026-10-29 23:50 WAT",
-        "hour_wat": 23,
-        "day_of_week": "Thursday",
-        "age_hours": 96.3,
-        "duration_sec": 57,
-        "views": 3636,
-        "velocity_vph": 50.5,
-        "likes": 56,
-        "like_rate_pct": 1.54,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 26.0,
-        "avg_view_pct": 46.9,
-        "watch_minutes": 717,
-        "shares": 0,
-        "subs_gained": 1,
-        "algo_tier": "48% above your median",
-        "url": "https://www.youtube.com/shorts/lYsvH9X9tgI"
-      },
-      {
-        "id": "aQeSmZ8ru9I",
-        "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
-        "published_wat": "2026-10-28 19:15 WAT",
-        "hour_wat": 19,
-        "day_of_week": "Wednesday",
-        "age_hours": 124.9,
-        "duration_sec": 52,
-        "views": 4608,
-        "velocity_vph": 64.0,
-        "likes": 37,
-        "like_rate_pct": 0.8,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 23.0,
-        "avg_view_pct": 45.0,
-        "watch_minutes": 1247,
-        "shares": 0,
-        "subs_gained": 5,
-        "algo_tier": "87% above your median",
-        "url": "https://www.youtube.com/shorts/aQeSmZ8ru9I"
-      }
-    ]
+    "subscribers": 0,
+    "total_views": 0,
+    "total_videos": 0,
+    "traffic_sources": [],
+    "top_countries": [],
+    "best_upload_window_wat": "",
+    "published_videos": []
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel is actively distributed with 92% of views coming directly from the Shorts feed.",
-    "per_video_autopsy": [
-      {
-        "title": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
-        "metrics": "1,279 views, 2.19% likes",
-        "verdict": "Too new for a full evaluation, but feed distribution remains healthy."
-      },
-      {
-        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
-        "metrics": "1,282 views, 2.50% likes",
-        "verdict": "Underperformed channel median views despite having the highest like rate."
-      },
-      {
-        "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
-        "metrics": "3,636 views, 46.9% AVP",
-        "verdict": "Gained strong views driven by solid audience retention."
-      },
-      {
-        "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
-        "metrics": "4,608 views, 45.0% AVP",
-        "verdict": "Generated the highest view count, though viewer likes remained very low."
-      }
-    ],
-    "viral_vs_stalled_reason": "The top video featured a more intriguing title hook, but four videos are not enough to confirm a trend.",
-    "engagement_diagnosis": "Viewers watch half the video but leave zero comments, so ask a simple question about a real visual highlight.",
-    "peak_timing_insight": "With only four published videos, there is not enough data to identify a best upload time.",
-    "ranking_tactic": "Put the second funniest clip first to hook viewers instantly, then save the biggest laugh for the final slot.",
+    "shadowban_or_seed_status": "The channel has no published videos yet, so test distribution has not started.",
+    "per_video_autopsy": [],
+    "viral_vs_stalled_reason": "There is not enough published content or viewer data yet to determine performance reasons.",
+    "engagement_diagnosis": "With zero current engagement, spark genuine comments today by asking a simple question about the funniest clip.",
+    "peak_timing_insight": "Without published videos, no honest claims can be made about optimal upload timing.",
+    "ranking_tactic": "Hook viewers immediately with your second best clip and place the biggest laugh at the end.",
     "editing_pacing_sec": 9.5,
-    "packaging_directive": "Start with an accurate description of the funniest clip to set clear expectations and hook viewers.",
-    "like_rate_pct": 1.42,
+    "packaging_directive": "State the exact funny situation clearly in the title without relying on cliché ranking formulas.",
+    "like_rate_pct": 0.0,
     "comment_rate_pct": 0.0,
-    "active_model": "gemini-3.5-flash"
+    "active_model": "gemini-3.6-flash"
   },
   "viral_queries": [
-    "insane football moment caught on camera",
-    "200 iq football skill goal",
-    "funny football miss reaction",
-    "unbelievable goalkeeper save"
+    "wholesome moment caught on camera",
+    "cute toddler funny reaction",
+    "adorable puppy reaction",
+    "heartwarming surprise reaction"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@espn/video/7440987179591077166",
+      "url": "https://www.tiktok.com/@theo.koford/video/7690084155169705229",
+      "reason": "rejected: compilation/news edit"
+    },
+    {
+      "url": "https://www.tiktok.com/@lifeofteaser/video/7702025118297492738",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@slappedham/video/7245152302904970498",
+      "url": "https://www.tiktok.com/@itsbrookeroberts/video/7638574605615123732",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@hrplays01/video/7500602476018683158",
+      "url": "https://www.tiktok.com/@smallex4ft11/video/7690232764800437527",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@sportsug/video/7313331503839137029",
+      "url": "https://www.tiktok.com/@eightanzzz/video/7658184917745978644",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@infinitydarks/video/7424134673623780640",
+      "url": "https://www.tiktok.com/@livvvgill/video/7675219994594299156",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@365factsdiscovery/video/7278596885097549088",
-      "reason": "rejected: story arc too long to fit without chopping"
-    },
-    {
-      "url": "https://www.tiktok.com/@ajgreene15/video/7457692130484522286",
+      "url": "https://www.tiktok.com/@doloitsme/video/7652323166408232205",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@hydracam/video/7571202231127543095",
+      "url": "https://www.tiktok.com/@puterilimaupurut_72/video/7681107594060057864",
+      "reason": "rejected: compilation/news edit"
+    },
+    {
+      "url": "https://www.tiktok.com/@usavoicenow/video/7670365964386503967",
+      "reason": "rejected: compilation/news edit"
+    },
+    {
+      "url": "https://www.tiktok.com/@itsjustjerae/video/7654982672908946701",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@funfootie/video/7474881252886088966",
+      "url": "https://www.tiktok.com/@gosh_vines_/video/7668360090738543893",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@official.football.hd/video/7480437338389220630",
+      "url": "https://www.tiktok.com/@little_babiesfun/video/7666714134116846870",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@crazy.foot.fire/video/7695540449875889440",
-      "reason": "ERROR: [TikTok] 7695540449875889440: This post may not be comfortable for some audiences. Log in for access. Use --cookies-from-browser or --cookies for the aut"
-    },
-    {
-      "url": "https://www.tiktok.com/@footballerslifestyle/video/7639687554870332692",
+      "url": "https://www.tiktok.com/@thechurcofamily/video/7625674209783516446",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@crazy.foot.fire/video/7672068446644948257",
+      "url": "https://www.tiktok.com/@tikibaby12/video/7700261744165391630",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@sixthsensetv/video/7494923266159611178",
+      "url": "https://www.tiktok.com/@ella_and_james/video/7673931076481355038",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@wadjy9/video/7664579923931172128",
+      "url": "https://www.tiktok.com/@larobenz/video/7616820470683274526",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@footballmoments.x/video/7625077653984267540",
+      "url": "https://www.tiktok.com/@janiifr/video/7674097571216002325",
+      "reason": "rejected: viral=6.5 humor=6.8 funny=True"
+    },
+    {
+      "url": "https://www.tiktok.com/@are.d.adika/video/7664650385704946964",
+      "reason": "rejected: viral=7.5 humor=7.8 funny=True"
+    },
+    {
+      "url": "https://www.tiktok.com/@ji9byeol2/video/7659266141688220929",
+      "reason": "rejected: watch failed ('list' object has no attribute 'get')"
+    },
+    {
+      "url": "https://www.tiktok.com/@prince_official_ugc/video/7641273196393663775",
+      "reason": "rejected: viral=2.5 humor=2.0 funny=False"
+    },
+    {
+      "url": "https://www.tiktok.com/@vogelsberg_family_farm/video/7619744118826159374",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@crazy.foot.fire/video/7674277145681677601",
-      "reason": "ERROR: [TikTok] 7674277145681677601: Unexpected response from webpage request; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling"
+      "url": "https://www.tiktok.com/@secret55604/video/7693015127762816277",
+      "reason": "rejected: incomplete setup or payoff"
     },
     {
-      "url": "https://www.tiktok.com/@funnyfaill0/video/7618596017281207582",
-      "reason": "ERROR: [TikTok] 7618596017281207582: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@official.football.hd/video/7461363501475351830",
+      "url": "https://www.tiktok.com/@liveactionfrenchies/video/7452555250789027103",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@footballadvanced/video/7067888731142884610",
-      "reason": "skipped: max 1 clip per creator (footballadvanced)"
-    },
-    {
-      "url": "https://www.tiktok.com/@officialfootballx/video/7507915636689980694",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@footballadvanced/video/7011932261280910593",
-      "reason": "skipped: max 1 clip per creator (footballadvanced)"
-    },
-    {
-      "url": "https://www.tiktok.com/@official.football.hd/video/7448683732636011798",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@official.football.hd/video/7495291387231882518",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@coppa.football/video/7504715021067521302",
-      "reason": "rejected: story arc too long to fit without chopping"
+      "url": "https://www.tiktok.com/@vincentvillarin31/video/7697639010285489460",
+      "reason": "rejected: compilation/news edit"
     }
   ],
   "candidates": 30,
-  "scored": 5,
+  "scored": 6,
   "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "The Goalie Caught The Ball?! Ranking Football's Most Absurd Moments #Shorts",
-  "packaging_guard": "passed (grounded rewrite)",
-  "clips_matching_concept": "5/5",
+  "final_title": "5 Moments Ranked: #1 Is Sassy Math Lesson #Shorts",
+  "packaging_guard": "fallback: The title claims all moments are 'hilarious and wholesome', but clips #4, #3, #2, and #1 are described in the evidence as having humor that fails the strict 'secretly hilarious' premise or is overtly funny rather than purely wholesome/hilarious across the board.; The description opening implies all ",
+  "clips_matching_concept": "1/5",
   "qa_summary": {
     "qa_ran": true,
-    "viral_score": 9.0,
+    "viral_score": 9.2,
     "qa_rounds": 1,
     "self_healed": null,
-    "reviewed_by_model": "gemini-2.5-flash"
+    "reviewed_by_model": "gemini-3.5-flash-lite"
   },
   "segments": [
     {
       "rank": 5,
-      "rank_label": "Camera Crash",
-      "what_happens": "A Michigan football player attempts to catch a pass near the sideline, runs full speed into a camera, and then looks dazed and confused after the collision.",
+      "rank_label": "The Squish Hug",
+      "what_happens": "A little boy calls his friend Kyle for a hug. Kyle comes over, they embrace tightly, and Kyle later comments, \"He squished me tight.\"",
       "start_sec": 0.0,
-      "duration": 10.83,
-      "raw_duration": 10.833333
+      "duration": 17.02,
+      "raw_duration": 17.02
     },
     {
       "rank": 4,
-      "rank_label": "No-Look Kick",
-      "what_happens": "A football player takes an audacious no-look penalty kick, looking away from the goal as he strikes the ball, which successfully goes past the diving goalkeeper.",
+      "rank_label": "Counting Dog",
+      "what_happens": "A man asks his dog to count, and the pup impressively taps his shoulder the exact number of times requested.",
       "start_sec": 0.0,
-      "duration": 8.71,
-      "raw_duration": 8.707007
+      "duration": 17.33,
+      "raw_duration": 17.333333
     },
     {
       "rank": 3,
-      "rank_label": "Ball Explosion",
-      "what_happens": "A player attempts to score a goal, but the ball hits a sitting player and unexpectedly pops, leading to surprised and amused reactions.",
+      "rank_label": "The Cry-Laugh",
+      "what_happens": "An adult makes a funny squeaking noise, causing a toddler to burst into an exaggerated, crying-like laugh, which makes the adult smile.",
       "start_sec": 0.0,
-      "duration": 6.87,
-      "raw_duration": 6.87354
+      "duration": 7.5,
+      "raw_duration": 20.3
     },
     {
       "rank": 2,
-      "rank_label": "Double Ankle Drop",
-      "what_happens": "A football player in blue dribbles past one defender who falls, then fakes out a second defender who also falls dramatically to the ground.",
+      "rank_label": "Grandpa's Reaction",
+      "what_happens": "A grandpa walks into the hospital expecting to meet his newborn granddaughter, only to discover she's been named after him, leading to an emotional and hilarious reaction.",
       "start_sec": 0.0,
-      "duration": 6.59,
-      "raw_duration": 6.589923
+      "duration": 20.47,
+      "raw_duration": 20.466667
     },
     {
       "rank": 1,
-      "rank_label": "Goalie Handball",
-      "what_happens": "During a football match, a free kick is taken, and the ball is headed into the box. The goalkeeper inexplicably catches the ball with his hands, leading the referee to immediately award a penalty.",
+      "rank_label": "Sassy Math Lesson",
+      "what_happens": "A young boy rings the doorbell, and his dad asks him math questions. After struggling with 2+3, he gets it right, but then hilariously calls his dad a 'dumba**' when asked about 100 minus one.",
       "start_sec": 0.0,
-      "duration": 12.59,
-      "raw_duration": 12.586009
+      "duration": 19.27,
+      "raw_duration": 19.266667
     }
   ]
 }

@@ -106,8 +106,9 @@ def prepare(niche: str, topic: str, count: int = 5) -> None:
     viral_queries = [str(q) for q in chosen.get("viral_queries", chosen["queries"])]
 
     diag = ap.diagnose(analytics)
+    youtube_ok = analytics.get("connected") is not False
     inbox.send(
-        build_started_message(sub_label, seed_topic, analytics, diag, strategy, target_pacing)
+        build_started_message(sub_label, seed_topic, analytics, diag, strategy, target_pacing, youtube_ok=youtube_ok)
     )
 
     report: Dict[str, Any] = {

@@ -25,6 +25,7 @@
 | "QA: not run" in the approval message | No Gemini model answered | Check `data/model_health.json`; quota resets at midnight Pacific |
 | Workflows stopped running | GitHub disables scheduled workflows after 60 days of repo inactivity | Re-enable in the Actions tab |
 | Approval tap does nothing | Pending video artifact expired (10 days) | Send `/reset` and run **Daily Run** again |
+| Telegram says "YouTube access lost" | Google rejected the saved login (`invalid_grant`): it expired or was revoked | Send `/login` to the Telegram bot, authorize, then send the `/youtube CODE` command it shows. See "YouTube login" below |
 | A Gemini model keeps failing | Overloaded or out of free quota | It rests automatically; see [gemini-models.md](gemini-models.md) |
 
 ## Development
@@ -37,3 +38,15 @@ python tools/diagnose_gemini.py   # needs GEMINI_API_KEY
 ```
 
 CI runs lint and tests on every push and pull request.
+
+## YouTube login
+
+The bot signs in to YouTube with an OAuth refresh token. The newest one is kept encrypted on the `bot-state` branch
+(`data/private/youtube_tokens.json`, readable only with the client secret), because a running workflow is not allowed to update
+repository secrets. Every run tries the newest saved token first, then the `YOUTUBE_REFRESH_TOKEN` secret.
+
+**If the login keeps expiring (about every 7 days):** in Google Cloud Console open *APIs & Services > OAuth consent screen* and
+set the publishing status to **In production**. Apps left in *Testing* have their refresh tokens expire after 7 days.
+
+To reconnect: send `/login` to the Telegram bot, open the link, approve access, then send the `/youtube CODE` command shown on
+the callback page. The next **Approval Check** run completes the connection.

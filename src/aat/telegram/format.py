@@ -18,7 +18,16 @@ def build_started_message(
     diag: Dict[str, Any],
     strategy: Dict[str, Any],
     pacing_sec: float,
+    youtube_ok: bool = True,
 ) -> str:
+    if not youtube_ok:
+        return "\n".join([
+            "🎬 Building today's Short", "", f"📂 {sub_label}", f"💡 {seed_topic}", "",
+            "⚠️ YouTube access lost",
+            "Google rejected the saved login (it expired or was revoked), so I can't read your channel or publish yet.",
+            "Send /login here to reconnect. This Short will still be built.",
+            "", f"🤖 {strategy.get('active_model', 'Gemini')}",
+        ])
     lines: List[str] = [
         "🎬 Building today's Short",
         "",

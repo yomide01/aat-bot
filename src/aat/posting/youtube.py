@@ -18,7 +18,7 @@ from urllib.parse import urlencode
 import httpx
 from aat.core.config import settings
 from aat.core.logger import logger
-from aat.core.token_store import load_tokens, save_tokens
+from aat.core.token_store import load_tokens, refresh_candidates, save_tokens
 
 COMPILATION_RE = re.compile(
     r"\b(compilation|top\s*\d+|ranking|ranked|best\s+of|try\s+not\s+to\s+laugh|"
@@ -90,13 +90,22 @@ class YouTubeShortsClient:
         saved = load_tokens("") or {}
         self.access_token = access_token or saved.get("access_token") or settings.YOUTUBE_ACCESS_TOKEN
         self.refresh_token = refresh_token or saved.get("refresh_token") or settings.YOUTUBE_REFRESH_TOKEN
+        self.last_auth_error = ""  # why the last login attempt failed (empty when it worked)
 
     def ensure_valid_token(self) -> bool:
-        """Refreshes the OAuth access token if a refresh_token is available."""
-        if self.refresh_token and self.client_id and self.client_secret:
-            res = self.refresh_access_token(self.refresh_token)
-            if res.get("access_token"):
-                return True
+        """Gets a working access token. Tries every saved refresh token; if Google rejects all of them the login is
+        dead (expired or revoked) and the access token is cleared so callers can say so instead of failing silently."""
+        if self.client_id and self.client_secret:
+            candidates = refresh_candidates(self.refresh_token)
+            for token in candidates:
+                res = self.refresh_access_token(token)
+                if res.get("access_token"):
+                    self.refresh_token = token
+                    self.last_auth_error = ""
+                    return True
+            if candidates:
+                self.access_token = ""
+                return False
         return bool(self.access_token)
 
     def get_authorization_url(self, state: str = "aat_youtube") -> str:
@@ -150,6 +159,8 @@ class YouTubeShortsClient:
             with httpx.Client(timeout=30.0) as client:
                 resp = client.post(self.TOKEN_URL, data=data)
                 res_data = resp.json()
+                if "error" in res_data:
+                    self.last_auth_error = str(res_data.get("error_description") or res_data.get("error"))
                 if "access_token" in res_data:
                     self.access_token = res_data["access_token"]
                     save_tokens({
@@ -207,7 +218,7 @@ class YouTubeShortsClient:
         """
         ch = self.query_channel_info()
         if not self.access_token:
-            return {"connected": False}
+            return {"connected": False, "auth_error": self.last_auth_error or "no YouTube login saved"}
 
         headers = {"Authorization": f"Bearer {self.access_token}"}
         end_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -583,7 +594,7 @@ class YouTubeShortsClient:
         """
         self.ensure_valid_token()
         if not self.access_token:
-            return {"ok": False, "error": "YouTube access_token is missing"}
+            return {"ok": False, "error": "YouTube login expired or missing. Send /login to Telegram to reconnect."}
 
         video_path = Path(video_path)
         if not video_path.exists():

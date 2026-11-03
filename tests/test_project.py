@@ -103,7 +103,7 @@ class Workflows(unittest.TestCase):
         cls.flows = {p.name: yaml.safe_load(p.read_text()) for p in (ROOT / ".github" / "workflows").glob("*.yml")}
 
     def test_all_workflows_parse_and_have_jobs(self):
-        self.assertEqual(set(self.flows), {"daily-run.yml", "approval-check.yml", "ci.yml", "gemini-diagnostics.yml"})
+        self.assertEqual(set(self.flows), {"daily-run.yml", "approval-check.yml", "ci.yml", "gemini-diagnostics.yml", "youtube-diagnostics.yml"})
         for name, flow in self.flows.items():
             self.assertTrue(flow["jobs"], name)
 

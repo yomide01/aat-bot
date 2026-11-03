@@ -1,5 +1,5 @@
 {
-  "status": "awaiting",
+  "status": "posting",
   "run_id": "41543149585",
   "artifact": "aat-pending",
   "topic": "The Goalie Caught The Ball?! Ranking Football's Most Absurd Moments #Shorts",
@@ -777,9 +777,9 @@
   ],
   "category_id": "17",
   "video_name": "master_youtube_shorts.mp4",
-  "tg_offset": 556777469,
+  "tg_offset": 556777478,
   "video_id": "",
   "url": "",
-  "updated": "2026-11-03 00:01:12 UTC",
-  "updated_ts": 1793664072
+  "updated": "2026-11-03 06:32:55 UTC",
+  "updated_ts": 1793687575
 }

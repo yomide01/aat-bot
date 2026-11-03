@@ -1,7 +1,9 @@
 {
- "gemini-3.6-flash": 1793662106,
- "gemini-3.5-flash": 1793661863,
- "gemini-3.7-flash": 1793661683,
- "gemini-3.5-flash-lite": 1793661723,
- "gemini-3.1-flash-lite": 1793661854
+ "gemini-2.5-flash": 1793740874,
+ "gemini-3.6-flash": 1793740891,
+ "gemini-3.5-flash": 1793740903,
+ "gemini-3-flash-preview": 1793741038,
+ "gemini-3.8-flash": 1793741342,
+ "gemini-3.7-flash": 1793741347,
+ "gemini-3.1-flash-lite": 1793741122
 }

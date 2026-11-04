@@ -1,7 +1,7 @@
 {
-  "niche": "cute_moments",
-  "subniche_label": "Wholesome Moments That Are Also Hilarious",
-  "seed_topic": "Ranking Wholesome Moments That Are Secretly Hilarious",
+  "niche": "basketball_highlights",
+  "subniche_label": "Basketball Moments That Had Everyone Losing It",
+  "seed_topic": "Ranking Basketball Moments That Had Everyone Losing It",
   "analytics_overview": {
     "subscribers": 0,
     "total_views": 0,
@@ -12,175 +12,175 @@
     "published_videos": []
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel has no published videos yet, so test distribution has not started.",
+    "shadowban_or_seed_status": "The channel is currently waiting for its first upload to begin the initial test audience phase.",
     "per_video_autopsy": [],
-    "viral_vs_stalled_reason": "There is not enough published content or viewer data yet to determine performance reasons.",
-    "engagement_diagnosis": "With zero current engagement, spark genuine comments today by asking a simple question about the funniest clip.",
-    "peak_timing_insight": "Without published videos, no honest claims can be made about optimal upload timing.",
-    "ranking_tactic": "Hook viewers immediately with your second best clip and place the biggest laugh at the end.",
-    "editing_pacing_sec": 9.5,
-    "packaging_directive": "State the exact funny situation clearly in the title without relying on cliché ranking formulas.",
+    "viral_vs_stalled_reason": "Performance cannot be compared yet as there are no published videos to analyze.",
+    "engagement_diagnosis": "Engagement is at zero; ask viewers which of the five clips they would most likely show a friend.",
+    "peak_timing_insight": "With no historical data, any claim about the best time to upload would be a guess.",
+    "ranking_tactic": "Place the second-funniest clip at the start for a strong hook and save the funniest for the final payoff.",
+    "editing_pacing_sec": 9.2,
+    "packaging_directive": "Describe the funniest specific moment in the video clearly without using ranking numbers or bait.",
     "like_rate_pct": 0.0,
     "comment_rate_pct": 0.0,
-    "active_model": "gemini-3.6-flash"
+    "active_model": "gemini-3-flash-preview"
   },
   "viral_queries": [
-    "wholesome moment caught on camera",
-    "cute toddler funny reaction",
-    "adorable puppy reaction",
-    "heartwarming surprise reaction"
+    "ankle breaker basketball reaction",
+    "insane basketball trick shot",
+    "coldest basketball moment",
+    "funny basketball fail"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@theo.koford/video/7690084155169705229",
+      "url": "https://www.tiktok.com/@queztheplug/video/7700014710590131470",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@lifeofteaser/video/7702025118297492738",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@itsbrookeroberts/video/7638574605615123732",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@smallex4ft11/video/7690232764800437527",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@eightanzzz/video/7658184917745978644",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@livvvgill/video/7675219994594299156",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@doloitsme/video/7652323166408232205",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@puterilimaupurut_72/video/7681107594060057864",
+      "url": "https://www.tiktok.com/@queztheplug/video/7502185981408202015",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@usavoicenow/video/7670365964386503967",
+      "url": "https://www.tiktok.com/@suuprreme/video/7341940755612650794",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@javoreactslive/video/7348571958197390638",
+      "reason": "ERROR: [TikTok] 7348571958197390638: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@queztheplug/video/7673938403796241678",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@houseofhighlights/video/7466152144064892202",
+      "reason": "ERROR: [TikTok] 7466152144064892202: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@yungngt/video/7700251749948443918",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@itsjustjerae/video/7654982672908946701",
-      "reason": "skipped or empty after yt-dlp match_filter"
+      "url": "https://www.tiktok.com/@zsandray4/video/7595164560659614997",
+      "reason": "ERROR: [TikTok] 7595164560659614997: This post may not be comfortable for some audiences. Log in for access. Use --cookies-from-browser or --cookies for the aut"
     },
     {
-      "url": "https://www.tiktok.com/@gosh_vines_/video/7668360090738543893",
-      "reason": "skipped or empty after yt-dlp match_filter"
+      "url": "https://www.tiktok.com/@espn/video/7448041376505171230",
+      "reason": "skipped: max 1 clip per creator (espn)"
     },
     {
-      "url": "https://www.tiktok.com/@little_babiesfun/video/7666714134116846870",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@thechurcofamily/video/7625674209783516446",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@tikibaby12/video/7700261744165391630",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@ella_and_james/video/7673931076481355038",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@larobenz/video/7616820470683274526",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@janiifr/video/7674097571216002325",
-      "reason": "rejected: viral=6.5 humor=6.8 funny=True"
-    },
-    {
-      "url": "https://www.tiktok.com/@are.d.adika/video/7664650385704946964",
-      "reason": "rejected: viral=7.5 humor=7.8 funny=True"
-    },
-    {
-      "url": "https://www.tiktok.com/@ji9byeol2/video/7659266141688220929",
-      "reason": "rejected: watch failed ('list' object has no attribute 'get')"
-    },
-    {
-      "url": "https://www.tiktok.com/@prince_official_ugc/video/7641273196393663775",
-      "reason": "rejected: viral=2.5 humor=2.0 funny=False"
-    },
-    {
-      "url": "https://www.tiktok.com/@vogelsberg_family_farm/video/7619744118826159374",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@secret55604/video/7693015127762816277",
-      "reason": "rejected: incomplete setup or payoff"
-    },
-    {
-      "url": "https://www.tiktok.com/@liveactionfrenchies/video/7452555250789027103",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@vincentvillarin31/video/7697639010285489460",
+      "url": "https://www.tiktok.com/@dunk/video/7463620147555683606",
       "reason": "rejected: compilation/news edit"
+    },
+    {
+      "url": "https://www.tiktok.com/@houseofhighlights/video/7670685371335757069",
+      "reason": "skipped: max 1 clip per creator (houseofhighlights)"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7460215814587780382",
+      "reason": "skipped: max 1 clip per creator (espn)"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7608687628715674911",
+      "reason": "skipped: max 1 clip per creator (espn)"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7478009077214285087",
+      "reason": "skipped: max 1 clip per creator (espn)"
+    },
+    {
+      "url": "https://www.tiktok.com/@basketballlll30/video/7278654633940143365",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@houseofhighlights/video/7702105072490122510",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7534738775553887518",
+      "reason": "skipped: max 1 clip per creator (espn)"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7460585091648081182",
+      "reason": "skipped: max 1 clip per creator (espn)"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7527012638199483678",
+      "reason": "skipped: max 1 clip per creator (espn)"
+    },
+    {
+      "url": "https://www.tiktok.com/@fingeroll/video/7163292973080366341",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@dunk/video/7603485223241649430",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@user7154684841270/video/7703982511818411295",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@houseofbasket/video/7496261840981314838",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@overtime/video/7592510992081276174",
+      "reason": "ERROR: [TikTok] 7592510992081276174: Your IP address is blocked from accessing this post"
     }
   ],
   "candidates": 30,
   "scored": 6,
   "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "5 Moments Ranked: #1 Is Sassy Math Lesson #Shorts",
-  "packaging_guard": "fallback: The title claims all moments are 'hilarious and wholesome', but clips #4, #3, #2, and #1 are described in the evidence as having humor that fails the strict 'secretly hilarious' premise or is overtly funny rather than purely wholesome/hilarious across the board.; The description opening implies all ",
+  "final_title": "5 Moments Ranked: #1 Is Puppy Lockdown #Shorts",
+  "packaging_guard": "fallback: The title 'Basketball Moments That Ended In Total Confusion' is inaccurate as the clips depict impressive or funny highlights rather than confusion.; The banner 'BASKETBALL GONE WRONG' is misleading as the clips show successful basketball plays rather than failures or 'wrong' outcomes.; The descript",
   "clips_matching_concept": "1/5",
   "qa_summary": {
     "qa_ran": true,
-    "viral_score": 9.2,
+    "viral_score": 9.0,
     "qa_rounds": 1,
     "self_healed": null,
-    "reviewed_by_model": "gemini-3.5-flash-lite"
+    "reviewed_by_model": "gemini-2.5-flash"
   },
   "segments": [
     {
       "rank": 5,
-      "rank_label": "The Squish Hug",
-      "what_happens": "A little boy calls his friend Kyle for a hug. Kyle comes over, they embrace tightly, and Kyle later comments, \"He squished me tight.\"",
+      "rank_label": "Sitting Down",
+      "what_happens": "A basketball player executes a devastating ankle-breaker, causing his defender to fall and sit on the court, then calmly shoots a basket.",
       "start_sec": 0.0,
-      "duration": 17.02,
-      "raw_duration": 17.02
+      "duration": 7.5,
+      "raw_duration": 7.5
     },
     {
       "rank": 4,
-      "rank_label": "Counting Dog",
-      "what_happens": "A man asks his dog to count, and the pup impressively taps his shoulder the exact number of times requested.",
+      "rank_label": "Cop Full Court",
+      "what_happens": "A police officer guarding a player on a basketball court gets crossed over cleanly and responds by draining a ridiculous full-court shot.",
       "start_sec": 0.0,
-      "duration": 17.33,
-      "raw_duration": 17.333333
+      "duration": 16.04,
+      "raw_duration": 16.042993
     },
     {
       "rank": 3,
-      "rank_label": "The Cry-Laugh",
-      "what_happens": "An adult makes a funny squeaking noise, causing a toddler to burst into an exaggerated, crying-like laugh, which makes the adult smile.",
+      "rank_label": "Unc's Anime Fit",
+      "what_happens": "An older player gets crossed over and dunked on, then cuts to him standing proudly in an absurd anime-style fit.",
       "start_sec": 0.0,
-      "duration": 7.5,
-      "raw_duration": 20.3
+      "duration": 9.98,
+      "raw_duration": 9.983991
     },
     {
       "rank": 2,
-      "rank_label": "Grandpa's Reaction",
-      "what_happens": "A grandpa walks into the hospital expecting to meet his newborn granddaughter, only to discover she's been named after him, leading to an emotional and hilarious reaction.",
+      "rank_label": "Loud Crowd OHH",
+      "what_happens": "A basketball player executes a sharp crossover, causing his defender to slip and fall dramatically to the court, leading to an easy layup and a loud crowd reaction.",
       "start_sec": 0.0,
-      "duration": 20.47,
-      "raw_duration": 20.466667
+      "duration": 5.73,
+      "raw_duration": 5.733333
     },
     {
       "rank": 1,
-      "rank_label": "Sassy Math Lesson",
-      "what_happens": "A young boy rings the doorbell, and his dad asks him math questions. After struggling with 2+3, he gets it right, but then hilariously calls his dad a 'dumba**' when asked about 100 minus one.",
+      "rank_label": "Puppy Lockdown",
+      "what_happens": "A basketball player tries to dribble past an extremely tiny white dog playing lockdown defense, getting completely clamped before sinking a three-pointer.",
       "start_sec": 0.0,
-      "duration": 19.27,
-      "raw_duration": 19.266667
+      "duration": 9.73,
+      "raw_duration": 9.733333
     }
   ]
 }

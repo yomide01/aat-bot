@@ -12,7 +12,7 @@ It runs entirely on GitHub Actions. No server is required.
 flowchart LR
     A[Analytics<br/>YouTube APIs] --> B[Strategy<br/>Gemini]
     B --> C[Discover<br/>candidate clips]
-    C --> D[Dedupe<br/>IDs + visual fingerprint]
+    C --> D[Dedupe<br/>IDs + visual deduplication]
     D --> E[Judge<br/>Gemini video + audio]
     E --> F[Rank #5 to #1]
     F --> G[Package<br/>title + fact-check]
@@ -33,7 +33,7 @@ src/aat/
   cli.py               command-line entry point (python -m aat --action ...)
   orchestrator/        pipeline.py (clip -> video) and approval.py (Telegram approval + publishing)
   ai/                  director.py (strategy, ranking, packaging, QA), model_health.py, algorithm_playbook.py, packaging_guard.py
-  sourcing/            discovery.py, downloader.py, clip_scorer.py, fingerprint.py, niches.py, rights.py
+  sourcing/            discovery.py, downloader.py, clip_scorer.py, visual_dedup.py, niches.py, rights.py
   video/               compiler.py (ffmpeg rendering), probe.py
   telegram/            dispatcher.py (approval messages), inbox.py, bot.py (co-pilot), format.py
   posting/             youtube.py (Data + Analytics API client)

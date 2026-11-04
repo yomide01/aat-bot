@@ -115,7 +115,7 @@ class Client(unittest.TestCase):
 class Message(unittest.TestCase):
     def test_lost_access_is_never_shown_as_zero_subscribers(self):
         m = build_started_message("Wholesome Moments", "Ranking X", {"connected": False}, {"findings": []}, {"active_model": "gemini-3.6-flash"}, 10.0, youtube_ok=False)
-        print("\n" + m)
+        # print("\n" + m)
         self.assertIn("YouTube access lost", m); self.assertIn("/login", m)
         for bad in ("0 subs", "0 views", "0 Shorts", "No published Shorts"):
             self.assertNotIn(bad, m)

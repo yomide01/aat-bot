@@ -9,7 +9,7 @@ flowchart TD
         P1["1. Analytics<br/>YouTube Data + Analytics APIs"] --> P2["2. Strategy<br/>Director reads the numbers"]
         P2 --> P3["3. Pick a sub-niche + concept<br/>rotates, every niche must be funny"]
         P3 --> P4["4. Discover candidate clips"]
-        P4 --> P5["5. Download + dedupe<br/>IDs, creator, visual fingerprint"]
+        P4 --> P5["5. Download + dedupe<br/>IDs, creator, visual deduplication"]
         P5 --> P6["6. Judge each clip<br/>Gemini watches video + audio at 4 fps"]
         P6 --> P7["7. Curate and rank #5 to #1<br/>prefers clips that truly show the concept"]
         P7 --> P8["8. Package<br/>title, banner, description + fact-check"]
@@ -37,7 +37,7 @@ flowchart TD
 | 2 | Strategy | `ai/director.py`, `ai/algorithm_playbook.py` | Facts are computed from the data; advice is limited to what YouTube has publicly confirmed |
 | 3 | Sub-niche | `sourcing/niches.py` | 16 sub-niches, rotated; every one carries a "must be funny" rule |
 | 4 | Discovery | `sourcing/discovery.py` | Candidate clips from public short-video platforms |
-| 5 | Dedupe | `orchestrator/pipeline.py`, `sourcing/fingerprint.py` | Vault of used IDs, URLs, creators, and perceptual hashes of frames |
+| 5 | Dedupe | `orchestrator/pipeline.py`, `sourcing/visual_dedup.py` | Vault of used IDs, URLs, creators, and perceptual hashes of frames |
 | 6 | Judge | `sourcing/clip_scorer.py` | Gemini receives the clip's video and audio; scores humor, hook, payoff, and whether it shows the concept |
 | 7 | Rank | `ai/director.py` | Orders the final five; on-concept clips are preferred |
 | 8 | Package | `orchestrator/pipeline.py`, `ai/packaging_guard.py` | Title is fact-checked against what the clips show; rewritten if not |

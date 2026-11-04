@@ -7,17 +7,29 @@ daily-quota failures sleep until Gemini resets quotas (midnight Pacific time).
 import json
 import re
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
-from zoneinfo import ZoneInfo
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:
+    ZoneInfo = None
 
 HEALTH_PATH = "data/model_health.json"
 COOLDOWN_UNTIL: Dict[str, float] = {}
 _dirty = False
 
 
+def _pacific_tz():
+    if ZoneInfo:
+        try:
+            return ZoneInfo("America/Los_Angeles")
+        except Exception:
+            pass
+    return timezone(timedelta(hours=-7))
+
+
 def seconds_until_quota_reset(now: Optional[float] = None) -> float:
-    ref = datetime.fromtimestamp(now or time.time(), ZoneInfo("America/Los_Angeles"))
+    ref = datetime.fromtimestamp(now or time.time(), _pacific_tz())
     reset = (ref + timedelta(days=1)).replace(hour=0, minute=2, second=0, microsecond=0)
     return max(60.0, reset.timestamp() - ref.timestamp())
 

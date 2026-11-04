@@ -1,4 +1,4 @@
-"""Visual fingerprints for clips (perceptual dHash of sampled frames).
+"""Visual deduplication for clips (perceptual dHash of sampled frames).
 
 Why: the dedup vault matched only TikTok IDs / URLs / creator+duration. The same footage re-uploaded by another
 account (or re-encoded/trimmed) has a different ID, so it slipped through as a "new" clip. A fingerprint of what

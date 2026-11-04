@@ -193,7 +193,7 @@ class TelegramMessage(unittest.TestCase):
         strategy = {"ranking_tactic": "Start with a relatable, slightly absurd moment and escalate so each clip feels more unbelievable than the last. " * 3,
                     "active_model": "gemini-3.5-flash"}
         m = build_started_message("Crazy Stunts & Hilarious Close Calls", "Ranking Crazy Stunts You Can't Watch Without Laughing", a, ap.diagnose(a), strategy, 9.2)
-        print("\n" + m)
+        # print("\n" + m)
         self.assertLess(len(m), 1100)                                              # the old message was ~2,800 characters
         for must in ("🎬 Building today's Short", "📂 Crazy Stunts", "📊 4 subs · 8,019 views · 3 Shorts", "🧠 What I see", "🎯 Today's plan", "📈 Latest Shorts"):
             self.assertIn(must, m)

@@ -1,5 +1,5 @@
 """Project-level checks: the package imports cleanly, the CLI starts, and bot state lives on its own branch."""
-import base64, importlib, json, pkgutil, subprocess, sys, unittest
+import base64, importlib, json, os, pkgutil, subprocess, sys, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -18,14 +18,14 @@ class Package(unittest.TestCase):
             importlib.import_module(n)
 
     def test_cli_runs_as_a_module(self):
-        out = subprocess.run([sys.executable, "-m", "aat", "--help"], capture_output=True, text=True, env={"PYTHONPATH": str(ROOT / "src"), "PATH": "/usr/bin:/bin"})
+        sub_env = dict(os.environ); sub_env["PYTHONPATH"] = str(ROOT / "src"); out = subprocess.run([sys.executable, "-m", "aat", "--help"], capture_output=True, text=True, env=sub_env)
         self.assertEqual(out.returncode, 0, out.stderr)
         for action in ("prepare", "announce", "watch", "daily"):
             self.assertIn(action, out.stdout)
 
     def test_no_leftovers_from_the_old_layout(self):
         for p in list((ROOT / "src").rglob("*.py")) + list((ROOT / "tests").glob("*.py")) + list((ROOT / ".github").rglob("*.yml")):
-            text = p.read_text()
+            text = p.read_text(encoding="utf-8", errors="ignore")
             for old in ("backend.app", "backend/", "scripts/run_pipeline", "funny_scorer", "creator_brain", "gh_files", "real_compiler", "cross_platform"):
                 if p.name == "test_project.py":
                     continue
@@ -100,7 +100,7 @@ class Workflows(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import yaml
-        cls.flows = {p.name: yaml.safe_load(p.read_text()) for p in (ROOT / ".github" / "workflows").glob("*.yml")}
+        cls.flows = {p.name: yaml.safe_load(p.read_text(encoding="utf-8", errors="ignore")) for p in (ROOT / ".github" / "workflows").glob("*.yml")}
 
     def test_all_workflows_parse_and_have_jobs(self):
         self.assertEqual(set(self.flows), {"daily-run.yml", "approval-check.yml", "ci.yml", "gemini-diagnostics.yml", "youtube-diagnostics.yml"})
@@ -110,15 +110,15 @@ class Workflows(unittest.TestCase):
     def test_every_cli_action_used_by_a_workflow_exists(self):
         import re
         from aat import cli
-        actions = {a for a in re.findall(r"--action (\w+)", (ROOT / ".github/workflows/daily-run.yml").read_text() + (ROOT / ".github/workflows/approval-check.yml").read_text())}
-        src = Path(cli.__file__).read_text()
+        actions = {a for a in re.findall(r"--action (\w+)", (ROOT / ".github/workflows/daily-run.yml").read_text(encoding="utf-8", errors="ignore") + (ROOT / ".github/workflows/approval-check.yml").read_text(encoding="utf-8", errors="ignore"))}
+        src = Path(cli.__file__).read_text(encoding="utf-8", errors="ignore")
         self.assertTrue(actions >= {"prepare", "announce", "watch"})
         for a in actions:
             self.assertIn(f'"{a}"', src)
 
     def test_artifact_name_matches_what_the_approval_code_downloads(self):
-        daily = (ROOT / ".github/workflows/daily-run.yml").read_text()
-        approval = (ROOT / "src/aat/orchestrator/approval.py").read_text()
+        daily = (ROOT / ".github/workflows/daily-run.yml").read_text(encoding="utf-8", errors="ignore")
+        approval = (ROOT / "src/aat/orchestrator/approval.py").read_text(encoding="utf-8", errors="ignore")
         self.assertIn("name: aat-pending", daily)
         self.assertIn('"aat-pending"', approval)
 

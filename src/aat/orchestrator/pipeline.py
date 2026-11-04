@@ -10,7 +10,7 @@ from aat.posting.youtube import YouTubeShortsClient
 from aat.sourcing.downloader import download_clip
 from aat.sourcing.clip_scorer import score_clip_visually
 from aat.sourcing.rights import check_clip, credit_line
-from aat.sourcing import fingerprint
+from aat.sourcing import visual_dedup
 from aat.ai import packaging_guard
 
 
@@ -64,7 +64,7 @@ class ShortsPipeline:
         """
         failures = failures if failures is not None else []
         seen_vault: Set[str] = set(used_clip_ids or set())
-        known_vh: Set[int] = fingerprint.vault_hashes(seen_vault)  # what past clips LOOKED like (catches re-uploads)
+        known_vh: Set[int] = visual_dedup.vault_hashes(seen_vault)  # what past clips LOOKED like (catches re-uploads)
         seen_creators_in_run: Set[str] = set()
         scored: List[Dict[str, Any]] = []
 
@@ -94,8 +94,8 @@ class ShortsPipeline:
                 continue
 
             # Same footage re-uploaded by another account / re-encoded / trimmed? IDs differ, pictures don't.
-            vh = fingerprint.frame_hashes(Path(clip["filepath"]))
-            if fingerprint.is_repeat(vh, known_vh):
+            vh = visual_dedup.frame_hashes(Path(clip["filepath"]))
+            if visual_dedup.is_repeat(vh, known_vh):
                 Path(clip["filepath"]).unlink(missing_ok=True)
                 failures.append({"url": cand.get("url"), "reason": "skipped: same footage as a clip used before (visual match)"})
                 continue
@@ -162,7 +162,7 @@ class ShortsPipeline:
                 standout_detail=res.get("standout_detail") or "",
                 why_rankworthy=res.get("why_rankworthy") or "",
                 commentary=res.get("commentary") or "",
-                dedup_keys=list(post_dl_keys) + fingerprint.keys(vh),
+                dedup_keys=list(post_dl_keys) + visual_dedup.keys(vh),
                 premise_shown=bool(res.get("premise_shown", False)),
                 theme_fit=float(res.get("theme_fit", 0.0) or 0.0),
                 theme_evidence=str(res.get("theme_evidence") or ""),

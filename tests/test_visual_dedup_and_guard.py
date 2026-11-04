@@ -1,7 +1,7 @@
 import subprocess, sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-from aat.sourcing import fingerprint as fp
+from aat.sourcing import visual_dedup as fp
 from aat.ai import packaging_guard as pg
 
 TMP = Path(tempfile.mkdtemp())

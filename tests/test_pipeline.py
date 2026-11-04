@@ -5,7 +5,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import aat.orchestrator.pipeline as P
-from aat.sourcing import fingerprint as fp
+from aat.sourcing import visual_dedup as fp
 
 TMP = Path(tempfile.mkdtemp())
 TOPIC = "5 Times The Cameraman Completely Lost It Laughing"

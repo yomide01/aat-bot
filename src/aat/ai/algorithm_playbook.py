@@ -70,8 +70,11 @@ def diagnose(a: Dict[str, Any]) -> Dict[str, Any]:
             pct = round((float(latest["views"]) / med - 1) * 100)
             findings.append(f"Latest: {int(latest['views']):,} views, {abs(pct)}% {'above' if pct >= 0 else 'below'} your usual.")
 
+    stayed = [float(v["stayed_pct"]) for v in vids if v.get("stayed_pct")]
     avps = [float(v["avg_view_pct"]) for v in vids if v.get("avg_view_pct")]
-    if avps:
+    if stayed and avps:
+        findings.append(f"Retention: {statistics.mean(stayed):.0f}% stayed past the hook (vs swiped away) and watched {statistics.mean(avps):.0f}% on average.")
+    elif avps:
         findings.append(f"Hold: viewers watch about {statistics.mean(avps):.0f}% of each Short on average.")
     short = [v for v in vids if float(v.get("duration_sec") or 0) <= 30 and v.get("avg_view_pct")]
     long_ = [v for v in vids if float(v.get("duration_sec") or 0) > 30 and v.get("avg_view_pct")]

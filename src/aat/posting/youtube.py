@@ -253,7 +253,7 @@ class YouTubeShortsClient:
                         "ids": "channel==MINE",
                         "startDate": start_date,
                         "endDate": end_date,
-                        "metrics": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained,subscribersLost",
+                        "metrics": "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained,subscribersLost",
                     },
                 )
                 if r.status_code == 200:
@@ -275,7 +275,7 @@ class YouTubeShortsClient:
                         "startDate": "2024-01-01",
                         "endDate": end_date,
                         "dimensions": "video",
-                        "metrics": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,dislikes,comments,shares,subscribersGained,subscribersLost",
+                        "metrics": "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,dislikes,comments,shares,subscribersGained,subscribersLost",
                         "sort": "-views",
                         "maxResults": 200,
                     },
@@ -405,6 +405,8 @@ class YouTubeShortsClient:
                             comment_pct = round((comments / max(1, views)) * 100.0, 3)
                             avd_sec = float(deep.get("averageViewDuration") or 0.0)
                             avp_pct = round(float(deep.get("averageViewPercentage") or 0.0), 1)
+                            engaged_views = int(deep.get("engagedViews") or 0)
+                            stayed_pct = round((engaged_views / max(1, int(deep.get("views") or views))) * 100.0, 1) if engaged_views else 0.0
                             shares = int(deep.get("shares") or 0)
                             subs_gained = int(deep.get("subscribersGained") or 0)
 
@@ -419,6 +421,8 @@ class YouTubeShortsClient:
                                 "age_hours": age_hrs,
                                 "duration_sec": int(dur_sec),
                                 "views": views,
+                                "engaged_views": engaged_views,
+                                "stayed_pct": stayed_pct,
                                 "velocity_vph": velocity_vph,
                                 "likes": likes,
                                 "like_rate_pct": like_pct,
@@ -662,9 +666,42 @@ class YouTubeShortsClient:
                 res_json = put_resp.json()
                 vid_id = res_json.get("id", "")
                 logger.info(f"[bold green]Uploaded YouTube Short successfully! Video ID: {vid_id}[/bold green]")
+                comment_id = self.post_top_comment(vid_id, self._extract_comment_hook(clean_desc, clean_title))
                 return {
                     "ok": True,
                     "video_id": vid_id,
                     "url": f"https://www.youtube.com/shorts/{vid_id}",
                     "privacy": privacy_status,
+                    "comment_id": comment_id,
                 }
+
+    @staticmethod
+    def _extract_comment_hook(description: str, title: str) -> str:
+        for line in (description or "").splitlines():
+            s = line.strip()
+            if s.startswith("👇") or ("?" in s and not s.startswith("#") and len(s) <= 180):
+                return s
+        return "👇 Which clip took the #1 spot for you? Drop your rank below!"
+
+    def post_top_comment(self, video_id: str, text: str) -> str:
+        """Posts the debate hook question as a top-level comment on the Short (uses youtube.force-ssl scope)."""
+        if not video_id or not text or not self.access_token:
+            return ""
+        try:
+            with httpx.Client(timeout=15.0) as client:
+                r = client.post(
+                    f"{self.API_BASE}/commentThreads?part=snippet",
+                    headers={"Authorization": f"Bearer {self.access_token}"},
+                    json={
+                        "snippet": {
+                            "videoId": video_id,
+                            "topLevelComment": {"snippet": {"textOriginal": text.strip()[:500]}},
+                        }
+                    },
+                )
+                if r.status_code in (200, 201):
+                    return str(r.json().get("id") or "")
+        except Exception as exc:
+            logger.debug(f"Auto-comment note: {exc}")
+        return ""
+

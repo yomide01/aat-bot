@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import aat
 from aat.core import state_store
 from aat.core.config import settings
+from aat.orchestrator import approval
 
 
 class Package(unittest.TestCase):
@@ -26,7 +27,7 @@ class Package(unittest.TestCase):
     def test_no_leftovers_from_the_old_layout(self):
         for p in list((ROOT / "src").rglob("*.py")) + list((ROOT / "tests").glob("*.py")) + list((ROOT / ".github").rglob("*.yml")):
             text = p.read_text(encoding="utf-8", errors="ignore")
-            for old in ("backend.app", "backend/", "scripts/run_pipeline", "funny_scorer", "creator_brain", "gh_files", "real_compiler", "cross_platform"):
+            for old in ("backend.app", "backend/", "scripts/run_pipeline", "scripts.run_pipeline", "funny_scorer", "creator_brain", "gh_files", "real_compiler", "cross_platform"):
                 if p.name == "test_project.py":
                     continue
                 self.assertNotIn(old, text, f"{old} still referenced in {p}")
@@ -90,8 +91,48 @@ class StateBranch(unittest.TestCase):
             state_store.write_text("data/x.json", "{}", "", "m")
 
 
-if __name__ == "__main__":
-    unittest.main()
+class ApprovalWatchBehavior(unittest.TestCase):
+    def test_watch_stays_active_for_one_hour_when_short_is_awaiting(self):
+        recorded_seconds = []
+
+        def fake_drain(inbox, state, token, local_video, seconds):
+            recorded_seconds.append(seconds)
+            return True
+
+        awaiting_state = {
+            "status": "awaiting",
+            "topic": "5 Moments Ranked #Shorts",
+            "tg_offset": 100,
+            "updated_ts": approval._now_ts(),
+        }
+        with mock.patch.object(approval, "_other_runner_active", return_value=False), \
+             mock.patch.object(approval, "load_state", return_value=awaiting_state), \
+             mock.patch.object(approval, "save_state"), \
+             mock.patch.object(approval, "_drain", side_effect=fake_drain):
+            approval.watch(wait_min=60, quick=False)
+        self.assertEqual(recorded_seconds, [3600])
+
+    def test_watch_exits_quickly_when_idle_or_quick_mode(self):
+        recorded_seconds = []
+
+        def fake_drain(inbox, state, token, local_video, seconds):
+            recorded_seconds.append(seconds)
+            return False
+
+        idle_state = {"status": "posted", "tg_offset": 100, "updated_ts": approval._now_ts()}
+        with mock.patch.object(approval, "_other_runner_active", return_value=False), \
+             mock.patch.object(approval, "load_state", return_value=idle_state), \
+             mock.patch.object(approval, "save_state"), \
+             mock.patch.object(approval, "_drain", side_effect=fake_drain):
+            approval.watch(wait_min=60, quick=False)
+            approval.watch(wait_min=60, quick=True)
+        self.assertEqual(recorded_seconds, [5, 5])
+
+    def test_watch_skips_when_another_runner_is_active(self):
+        with mock.patch.object(approval, "_other_runner_active", return_value=True), \
+             mock.patch.object(approval, "load_state") as mock_load:
+            approval.watch(wait_min=60, quick=False)
+            mock_load.assert_not_called()
 
 
 class Workflows(unittest.TestCase):
@@ -118,10 +159,19 @@ class Workflows(unittest.TestCase):
 
     def test_artifact_name_matches_what_the_approval_code_downloads(self):
         daily = (ROOT / ".github/workflows/daily-run.yml").read_text(encoding="utf-8", errors="ignore")
-        approval = (ROOT / "src/aat/orchestrator/approval.py").read_text(encoding="utf-8", errors="ignore")
+        approval_src = (ROOT / "src/aat/orchestrator/approval.py").read_text(encoding="utf-8", errors="ignore")
         self.assertIn("name: aat-pending", daily)
-        self.assertIn('"aat-pending"', approval)
+        self.assertIn('"aat-pending"', approval_src)
 
-    def test_scheduled_jobs_have_write_access_for_state(self):
+    def test_scheduled_jobs_have_write_access_for_state_and_60m_wait(self):
         for name in ("daily-run.yml", "approval-check.yml"):
             self.assertEqual(self.flows[name]["permissions"]["contents"], "write")
+        daily_txt = (ROOT / ".github/workflows/daily-run.yml").read_text(encoding="utf-8", errors="ignore")
+        check_txt = (ROOT / ".github/workflows/approval-check.yml").read_text(encoding="utf-8", errors="ignore")
+        self.assertIn("'60'", daily_txt)
+        self.assertIn("'60'", check_txt)
+        self.assertIn("11,41 * * * *", check_txt)
+
+
+if __name__ == "__main__":
+    unittest.main()

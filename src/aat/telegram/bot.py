@@ -217,7 +217,7 @@ class TelegramCopilot:
     def _start_subagent_build(self, niche_or_topic: str = ""):
         def run():
             try:
-                from scripts.run_pipeline import prepare
+                from aat.cli import prepare
                 from aat.orchestrator.approval import announce
                 self.send_message(
                     "🚀 *Subagent Residential-IP Build Started!*\n"
@@ -225,7 +225,7 @@ class TelegramCopilot:
                     "👁️ Watching video motion + audio with the Gemini 3.8 / 3.x Flash Pool & crafting dynamic title/commentary..."
                 )
                 prepare(niche=niche_or_topic, topic="", count=5)
-                announce(wait_min=1)
+                announce(wait_min=60)
             except SystemExit:
                 pass
             except Exception as ex:
@@ -376,7 +376,6 @@ class TelegramCopilot:
                 break
             self.poll_once()
             time.sleep(2)
-
 
 
 if __name__ == "__main__":

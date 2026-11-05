@@ -2,7 +2,7 @@
 
   prepare   Read channel analytics, choose a sub-niche and strategy, find and judge clips, edit and QA the Short.
   announce  Send the finished Short to Telegram for approval and wait for the tap (then publish to YouTube).
-  watch     Short periodic check for a late Approve/Reject tap or a `/youtube CODE` OAuth command.
+  watch     Periodic check for a late Approve/Reject tap (stays active 1 hour when awaiting) or `/youtube CODE`.
   daily     prepare + announce in one process.
   subagent  Run the interactive Telegram co-pilot continuously (only needed on an always-on machine).
 """
@@ -52,9 +52,9 @@ def prepare(niche: str, topic: str, count: int = 5) -> None:
     inbox = TelegramInbox()
     token = os.environ.get("GITHUB_TOKEN", "")
 
-    # 1. Process any pending Telegram button taps or commands BEFORE checking state
+    # 1. Process any pending Telegram button taps or commands BEFORE checking state (quick 5s drain)
     try:
-        watch()
+        watch(quick=True)
     except Exception as exc:
         logger.warning(f"Pre-prepare Telegram check note: {exc}")
 
@@ -63,7 +63,7 @@ def prepare(niche: str, topic: str, count: int = 5) -> None:
         prev_state = load_state(token) or {}
         if prev_state.get("status") in {"awaiting", "posting"}:
             is_manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-            if is_manual or is_state_stale(prev_state, max_age_hours=6.0):
+            if is_manual or is_state_stale(prev_state, max_age_hours=24.0):
                 logger.info("Clearing previous stale/manual awaiting state so fresh build can proceed.")
                 prev_state["status"] = "expired"
                 save_state(prev_state, token)
@@ -243,7 +243,7 @@ def main():
     )
     parser.add_argument("--niche", default="")
     parser.add_argument("--topic", default="")
-    parser.add_argument("--wait-approval-min", type=int, default=40)
+    parser.add_argument("--wait-approval-min", type=int, default=60)
     args = parser.parse_args()
 
     from aat.orchestrator.approval import announce, watch
@@ -253,7 +253,7 @@ def main():
     elif args.action == "announce":
         announce(args.wait_approval_min)
     elif args.action == "watch":
-        watch()
+        watch(args.wait_approval_min)
     elif args.action == "subagent":
         from aat.telegram.bot import TelegramCopilot
         bot = TelegramCopilot()

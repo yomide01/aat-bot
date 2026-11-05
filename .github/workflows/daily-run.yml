@@ -16,9 +16,9 @@ on:
         required: false
         default: ''
       wait_approval_min:
-        description: 'Minutes this run waits for your Approve tap'
+        description: 'Minutes this run actively watches for your Approve tap (default 60 = 1 hour)'
         required: false
-        default: '40'
+        default: '60'
 
 permissions:
   contents: write
@@ -31,7 +31,7 @@ concurrency:
 jobs:
   produce:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -71,8 +71,8 @@ jobs:
             data/pending/local_job.json
           retention-days: 10
 
-      - name: Send to Telegram and publish on approval
+      - name: Send to Telegram and actively watch 1 hour for approval
         if: hashFiles('data/pending/local_job.json') != ''
         env:
           GITHUB_RUN_ID: ${{ github.run_id }}
-        run: python -m aat --action announce --wait-approval-min "${{ github.event.inputs.wait_approval_min || '40' }}"
+        run: python -m aat --action announce --wait-approval-min "${{ github.event.inputs.wait_approval_min || '60' }}"

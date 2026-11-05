@@ -1,139 +1,425 @@
 {
-  "niche": "basketball_highlights",
-  "subniche_label": "Basketball Moments That Had Everyone Losing It",
-  "seed_topic": "Ranking Basketball Moments That Had Everyone Losing It",
+  "niche": "pranks",
+  "subniche_label": "Harmless Pranks & Priceless Reactions",
+  "seed_topic": "Ranking Pranks With Priceless Reactions",
   "analytics_overview": {
-    "subscribers": 0,
-    "total_views": 0,
-    "total_videos": 0,
-    "traffic_sources": [],
-    "top_countries": [],
-    "best_upload_window_wat": "",
-    "published_videos": []
+    "subscribers": 8,
+    "total_views": 13597,
+    "total_videos": 6,
+    "traffic_sources": [
+      {
+        "source": "SHORTS",
+        "views": 12876,
+        "watch_minutes": 3467,
+        "share_pct": 93.3
+      },
+      {
+        "source": "YT_SEARCH",
+        "views": 726,
+        "watch_minutes": 148,
+        "share_pct": 5.3
+      },
+      {
+        "source": "YT_CHANNEL",
+        "views": 93,
+        "watch_minutes": 17,
+        "share_pct": 0.7
+      },
+      {
+        "source": "YT_OTHER_PAGE",
+        "views": 93,
+        "watch_minutes": 27,
+        "share_pct": 0.7
+      },
+      {
+        "source": "NOTIFICATION",
+        "views": 6,
+        "watch_minutes": 1,
+        "share_pct": 0.0
+      },
+      {
+        "source": "EXT_URL",
+        "views": 4,
+        "watch_minutes": 0,
+        "share_pct": 0.0
+      },
+      {
+        "source": "SUBSCRIBER",
+        "views": 3,
+        "watch_minutes": 0,
+        "share_pct": 0.0
+      },
+      {
+        "source": "NO_LINK_OTHER",
+        "views": 1,
+        "watch_minutes": 1,
+        "share_pct": 0.0
+      }
+    ],
+    "top_countries": [
+      {
+        "country": "US",
+        "views": 6198,
+        "watch_minutes": 1636,
+        "avg_view_pct": 45.4,
+        "share_pct": 67.5
+      },
+      {
+        "country": "ID",
+        "views": 738,
+        "watch_minutes": 191,
+        "avg_view_pct": 47.2,
+        "share_pct": 8.0
+      },
+      {
+        "country": "IN",
+        "views": 634,
+        "watch_minutes": 171,
+        "avg_view_pct": 49.3,
+        "share_pct": 6.9
+      },
+      {
+        "country": "GB",
+        "views": 446,
+        "watch_minutes": 118,
+        "avg_view_pct": 45.0,
+        "share_pct": 4.9
+      },
+      {
+        "country": "PH",
+        "views": 434,
+        "watch_minutes": 119,
+        "avg_view_pct": 43.5,
+        "share_pct": 4.7
+      },
+      {
+        "country": "BR",
+        "views": 275,
+        "watch_minutes": 68,
+        "avg_view_pct": 42.3,
+        "share_pct": 3.0
+      },
+      {
+        "country": "MX",
+        "views": 236,
+        "watch_minutes": 66,
+        "avg_view_pct": 45.2,
+        "share_pct": 2.6
+      },
+      {
+        "country": "DE",
+        "views": 217,
+        "watch_minutes": 66,
+        "avg_view_pct": 47.5,
+        "share_pct": 2.4
+      }
+    ],
+    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,621 views)",
+    "published_videos": [
+      {
+        "id": "6mE3zQhp1H8",
+        "title": "5 Moments Ranked: #1 Is Puppy Lockdown #Shorts",
+        "published_wat": "2026-11-05 04:27 WAT",
+        "hour_wat": 4,
+        "day_of_week": "Thursday",
+        "age_hours": 18.0,
+        "duration_sec": 50,
+        "views": 1349,
+        "engaged_views": 0,
+        "stayed_pct": 0.0,
+        "velocity_vph": 74.9,
+        "likes": 33,
+        "like_rate_pct": 2.45,
+        "comments": 1,
+        "comment_rate_pct": 0.074,
+        "avg_view_duration_sec": 0.0,
+        "avg_view_pct": 0.0,
+        "watch_minutes": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "algo_tier": "too new to judge (under 24h)",
+        "url": "https://www.youtube.com/shorts/6mE3zQhp1H8"
+      },
+      {
+        "id": "-CrH8P1MdpQ",
+        "title": "The Goalie Caught The Ball?! Ranking Football's Most Absurd Moments #Shorts",
+        "published_wat": "2026-11-03 07:33 WAT",
+        "hour_wat": 7,
+        "day_of_week": "Tuesday",
+        "age_hours": 62.9,
+        "duration_sec": 46,
+        "views": 1302,
+        "engaged_views": 724,
+        "stayed_pct": 55.6,
+        "velocity_vph": 20.7,
+        "likes": 21,
+        "like_rate_pct": 1.61,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 24.0,
+        "avg_view_pct": 53.7,
+        "watch_minutes": 309,
+        "shares": 0,
+        "subs_gained": 0,
+        "algo_tier": "3% below your median",
+        "url": "https://www.youtube.com/shorts/-CrH8P1MdpQ"
+      },
+      {
+        "id": "teSfS3vls0w",
+        "title": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
+        "published_wat": "2026-11-02 02:25 WAT",
+        "hour_wat": 2,
+        "day_of_week": "Monday",
+        "age_hours": 92.1,
+        "duration_sec": 71,
+        "views": 1314,
+        "engaged_views": 958,
+        "stayed_pct": 74.1,
+        "velocity_vph": 18.2,
+        "likes": 28,
+        "like_rate_pct": 2.13,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 27.0,
+        "avg_view_pct": 38.4,
+        "watch_minutes": 442,
+        "shares": 0,
+        "subs_gained": 0,
+        "algo_tier": "2% below your median",
+        "url": "https://www.youtube.com/shorts/teSfS3vls0w"
+      },
+      {
+        "id": "FGb-Qwk3Yjg",
+        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
+        "published_wat": "2026-11-01 13:49 WAT",
+        "hour_wat": 13,
+        "day_of_week": "Sunday",
+        "age_hours": 104.7,
+        "duration_sec": 60,
+        "views": 1338,
+        "engaged_views": 993,
+        "stayed_pct": 74.2,
+        "velocity_vph": 18.6,
+        "likes": 34,
+        "like_rate_pct": 2.54,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 25.0,
+        "avg_view_pct": 42.0,
+        "watch_minutes": 422,
+        "shares": 0,
+        "subs_gained": 1,
+        "algo_tier": "0% above your median",
+        "url": "https://www.youtube.com/shorts/FGb-Qwk3Yjg"
+      },
+      {
+        "id": "lYsvH9X9tgI",
+        "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
+        "published_wat": "2026-10-29 23:50 WAT",
+        "hour_wat": 23,
+        "day_of_week": "Thursday",
+        "age_hours": 166.7,
+        "duration_sec": 57,
+        "views": 3673,
+        "engaged_views": 2272,
+        "stayed_pct": 61.9,
+        "velocity_vph": 51.0,
+        "likes": 56,
+        "like_rate_pct": 1.52,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 28.0,
+        "avg_view_pct": 49.8,
+        "watch_minutes": 1102,
+        "shares": 0,
+        "subs_gained": 1,
+        "algo_tier": "173% above your median",
+        "url": "https://www.youtube.com/shorts/lYsvH9X9tgI"
+      },
+      {
+        "id": "aQeSmZ8ru9I",
+        "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
+        "published_wat": "2026-10-28 19:15 WAT",
+        "hour_wat": 19,
+        "day_of_week": "Wednesday",
+        "age_hours": 195.2,
+        "duration_sec": 52,
+        "views": 4621,
+        "engaged_views": 3141,
+        "stayed_pct": 68.0,
+        "velocity_vph": 64.2,
+        "likes": 36,
+        "like_rate_pct": 0.78,
+        "comments": 0,
+        "comment_rate_pct": 0.0,
+        "avg_view_duration_sec": 23.0,
+        "avg_view_pct": 45.0,
+        "watch_minutes": 1251,
+        "shares": 0,
+        "subs_gained": 5,
+        "algo_tier": "244% above your median",
+        "url": "https://www.youtube.com/shorts/aQeSmZ8ru9I"
+      }
+    ]
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel is currently waiting for its first upload to begin the initial test audience phase.",
-    "per_video_autopsy": [],
-    "viral_vs_stalled_reason": "Performance cannot be compared yet as there are no published videos to analyze.",
-    "engagement_diagnosis": "Engagement is at zero; ask viewers which of the five clips they would most likely show a friend.",
-    "peak_timing_insight": "With no historical data, any claim about the best time to upload would be a guess.",
-    "ranking_tactic": "Place the second-funniest clip at the start for a strong hook and save the funniest for the final payoff.",
-    "editing_pacing_sec": 9.2,
-    "packaging_directive": "Describe the funniest specific moment in the video clearly without using ranking numbers or bait.",
-    "like_rate_pct": 0.0,
-    "comment_rate_pct": 0.0,
+    "shadowban_or_seed_status": "The channel is not suppressed as 93% of traffic comes from the Shorts feed and recent videos are still gaining views.",
+    "per_video_autopsy": [
+      {
+        "title": "5 Moments Ranked: #1 Is Puppy Lockdown #Shorts",
+        "metrics": "1,349 views, 2.45% likes",
+        "verdict": "This video is too new for a final verdict but currently has the highest views per hour."
+      },
+      {
+        "title": "The Goalie Caught The Ball?! Ranking Football's Most Absurd Moments #Shorts",
+        "metrics": "1,302 views, 53.7% AVP",
+        "verdict": "High retention but low views suggests the hook worked but the topic had limited reach."
+      },
+      {
+        "title": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
+        "metrics": "1,314 views, 38.4% AVP",
+        "verdict": "The low retention indicates the middle clips failed to keep the audience interested."
+      },
+      {
+        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
+        "metrics": "1,338 views, 2.54% likes",
+        "verdict": "Average performance with zero comments shows the content did not provoke a reaction."
+      },
+      {
+        "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
+        "metrics": "3,673 views, 49.8% AVP",
+        "verdict": "Broad curiosity in the title helped this reach a wider audience than the specific sports clips."
+      },
+      {
+        "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
+        "metrics": "4,621 views, 0.78% likes",
+        "verdict": "High views despite low likes suggests the title was very clickable but the content didn't satisfy."
+      }
+    ],
+    "viral_vs_stalled_reason": "Top videos used broad curiosity hooks while stalled videos focused on specific niches that limited their initial appeal.",
+    "engagement_diagnosis": "Viewers are watching but not interacting; ask a specific question about the number one spot to spark a debate.",
+    "peak_timing_insight": "Six videos provide insufficient data to identify a consistent best time to upload.",
+    "ranking_tactic": "Put the most confusing clip at number five to stop the scroll and the most satisfying one at number one.",
+    "editing_pacing_sec": 9.5,
+    "packaging_directive": "Lead with a clear emotional reaction that accurately represents the most intense moment in the compilation.",
+    "like_rate_pct": 1.53,
+    "comment_rate_pct": 0.007,
     "active_model": "gemini-3-flash-preview"
   },
   "viral_queries": [
-    "ankle breaker basketball reaction",
-    "insane basketball trick shot",
-    "coldest basketball moment",
-    "funny basketball fail"
+    "funny scare prank reaction",
+    "harmless public prank caught on camera",
+    "best friend prank reaction",
+    "wholesome prank reaction"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@queztheplug/video/7700014710590131470",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@queztheplug/video/7502185981408202015",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@suuprreme/video/7341940755612650794",
+      "url": "https://www.tiktok.com/@funnypeople0729/video/7655649710719470878",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@javoreactslive/video/7348571958197390638",
-      "reason": "ERROR: [TikTok] 7348571958197390638: Your IP address is blocked from accessing this post"
+      "url": "https://www.tiktok.com/@mr.funny.us4/video/7634002358774582542",
+      "reason": "ERROR: [TikTok] 7634002358774582542: Your IP address is blocked from accessing this post"
     },
     {
-      "url": "https://www.tiktok.com/@queztheplug/video/7673938403796241678",
+      "url": "https://www.tiktok.com/@best.funniest.usa/video/7630107430592023821",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@houseofhighlights/video/7466152144064892202",
-      "reason": "ERROR: [TikTok] 7466152144064892202: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@yungngt/video/7700251749948443918",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@zsandray4/video/7595164560659614997",
-      "reason": "ERROR: [TikTok] 7595164560659614997: This post may not be comfortable for some audiences. Log in for access. Use --cookies-from-browser or --cookies for the aut"
-    },
-    {
-      "url": "https://www.tiktok.com/@espn/video/7448041376505171230",
-      "reason": "skipped: max 1 clip per creator (espn)"
-    },
-    {
-      "url": "https://www.tiktok.com/@dunk/video/7463620147555683606",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@houseofhighlights/video/7670685371335757069",
-      "reason": "skipped: max 1 clip per creator (houseofhighlights)"
-    },
-    {
-      "url": "https://www.tiktok.com/@espn/video/7460215814587780382",
-      "reason": "skipped: max 1 clip per creator (espn)"
-    },
-    {
-      "url": "https://www.tiktok.com/@espn/video/7608687628715674911",
-      "reason": "skipped: max 1 clip per creator (espn)"
-    },
-    {
-      "url": "https://www.tiktok.com/@espn/video/7478009077214285087",
-      "reason": "skipped: max 1 clip per creator (espn)"
-    },
-    {
-      "url": "https://www.tiktok.com/@basketballlll30/video/7278654633940143365",
+      "url": "https://www.tiktok.com/@lobe.funny1/video/7652393279840914701",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@houseofhighlights/video/7702105072490122510",
+      "url": "https://www.tiktok.com/@scary.funniest.us/video/7678352525510184222",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@espn/video/7534738775553887518",
-      "reason": "skipped: max 1 clip per creator (espn)"
-    },
-    {
-      "url": "https://www.tiktok.com/@espn/video/7460585091648081182",
-      "reason": "skipped: max 1 clip per creator (espn)"
-    },
-    {
-      "url": "https://www.tiktok.com/@espn/video/7527012638199483678",
-      "reason": "skipped: max 1 clip per creator (espn)"
-    },
-    {
-      "url": "https://www.tiktok.com/@fingeroll/video/7163292973080366341",
+      "url": "https://www.tiktok.com/@vewxsa2001/video/7591844328893353229",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@dunk/video/7603485223241649430",
+      "url": "https://www.tiktok.com/@keemokazi/video/7220938981112892715",
+      "reason": "rejected: story arc too long to fit without chopping"
+    },
+    {
+      "url": "https://www.tiktok.com/@itsgoneviral/video/7477606305130237206",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@user7154684841270/video/7703982511818411295",
+      "url": "https://www.tiktok.com/@scareprank035/video/7702231424199331103",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@houseofbasket/video/7496261840981314838",
+      "url": "https://www.tiktok.com/@lobe.funny1/video/7652769720638213390",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@overtime/video/7592510992081276174",
-      "reason": "ERROR: [TikTok] 7592510992081276174: Your IP address is blocked from accessing this post"
+      "url": "https://www.tiktok.com/@prankmoment.bh92/video/7682419547395067150",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@jjoshjoseph/video/7692919312381644054",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@radicalwoods/video/7680428449621675295",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@itsgoneviral/video/7447151814107024672",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@mighty_ify2/video/7621347338749005078",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@editermunda2/video/7697512394158886177",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@memecrazyshot/video/7643778999813967135",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@thelolclips/video/7625446692552183062",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@febryansydney/video/7633821018661997845",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@thatsoskid/video/7625679487367171335",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@jescajasmine256/video/7661876849403809044",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@nzambii_/video/7660504926908386580",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@its_dogule/video/7627398412899552530",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@hasnix..o1/video/7624471503698005269",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@claudinenkemcha/video/7680351329176292639",
+      "reason": "rejected: incomplete setup or payoff"
     }
   ],
   "candidates": 30,
-  "scored": 6,
+  "scored": 5,
   "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "5 Moments Ranked: #1 Is Puppy Lockdown #Shorts",
-  "packaging_guard": "fallback: The title 'Basketball Moments That Ended In Total Confusion' is inaccurate as the clips depict impressive or funny highlights rather than confusion.; The banner 'BASKETBALL GONE WRONG' is misleading as the clips show successful basketball plays rather than failures or 'wrong' outcomes.; The descript",
-  "clips_matching_concept": "1/5",
+  "final_title": "5 Moments Ranked: #1 Is Kitten Therapy #Shorts",
+  "packaging_guard": "fallback: The title implies all ranked items are pranks where the reaction stole the show, but the description and clips cover a mix of text pranks, wordplay, thrown objects, jump scares, and an animal therapy prank.; The description opening highlights 'kitten therapy at #1' as if it applies generally, but on",
+  "clips_matching_concept": "5/5",
   "qa_summary": {
     "qa_ran": true,
     "viral_score": 9.0,
@@ -144,43 +430,43 @@
   "segments": [
     {
       "rank": 5,
-      "rank_label": "Sitting Down",
-      "what_happens": "A basketball player executes a devastating ankle-breaker, causing his defender to fall and sit on the court, then calmly shoots a basket.",
+      "rank_label": "AI Text Glitch",
+      "what_happens": "A person pranks their best friend by sending increasingly bizarre and nonsensical texts, leading to the friend's hilarious confusion and suspicion of AI replacement.",
       "start_sec": 0.0,
-      "duration": 7.5,
-      "raw_duration": 7.5
+      "duration": 15.8,
+      "raw_duration": 15.8
     },
     {
       "rank": 4,
-      "rank_label": "Cop Full Court",
-      "what_happens": "A police officer guarding a player on a basketball court gets crossed over cleanly and responds by draining a ridiculous full-court shot.",
+      "rank_label": "The Bun Reveal",
+      "what_happens": "A man compliments a stranger's 'big buns,' then reveals he's holding actual bread buns, offering one to a friend, causing confusion and amusement.",
       "start_sec": 0.0,
-      "duration": 16.04,
-      "raw_duration": 16.042993
+      "duration": 8.15,
+      "raw_duration": 8.148005
     },
     {
       "rank": 3,
-      "rank_label": "Unc's Anime Fit",
-      "what_happens": "An older player gets crossed over and dunked on, then cuts to him standing proudly in an absurd anime-style fit.",
+      "rank_label": "The Gross Catch",
+      "what_happens": "A person off-camera throws a mirror at a woman, who catches it. They then throw another object, which she also catches, leading to a disgusted reaction.",
       "start_sec": 0.0,
-      "duration": 9.98,
-      "raw_duration": 9.983991
+      "duration": 16.77,
+      "raw_duration": 16.766667
     },
     {
       "rank": 2,
-      "rank_label": "Loud Crowd OHH",
-      "what_happens": "A basketball player executes a sharp crossover, causing his defender to slip and fall dramatically to the court, leading to an easy layup and a loud crowd reaction.",
+      "rank_label": "Blanket Ambush",
+      "what_happens": "One person surprises another by quickly entering the room and swinging a blanket, causing a startled jump and then laughter.",
       "start_sec": 0.0,
-      "duration": 5.73,
-      "raw_duration": 5.733333
+      "duration": 13.3,
+      "raw_duration": 18.179002
     },
     {
       "rank": 1,
-      "rank_label": "Puppy Lockdown",
-      "what_happens": "A basketball player tries to dribble past an extremely tiny white dog playing lockdown defense, getting completely clamped before sinking a three-pointer.",
+      "rank_label": "Kitten Therapy",
+      "what_happens": "A doctor dumps a box full of adorable kittens onto a patient in a hospital bed, causing the patient to burst into uncontrollable, joyful laughter.",
       "start_sec": 0.0,
-      "duration": 9.73,
-      "raw_duration": 9.733333
+      "duration": 7.66,
+      "raw_duration": 7.661995
     }
   ]
 }

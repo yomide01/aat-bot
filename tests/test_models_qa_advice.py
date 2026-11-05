@@ -11,7 +11,6 @@ from aat.sourcing import clip_scorer as fs, niches
 from aat.telegram.format import build_started_message
 from tests.test_pipeline import FakeBrain, clip, make_pipeline, vid, TMP, TOPIC
 
-# Real numbers from the channel's own report (3 Shorts, 8,019 views)
 VIDEOS = [
     {"title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts", "views": 2295, "age_hours": 44.5, "duration_sec": 57,
      "avg_view_pct": 46.6, "comments": 0, "shares": 0, "likes": 41, "algo_tier": "BREAKOUT_SEED (High Algorithmic Push)"},
@@ -23,14 +22,14 @@ VIDEOS = [
 ANALYTICS = {"subscribers": 4, "total_views": 8019, "total_videos": 3, "recent_videos": VIDEOS,
              "traffic_sources": [{"source": "SHORTS", "views": 4639, "share_pct": 90.9}, {"source": "YT_SEARCH", "views": 397, "share_pct": 7.8}]}
 VERIFIED_MODELS = {"gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-3.5-flash",
-                   "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash"}   # from ListModels on the real key
+                   "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash"}
 
 
 class Models(unittest.TestCase):
     def test_pool_uses_only_real_free_tier_flash_models(self):
         for m in fs.MODEL_POOL + fs.LIGHT_POOL:
             self.assertIn(m, VERIFIED_MODELS)
-            self.assertNotIn("pro", m)          # Pro models are paid; never in the pool
+            self.assertNotIn("pro", m)
 
     def test_cooldowns_match_the_failure_type(self):
         self.assertEqual(mh.cooldown_seconds(404), 6 * 3600)
@@ -40,7 +39,7 @@ class Models(unittest.TestCase):
         self.assertEqual(mh.cooldown_seconds(429, "You exceeded your current quota, please check your plan and billing"), 2700)
         for body in ("quota exceeded for metric GenerateRequestsPerDayPerProject", "... limit: 0 ..."):
             c = mh.cooldown_seconds(429, body)
-            self.assertTrue(3600 < c <= 25 * 3600, c)       # sleeps until the daily quota resets
+            self.assertTrue(3600 < c <= 25 * 3600, c)
 
     def test_resting_models_are_tried_last_and_memory_survives_between_runs(self):
         mh.COOLDOWN_UNTIL.clear()
@@ -49,22 +48,21 @@ class Models(unittest.TestCase):
         order = fs.ordered_active_models()
         self.assertEqual(order[0], "gemini-3.5-flash")
         self.assertEqual(set(order[-2:]), {"gemini-2.5-flash", "gemini-3.6-flash"})
-        self.assertEqual(order[-1], "gemini-3.6-flash")        # longest rest goes last
+        self.assertEqual(order[-1], "gemini-3.6-flash")
         saved = {}
         with mock.patch("aat.core.state_store.write_text", lambda path, text, token, msg: saved.update(path=path, text=text)):
             self.assertTrue(mh.save("tok"))
         mh.COOLDOWN_UNTIL.clear()
         with mock.patch("aat.core.state_store.read_text", lambda path, token: saved["text"]):
-            self.assertEqual(mh.load("tok"), 2)                # next run starts already knowing
+            self.assertEqual(mh.load("tok"), 2)
         self.assertEqual(fs.ordered_active_models()[0], "gemini-3.5-flash")
         mh.COOLDOWN_UNTIL.clear()
 
     def test_video_watching_prefers_the_model_that_hears_audio_and_is_fast(self):
         mh.COOLDOWN_UNTIL.clear()
-        self.assertEqual(fs.ordered_active_models()[0], "gemini-2.5-flash")                    # verified: hears audio, 1-3 s
-        self.assertEqual(fs.ordered_active_models(kind="text")[0], "gemini-3.6-flash")         # writing: fast newer model
-        self.assertEqual(fs.ordered_active_models(light=True)[0], "gemini-3.5-flash-lite")     # fact-check: cheapest
-        # the slow / frequently overloaded models are last resorts in both pools
+        self.assertEqual(fs.ordered_active_models()[0], "gemini-2.5-flash")
+        self.assertEqual(fs.ordered_active_models(kind="text")[0], "gemini-3.6-flash")
+        self.assertEqual(fs.ordered_active_models(light=True)[0], "gemini-3.5-flash-lite")
         self.assertEqual(set(fs.VIDEO_POOL[4:6]), {"gemini-3.8-flash", "gemini-3.7-flash"})
         self.assertEqual(set(fs.TEXT_POOL[4:6]), {"gemini-3.8-flash", "gemini-3.7-flash"})
         brain = Director.__new__(Director)
@@ -127,7 +125,7 @@ class RewatchLoop(unittest.TestCase):
         self.assertEqual(len(brain.calls), 2)
         self.assertIn("claims 5 cameramen", " ".join(brain.calls[1]["revision_notes"]))
         self.assertEqual(res["title"], "Chaos Everywhere #Shorts")
-        self.assertEqual(res["qa"]["qa_rounds"], 2)                                 # the rebuilt video was reviewed again
+        self.assertEqual(res["qa"]["qa_rounds"], 2)
         self.assertTrue(res["qa"]["self_healed"])
         self.assertEqual(pl.compiler.assemble_full_ranking_video.call_count, 2)
 
@@ -135,15 +133,15 @@ class RewatchLoop(unittest.TestCase):
         brain = FakeBrain(["T #Shorts"])
         calls = []
         brain.review_video_with_gemini_vision = lambda *a, **k: calls.append(1) or {"boring_or_weak_ranks": [3]}
-        res, _ = self.compile(brain, [clip(i) for i in range(1, 6)])               # no reserve clips left to swap in
-        self.assertEqual(len(calls), 1)                                             # nothing to change, so no pointless re-render
+        res, _ = self.compile(brain, [clip(i) for i in range(1, 6)])
+        self.assertEqual(len(calls), 1)
 
     def test_at_most_two_fix_rounds(self):
         brain = FakeBrain(["T #Shorts"])
         calls = []
         brain.review_video_with_gemini_vision = lambda *a, **k: calls.append(1) or {"boring_or_weak_ranks": [3]}
-        res, _ = self.compile(brain, [clip(i) for i in range(1, 12)])              # plenty of reserves
-        self.assertEqual(len(calls), 3)                                             # first look + 2 re-watches, then stop
+        res, _ = self.compile(brain, [clip(i) for i in range(1, 12)])
+        self.assertEqual(len(calls), 3)
 
 
 class HonestAlgorithmAdvice(unittest.TestCase):
@@ -156,10 +154,10 @@ class HonestAlgorithmAdvice(unittest.TestCase):
     def test_diagnosis_of_the_real_channel(self):
         d = ap.diagnose(json.loads(json.dumps(ANALYTICS)))
         text = " ".join(d["findings"])
-        self.assertIn("No sign of suppression", text)                               # not shadowbanned: 91% of views come from the Shorts feed
+        self.assertIn("No sign of suppression", text)
         self.assertIn("0 comments", text)
         self.assertIn("Growth", text)
-        self.assertTrue(any("Only 3 videos" in c for c in d["caveats"]))            # honest about sample size
+        self.assertTrue(any("Only 3 videos" in c for c in d["caveats"]))
         self.assertNotIn("BREAKOUT", text + str(d))
 
     def test_strategy_prompt_is_grounded_and_forbids_invention_and_bait(self):
@@ -173,10 +171,10 @@ class HonestAlgorithmAdvice(unittest.TestCase):
         with mock.patch.object(brain, "_call_gemini_json", fake):
             res = brain.analyze_channel_and_evolve_strategy(json.loads(json.dumps(ANALYTICS)), used_titles=[])
         p = seen["p"]
-        for must in ("viewed vs swiped away", "no ideal length", "Never invent algorithm tiers", "Never suggest fake errors", "genuinely FUNNY", "No sign of suppression"):
+        for must in ("viewed vs swiped away", "no ideal length", "Never invent algorithm tiers", "Never suggest fake errors", "captivating and entertaining", "No sign of suppression"):
             self.assertIn(must, p)
         self.assertNotIn("BREAKOUT_SEED", p)
-        self.assertLessEqual(len(res["shadowban_or_seed_status"]), 161)            # long model output is trimmed cleanly
+        self.assertLessEqual(len(res["shadowban_or_seed_status"]), 161)
 
     def test_fallback_strategy_is_rule_based_not_the_old_50s_claim(self):
         brain = Director.__new__(Director)
@@ -192,21 +190,26 @@ class TelegramMessage(unittest.TestCase):
         a = json.loads(json.dumps(ANALYTICS)); ap.annotate_relative_performance(a["recent_videos"])
         strategy = {"ranking_tactic": "Start with a relatable, slightly absurd moment and escalate so each clip feels more unbelievable than the last. " * 3,
                     "active_model": "gemini-3.5-flash"}
-        m = build_started_message("Crazy Stunts & Hilarious Close Calls", "Ranking Crazy Stunts You Can't Watch Without Laughing", a, ap.diagnose(a), strategy, 9.2)
-        # print("\n" + m)
-        self.assertLess(len(m), 1100)                                              # the old message was ~2,800 characters
-        for must in ("🎬 Building today's Short", "📂 Crazy Stunts", "📊 4 subs · 8,019 views · 3 Shorts", "🧠 What I see", "🎯 Today's plan", "📈 Latest Shorts"):
+        m = build_started_message("Jaw-Dropping Stunts & Close Calls", "Ranking Crazy Stunts & Split-Second Saves", a, ap.diagnose(a), strategy, 9.2)
+        self.assertLess(len(m), 1100)
+        for must in ("🎬 Building today's Short", "📂 Jaw-Dropping Stunts", "📊 4 subs · 8,019 views · 3 Shorts", "🧠 What I see", "🎯 Today's plan", "📈 Latest Shorts"):
             self.assertIn(must, m)
         self.assertNotIn("Forensic", m); self.assertNotIn("(Wait For", m); self.assertNotIn("#Shorts", m)
         self.assertTrue(all(len(line) <= 150 for line in m.splitlines()))
 
 
-class EverythingIsFunny(unittest.TestCase):
-    def test_every_sub_niche_demands_humor(self):
+class AdaptiveSubNicheTones(unittest.TestCase):
+    def test_sub_niches_are_adaptive_and_never_force_fake_humor(self):
         for n in niches.SUB_NICHES:
-            self.assertIn("FUNNY", n["vibe_rules"], n["id"])
-        self.assertIn("FUNNY", niches.for_today("skateboard fails")["vibe_rules"])
-        self.assertIn("FUNNY", niches.for_today("auto")["vibe_rules"])
+            self.assertIn("captivating", n["vibe_rules"], n["id"])
+            self.assertIn("NEVER force fake humor", n["vibe_rules"], n["id"])
+            self.assertIn(n.get("tone"), {"comedy", "thrill", "wholesome", "romantic", "twist"}, n["id"])
+        romantic = niches.for_today("romantic")
+        self.assertEqual(romantic["tone"], "romantic")
+        self.assertNotIn("Hilarious", romantic["topic"])
+        cute = niches.for_today("cute")
+        self.assertEqual(cute["tone"], "wholesome")
+        self.assertNotIn("Hilarious", cute["topic"])
 
 
 if __name__ == "__main__":

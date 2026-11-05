@@ -12,7 +12,9 @@ Hard Guarantees:
    - Clips <= 18.0s play in full from 0.0s to `dur` so neither the beginning setup nor the ending payoff is ever cut off.
    - Clips > 18.0s include the full setup (`setup_start_sec - 1.5s`) through the complete aftermath (`aftermath_end_sec + 1.8s`).
    - If a clip's setup-to-payoff story exceeds 22.0s, the clip is REJECTED instead of chopping off its beginning or ending.
-4. Mandatory Comedy & Hook Gate: Rejects dry news reports, grim dashcams, and boring clips (`humor_score >= 7.0`, `viral_score >= 7.4`).
+4. Adaptive Sub-Niche & Engagement Gate: Evaluates each clip against its authentic sub-niche tone
+   (comedy/fails, sports/skills/stunts, wholesome/cute, romantic, plot-twist) so non-comedy niches
+   are judged on real interest, charm, awe, and emotional payoff rather than forced humor.
 """
 import base64
 import json
@@ -24,14 +26,6 @@ import httpx
 from aat.core.config import DATA_DIR, settings
 from aat.core.logger import logger
 
-# Every name below was confirmed to exist for this project's API key (ListModels) and to accept generateContent.
-# All are Flash / Flash-Lite models, which have free-tier quota; Pro models are deliberately NOT here (they are paid).
-# Models that are overloaded or out of quota are skipped automatically (model_health).
-#
-# Order is based on live tests of this key (see scripts/diagnose_gemini_video.py):
-#  * gemini-2.5-flash is the only model that reported AUDIO tokens and heard sounds consistently, it caught 7/8 quick
-#    visual flashes at 4 fps, and it answers in 1-3 s. So it WATCHES video first (humor lives in laughter and timing).
-#  * gemini-3.8 / 3.7 Flash took 54-127 s for a one-word reply and often return 503, so they are last resorts.
 VIDEO_POOL = [
     "gemini-2.5-flash",
     "gemini-3.6-flash",
@@ -43,7 +37,6 @@ VIDEO_POOL = [
     "gemini-3.1-flash-lite",
 ]
 MODEL_POOL = VIDEO_POOL
-# Writing/strategy (no video): the fast newer models first.
 TEXT_POOL = [
     "gemini-3.6-flash",
     "gemini-3.5-flash",
@@ -54,7 +47,6 @@ TEXT_POOL = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
 ]
-# Simple fact-check chores go to the Lite models first, saving the strong models' free quota for watching video.
 LIGHT_POOL = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.6-flash", "gemini-3.5-flash"]
 
 from aat.ai import model_health  # noqa: E402
@@ -73,7 +65,6 @@ def record_model_error(model_name: str, status_code: int = 0, body_text: str = "
 
 
 def _gemini(parts: List[Dict[str, Any]], timeout: float = 40.0) -> Tuple[Any, str]:
-    """Prioritizes Gemini 3.x Flash models with instant daily-quota skip and uses gemini-2.5-flash last."""
     payload = {
         "contents": [{"parts": parts}],
         "generationConfig": {"response_mime_type": "application/json", "temperature": 0.2},
@@ -121,15 +112,6 @@ def _compute_adaptive_story_window(
     climax_sec: float,
     aftermath_end: float,
 ) -> Tuple[float, float, bool]:
-    """
-    Adaptive Human Story Window (Zero Rigid 12s Cap):
-    1. If the raw clip is <= 18.0s, play the ENTIRE clip from 0.0s to `dur` so the beginning cause
-       and ending result are NEVER chopped off.
-    2. If the raw clip is > 18.0s, include from `max(0.0, setup_start - 1.5)` through
-       `min(dur, max(aftermath_end + 1.8, climax_sec + 4.0))`.
-    3. If the required story arc is > 22.0s, return `story_fits=False` so the pipeline rejects the clip
-       instead of chopping off its beginning or ending!
-    """
     if dur <= 18.0:
         return 0.0, round(dur, 2), True
 
@@ -160,6 +142,13 @@ def _clean_human_label(title: str) -> str:
     return " ".join(words[:3]).title() or "Watch This"
 
 
+def _is_strictly_comedy_niche(theme: str, vibe_rules: str) -> bool:
+    combined = f"{theme} {vibe_rules}".lower()
+    if any(k in combined for k in ("wholesome", "adorable", "romantic", "proposal", "200 iq", "football", "basketball", "stunt", "parkour", "unbelievable")):
+        return False
+    return any(k in combined for k in ("epic fail", "prank", "embarrassing", "pure comedy", "contagious laughter", "instant karma", "gym", "blunder"))
+
+
 def score_clip_visually(
     path: Path,
     title: str,
@@ -169,8 +158,8 @@ def score_clip_visually(
 ) -> Dict[str, Any]:
     """
     Watches full 360p @ 8fps video motion + listens to the audio stream across the ENTIRE clip.
-    Rejects any clip that is unfunny/boring, missing its setup/cause, missing its payoff/aftermath,
-    or requires >22s to tell its story.
+    Judges each clip adaptively by its sub-niche tone (comedy, thrill/skill, wholesome/cute, romantic, plot twist)
+    while requiring every clip to be genuinely captivating with complete setup and payoff.
     """
     dur = float(
         subprocess.run(
@@ -188,44 +177,47 @@ def score_clip_visually(
         proxy.unlink(missing_ok=True)
         return {"funny_score": 0.0, "reason": "rejected: proxy encode failed", "start_sec": 0.0, "rejected": True}
 
+    strictly_comedy = _is_strictly_comedy_niche(theme, vibe_rules)
+
     try:
         b64_video = base64.b64encode(proxy.read_bytes()).decode("ascii")
         prompt = (
-            "You are a ruthless, experienced human YouTube Shorts creator and comedy editor watching a candidate clip with both eyes and ears.\n"
+            "You are a sharp, experienced human YouTube Shorts creator and editor watching a candidate clip with both eyes and ears.\n"
             f"Target Ranking Sub-Niche / Topic: '{theme}'\n"
-            f"Sub-Niche Vibe Requirement: {vibe_rules or 'Must genuinely match the topic, be funny/entertaining, and show both the setup and full payoff.'}\n"
+            f"Sub-Niche Vibe Requirement: {vibe_rules or 'Must genuinely match the sub-niche, hold viewer attention, and show both the setup and full payoff.'}\n"
             f"Raw Metadata Title: {title} (Total duration: {dur:.1f}s)\n\n"
             "Watch the ENTIRE video from 0.0s to the final frame AND listen to the audio track.\n"
-            "Audit this clip strictly like a human viewer:\n"
+            "Audit this clip strictly like a smart human creator:\n"
             "1. `is_raw_single_clip` (boolean): `false` if this is already a compilation, news broadcast package, split-screen reaction, or has ranking numbers burned in.\n"
             "2. `full_setup_and_payoff_visible` (boolean): `true` ONLY if the viewer clearly sees BOTH:\n"
-            "   (a) The SETUP / CAUSE at the beginning (what triggered the fail, karma, prank, or twist), AND\n"
-            "   (b) The FULL RESULT / REACTION at the end (never cuts off early before the aftermath finishes!).\n"
-            "3. `is_funny_or_entertaining` (boolean): `true` ONLY if this clip is genuinely funny, comedic, absurd, or wildly entertaining to watch. "
+            "   (a) The SETUP / CAUSE at the beginning (what started the moment), AND\n"
+            "   (b) The FULL RESULT / REACTION at the end (never cuts off early before the payoff finishes!).\n"
+            "3. `is_funny_or_entertaining` (boolean): `true` ONLY if this clip is genuinely captivating, interesting, or entertaining for its sub-niche "
+            "(e.g., hilarious for comedy/fails/pranks, heartwarming/charming for cute or romantic moments, jaw-dropping for football/skills/stunts, or a clever twist). "
             "Set `false` if it is a dry news report, serious police dashcam, grim accident, talking head, or boring to watch!\n"
             "4. `matches_subniche_and_vibe` (boolean): Does the visual action genuinely fit "
             f"'{theme}' and ({vibe_rules})?\n"
             "5. `actual_vibe` (string): One of: 'epic_fail', 'hilarious', 'prank', 'football_skill', 'sports_highlight', "
-            "'embarrassing', 'wild_crazy', 'instant_karma', 'cute_wholesome', 'plot_twist', 'genius_skill', or 'boring_mundane'.\n"
-            "6. `viral_score` (1.0 to 10.0): Overall viral entertainment & replay value.\n"
-            "7. `humor_score` (1.0 to 10.0): How funny, comedic, or enjoyable is this clip to watch? (Must be >= 7.0).\n"
+            "'embarrassing', 'wild_crazy', 'instant_karma', 'cute_wholesome', 'romantic_sweet', 'plot_twist', 'genius_skill', or 'boring_mundane'.\n"
+            "6. `viral_score` (1.0 to 10.0): Overall viewer interest, emotional/visual payoff & replay value.\n"
+            "7. `humor_score` (1.0 to 10.0): How funny, lighthearted, charming, or delightful is this moment? "
+            "(For comedy/fail/prank clips, score pure humor; for cute, romantic, sports, or 200-IQ clips, score natural charm, warmth, or crowd-pleasing delight — NEVER force fake comedy).\n"
             "8. `hook_strength` (1.0 to 10.0): How visually gripping are the first 2 seconds?\n"
-            "9. `climax_intensity` (1.0 to 10.0): How strong/funny is the payoff moment?\n"
+            "9. `climax_intensity` (1.0 to 10.0): How strong/satisfying is the payoff moment?\n"
             f"10. `setup_start_sec` (0.0 to {max(0.0, dur - 4.0):.1f}): Exact timestamp where the setup/cause begins so nothing at the start is missed (use 0.0 if the setup starts right away).\n"
-            f"11. `climax_sec` (0.0 to {dur:.1f}): Exact timestamp where the punchline/karma/fail hits.\n"
+            f"11. `climax_sec` (0.0 to {dur:.1f}): Exact timestamp where the main payoff/climax hits.\n"
             f"12. `aftermath_end_sec` (0.0 to {dur:.1f}): Exact timestamp AFTER the result and reaction have completely finished playing out.\n"
-            "13. `what_happens`: Clear, specific 12-20 word human description covering BOTH the cause/setup and the final result.\n"
+            "13. `what_happens`: Clear, specific 12-20 word human description covering BOTH the cause/setup and the final result (describe the real tone accurately — do NOT call a non-funny clip 'funny').\n"
             "14. `story_arc`: `Setup (cause) -> Climax -> Aftermath (result)` as seen on screen.\n"
             "15. `audio_cue`: What is heard in the audio.\n"
-            "16. `standout_detail`: One specific funny detail a human viewer notices.\n"
+            "16. `standout_detail`: One specific detail a human viewer notices.\n"
             "17. `why_rankworthy`: Why this clip earns a spot in a viral ranking video.\n"
             "18. `rank_label`: Sharp 2-3 word human label for the on-screen 1-5 list (max 18 chars) matching what is visually shown.\n"
-            "19. `punchline`: Witty human creator remark (5-10 words).\n"
-            "20. `commentary`: One sharp sentence of human creator commentary.\n"
-            "21. `premise_shown` (boolean): The finished video will be titled exactly: "
-            f"'{theme}'. Answer `true` ONLY if the literal premise of that title visibly or audibly happens in THIS clip "
-            "(example: for 'the cameraman loses it laughing', the person filming must be audibly laughing so hard they cannot hold the camera still). "
-            "A similar mood, the same general category, or just being funny is `false`. Be strict: a viewer who reads that title must not feel misled by this clip.\n"
+            "19. `punchline`: Witty or fitting human creator remark (5-10 words) matching the clip's true mood.\n"
+            "20. `commentary`: One sharp sentence of human creator commentary matching the clip's true mood.\n"
+            "21. `premise_shown` (boolean): The finished video will be titled: "
+            f"'{theme}'. Answer `true` ONLY if the literal premise of that title visibly or audibly happens in THIS clip. "
+            "Be strict: a viewer who reads that title must not feel misled by this clip.\n"
             "22. `theme_fit` (0.0 to 10.0): How exactly this clip delivers the title's premise (10 = textbook example, 0 = unrelated).\n"
             "23. `theme_evidence`: One sentence naming what you actually saw/heard that proves or disproves the premise.\n\n"
             "Return strict JSON:\n"
@@ -236,7 +228,7 @@ def score_clip_visually(
             "  \"matches_subniche_and_vibe\": true,\n"
             "  \"actual_vibe\": \"hilarious\",\n"
             "  \"viral_score\": 8.8,\n"
-            "  \"humor_score\": 8.6,\n"
+            "  \"humor_score\": 8.2,\n"
             "  \"hook_strength\": 8.5,\n"
             "  \"climax_intensity\": 9.0,\n"
             "  \"setup_start_sec\": 0.0,\n"
@@ -256,7 +248,6 @@ def score_clip_visually(
             "}"
         )
         parts = [
-            # video_metadata.fps: without it Gemini looks at ONE frame per second and misses quick fails and reactions
             {"inline_data": {"mime_type": "video/mp4", "data": b64_video}, "video_metadata": {"fps": settings.GEMINI_VIDEO_FPS}},
             {"text": prompt},
         ]
@@ -265,14 +256,16 @@ def score_clip_visually(
 
         is_raw = bool(res.get("is_raw_single_clip", False))
         full_story = bool(res.get("full_setup_and_payoff_visible", False))
-        is_funny = bool(res.get("is_funny_or_entertaining", False))
+        is_engaging = bool(res.get("is_funny_or_entertaining", False))
         matches = bool(res.get("matches_subniche_and_vibe", False))
         actual_vibe = str(res.get("actual_vibe") or "").strip().lower()
         what_happens = str(res.get("what_happens") or "").strip()
         score = float(res.get("viral_score", 0.0))
         humor = float(res.get("humor_score", 0.0))
         theme_fit = float(res.get("theme_fit", 0.0) or 0.0)
-        premise_shown = bool(res.get("premise_shown", False)) and theme_fit >= 7.0  # strict: both must agree
+        premise_shown = bool(res.get("premise_shown", False)) and theme_fit >= 7.0
+
+        min_humor = 6.8 if strictly_comedy else 5.2
 
         if not is_raw:
             logger.info(f"[yellow]Rejected '{path.name}': Not a clean single clip ({what_happens[:60]})[/yellow]")
@@ -280,14 +273,14 @@ def score_clip_visually(
         if not full_story:
             logger.info(f"[yellow]Rejected '{path.name}': Missing setup cause or cut-off payoff ({what_happens[:60]})[/yellow]")
             return {"funny_score": 0.0, "reason": "rejected: incomplete setup or payoff", "start_sec": 0.0, "rejected": True}
-        if not is_funny or humor < 7.0 or score < 7.4 or not matches or actual_vibe == "boring_mundane":
+        if not is_engaging or humor < min_humor or score < 7.4 or not matches or actual_vibe == "boring_mundane":
             logger.info(
-                f"[yellow]Rejected '{path.name}': Not funny/engaging enough "
-                f"(viral={score}, humor={humor}, funny={is_funny}, vibe={actual_vibe}, action='{what_happens[:55]}')[/yellow]"
+                f"[yellow]Rejected '{path.name}': Not engaging enough for sub-niche "
+                f"(viral={score}, humor_or_charm={humor}, min={min_humor}, vibe={actual_vibe}, action='{what_happens[:55]}')[/yellow]"
             )
             return {
                 "funny_score": 0.0,
-                "reason": f"rejected: viral={score} humor={humor} funny={is_funny}",
+                "reason": f"rejected: viral={score} humor={humor} engaging={is_engaging}",
                 "start_sec": 0.0,
                 "rejected": True,
             }
@@ -303,10 +296,10 @@ def score_clip_visually(
             )
             return {"funny_score": 0.0, "reason": "rejected: story arc too long to fit without chopping", "start_sec": 0.0, "rejected": True}
 
-        combined_score = round((score * 0.55) + (humor * 0.45), 2)
+        combined_score = round((score * 0.65) + (humor * 0.35), 2)
         logger.info(
             f"[cyan]Human-Watched Verified Clip ({used_model}) '{path.name}':[/cyan] "
-            f"Score={combined_score}/10 (Viral={score}, Humor={humor}) | Vibe={actual_vibe} | "
+            f"Score={combined_score}/10 (Viral={score}, Charm/Humor={humor}) | Vibe={actual_vibe} | "
             f"AdaptiveWindow={trim_start:.1f}s..{trim_start + trim_dur:.1f}s (dur={trim_dur:.1f}s / raw={dur:.1f}s) | "
             f"Action='{what_happens[:70]}'"
         )

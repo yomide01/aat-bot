@@ -27,13 +27,11 @@ def claim_issues(title: str, banner: str, topic: str, matching: int, total: int,
     issues: List[str] = []
     text = f"{title} {banner}".lower()
     if verified:
-        return issues  # every clip shows the concept, repeating it is truthful
+        return issues
     words = concept_words(topic)
     used = [w for w in words if w in text]
     if _norm(title).startswith(_norm(topic)[:30]) and _norm(topic):
         issues.append("the title just repeats the pre-chosen concept, but not every clip shows it")
-    # A single everyday word ("embarrassing") can be truthfully used; only a multi-word echo of the concept is suspicious.
-    # Subtler cases are handled by the independent AI fact-check against the real clip descriptions.
     if len(words) >= 2 and len(used) >= 2:
         issues.append(f"the title/banner claims the concept ({', '.join(used)}) but only {matching} of {total} clips actually show it")
     for m in COUNT_RE.finditer(title):
@@ -43,10 +41,20 @@ def claim_issues(title: str, banner: str, topic: str, matching: int, total: int,
     return issues
 
 
-VIBE_WORDS: Dict[str, str] = {"epic_fail": "EPIC FAILS", "hilarious": "FUNNY MOMENTS", "prank": "PRANKS", "football_skill": "FOOTBALL SKILLS",
-                              "sports_highlight": "SPORTS MOMENTS", "embarrassing": "CRINGE MOMENTS", "wild_crazy": "WILD MOMENTS",
-                              "instant_karma": "INSTANT KARMA", "cute_wholesome": "WHOLESOME MOMENTS", "plot_twist": "PLOT TWISTS",
-                              "genius_skill": "GENIUS MOVES"}
+VIBE_WORDS: Dict[str, str] = {
+    "epic_fail": "EPIC FAILS",
+    "hilarious": "FUNNY MOMENTS",
+    "prank": "PRANKS",
+    "football_skill": "FOOTBALL SKILLS",
+    "sports_highlight": "SPORTS MOMENTS",
+    "embarrassing": "AWKWARD MOMENTS",
+    "wild_crazy": "WILD MOMENTS",
+    "instant_karma": "INSTANT KARMA",
+    "cute_wholesome": "WHOLESOME MOMENTS",
+    "romantic_sweet": "SWEET MOMENTS",
+    "plot_twist": "PLOT TWISTS",
+    "genius_skill": "200 IQ MOVES",
+}
 
 
 def safe_packaging(niche_id: str, clips: List[dict], category_id: str) -> Dict:
@@ -58,7 +66,7 @@ def safe_packaging(niche_id: str, clips: List[dict], category_id: str) -> Dict:
     banner = VIBE_WORDS.get(dominant, "RANKED MOMENTS")
     label = str(top.get("rank_label") or top.get("punchline") or "the #1 moment").strip().rstrip(".")
     title = f"{len(clips)} Moments Ranked: #1 Is {label[:40]} #Shorts"
-    lines = [f"#{c.get('rank')} {c.get('rank_label', 'Moment')}: {c.get('what_happens') or c.get('title')}" for c in sorted(clips, key=lambda c: -int(c.get("rank", 0)))]
+    lines = [f"#{c.get('rank')} {c.get('rank_label', 'Moment')}: {c.get('what_happens') or c.get('title')}" for c in sorted(clips, key=lambda x: -int(x.get("rank", 0)))]
     desc = ("Ranked from #%d down to #1.\n\n👇 Which one was your favorite?\n\n🎬 RANKED BREAKDOWN:\n%s\n\n#Shorts #Ranking" % (len(clips), "\n".join(lines)))
     return {"video_title": title[:100], "banner_title": banner[:24], "description": desc, "comment_question": "Which one was your favorite?",
             "tags": ["Shorts", niche_id, "Ranking", "Viral Shorts"], "category_id": category_id}

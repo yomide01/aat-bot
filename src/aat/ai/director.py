@@ -18,12 +18,11 @@ class Director:
     Self-Learning Multimodal AI Content Creator, YouTube Shorts Algorithm Scientist & Ranking Director.
     Powered by the Gemini 3.8 Flash / 3.7 Flash / 3.6 Flash / 3.5 Flash Multimodal Pool
     (with `gemini-2.5-flash` as the dead-last emergency fallback).
-    - Audits every single video ever published on the channel (views, velocity views/hr, duration,
-      publish hour in WAT, Average View Duration, Average View Percentage, Likes %, Comments %,
-      Shares, Subscribers Gained, Shorts Feed vs Search traffic split, and US/NG/Global audience geography)
+    - Audits every single video ever published on the channel
     - Formulates genuinely adaptive, non-repetitive editorial, ranking, and packaging tactics
       derived from live channel data and the actual visual/audio story arcs of the clips
-    - Never repeats canned hooks, title formulas, or rigid templates.
+    - Adapts tone naturally to each sub-niche (comedy, thrill/skills, wholesome/cute, romantic, plot twist)
+      without forcing 'funny' labels onto non-comedic moments.
     """
 
     BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
@@ -40,6 +39,7 @@ class Director:
         "gym_fails": "17",
         "basketball_highlights": "17",
         "cute_moments": "15",
+        "romantic_moments": "22",
         "plot_twists": "24",
         "wedding_party_fails": "23",
         "work_fails": "23",
@@ -90,14 +90,8 @@ class Director:
         analytics_data: Dict[str, Any],
         used_titles: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
-        """
-        Adaptive Per-Video & Channel-Wide YouTube Shorts Intelligence Engine:
-        Studies EVERY published video on the channel plus YouTube Analytics API v2 reports
-        (retention %, traffic sources, audience geography, publish time in WAT, velocity)
-        and synthesizes a custom, non-repetitive strategy based on what the data actually shows.
-        """
         recent_videos = analytics_data.get("recent_videos") or []
-        ap.annotate_relative_performance(recent_videos)  # honest labels instead of invented "algorithm tiers"
+        ap.annotate_relative_performance(recent_videos)
         diag = ap.diagnose(analytics_data)
         report = analytics_data.get("report") or {}
         traffic_sources = analytics_data.get("traffic_sources") or []
@@ -136,7 +130,7 @@ class Director:
 
         facts = "\n".join(f"- {f}" for f in diag["findings"]) + "".join(f"\n- (caveat) {c}" for c in diag["caveats"])
         prompt = (
-            "You are the strategist for a small YouTube Shorts COMEDY compilation channel. Be honest, plain and brief.\n\n"
+            "You are the strategist for a YouTube Shorts ranking compilation channel. Be honest, plain and brief.\n\n"
             f"{ap.PLAYBOOK}\n\n"
             "=== FACTS COMPUTED FROM THE CHANNEL'S REAL DATA (never contradict these) ===\n"
             f"{facts}\n\n"
@@ -149,7 +143,7 @@ class Director:
             f"=== PREVIOUSLY USED TITLES (do not reuse their formulas or gimmicks) ===\n{past_titles_block}\n\n"
             "RULES: 1) Use ONLY the playbook and the data above. Never invent algorithm tiers, phases or view thresholds. "
             "2) Do not claim a best upload hour or best video length from so few videos. "
-            "3) Every video must be genuinely FUNNY, whatever the sub-niche. "
+            "3) Every video must be genuinely captivating and entertaining for its sub-niche (with natural light humor where it fits, never forced comedy on wholesome/romantic/skill clips). "
             "4) Never suggest fake errors or misleading details to bait comments; a genuine question about a real moment in the clips is fine. "
             "5) EVERY text field is ONE plain sentence, at most 140 characters, no jargon.\n\n"
             "Fill these fields:\n"
@@ -158,9 +152,9 @@ class Director:
             "`viral_vs_stalled_reason`: the most likely reason the best video beat the weakest, or say there is not enough data.\n"
             "`engagement_diagnosis`: what the likes/comments/shares/subscribers say, plus ONE genuine way to spark reactions today.\n"
             "`peak_timing_insight`: what can honestly be said about upload timing.\n"
-            "`ranking_tactic`: the order/arc for today's 5 clips so the funniest payoff lands where viewers are most likely still watching.\n"
+            "`ranking_tactic`: the order/arc for today's 5 clips so the strongest payoff lands where viewers are most likely still watching.\n"
             "`editing_pacing_sec`: seconds per clip between 8.0 and 11.5.\n"
-            "`packaging_directive`: how today's title should hook in the first words while staying TRUE to the clips.\n\n"
+            "`packaging_directive`: how today's title should hook in the first words while matching the true mood of the clips.\n\n"
             "Return strict JSON with exactly these keys: shadowban_or_seed_status, per_video_autopsy (list of "
             "{title, metrics, verdict}), viral_vs_stalled_reason, engagement_diagnosis, peak_timing_insight, "
             "ranking_tactic, editing_pacing_sec, packaging_directive."
@@ -201,9 +195,9 @@ class Director:
             "viral_vs_stalled_reason": "Too few videos to say why one beat another; keep testing one change at a time.",
             "engagement_diagnosis": next((x for x in f if x.startswith("Engagement")), "Engagement looks normal for the channel size."),
             "peak_timing_insight": "Not enough videos to judge the best upload hour.",
-            "ranking_tactic": "Open on the funniest visual, escalate, and save the biggest laugh for #1.",
+            "ranking_tactic": "Open on the most gripping visual, build momentum, and save the strongest payoff for #1.",
             "editing_pacing_sec": 9.5,
-            "packaging_directive": "Write a specific title that names the funniest moment shown and stays true to the clips.",
+            "packaging_directive": "Write a specific title that names the standout moment shown and matches the true vibe of the clips.",
             "like_rate_pct": round(like_rate, 2),
             "comment_rate_pct": round(comment_rate, 3),
             "active_model": "rules (AI unavailable)",
@@ -216,12 +210,6 @@ class Director:
         count: int = 5,
         strategy_directives: Optional[Dict[str, Any]] = None,
     ) -> List[Dict[str, Any]]:
-        """
-        Human-Editor Comparative Ranking Pass:
-        Uses the full visual + audio comprehension of each watched clip (`what_happens`, `story_arc`,
-        `audio_cue`, `standout_detail`, `why_rankworthy`) plus the adaptive channel strategy to
-        select and rank #5 down to #1 like an experienced human creator.
-        """
         if len(scored_pool) <= count:
             selected = list(scored_pool)
         else:
@@ -246,19 +234,19 @@ class Director:
         target_n = min(count, len(selected))
         prompt = (
             "You are an experienced human YouTube Shorts creator and video editor building today's ranking compilation.\n"
-            f"Sub-Niche: {subniche.get('label', subniche.get('id', 'Viral Moments'))}\n"
+            f"Sub-Niche: {subniche.get('label', subniche.get('id', 'Viral Moments'))} (Tone: {subniche.get('tone', 'adaptive')})\n"
             f"Today's Editorial Strategy: {tactic}\n"
             f"Target Lineup: {target_n} clips played in countdown order from #{target_n} down to #1.\n\n"
             "=== WATCHED CLIPS (WITH FULL VISUAL & AUDIO NOTES) ===\n"
             + "\n".join(pool_lines) + "\n\n"
             "Your job as the Human Ranking Director:\n"
             f"1. Select the {target_n} best, most distinct clips (never include two clips of the same subject).\n"
-            f"2. Rank them from #{target_n} down to #1 based on what ACTUALLY happens in each clip and how they flow together as a show:\n"
+            f"2. Rank them from #{target_n} down to #1 based on what ACTUALLY happens in each clip and how they flow together:\n"
             f"   - Rank #{target_n} (Played first): Needs immediate visual clarity in the first second so viewers are hooked.\n"
             "   - Middle Ranks: Build momentum, variety, and escalating reactions.\n"
-            "   - Rank #1: Delivers the most memorable, satisfying, or unbelievable climax in the lineup.\n"
+            "   - Rank #1: Delivers the most memorable, satisfying, heartwarming, or unbelievable climax in the lineup.\n"
             "3. For each rank, write `rank_label`: a sharp, natural 2-3 word human tag for the on-screen 1-5 list "
-            "(max 18 chars) that specifically captures that clip's real action or standout detail (never generic filler).\n\n"
+            "(max 18 chars) that specifically captures that clip's real action or standout detail.\n\n"
             "Return strict JSON:\n"
             "{\n"
             "  \"ranking\": [\n"
@@ -325,7 +313,7 @@ class Director:
         matching_count: int = 0,
         revision_notes: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
-        default_cat_id = self.CATEGORY_MAP.get(niche_id, "23")
+        default_cat_id = self.CATEGORY_MAP.get(niche_id, "24")
         strat = strategy_directives or {}
         past_titles_block = "\n".join(f"- {t}" for t in (used_titles or [])[:15]) or "None"
 
@@ -355,8 +343,8 @@ class Director:
             "1. Ground everything in the ACTUAL scenes, story arcs, audio cues, and standout details of the clips below.\n"
             "2. NEVER repeat or imitate any title structure or parenthetical suffix in `Previously Used Titles` "
             "(do NOT keep reusing '(Did #2 Rob #1?)' or '(Wait For #1!)').\n"
-            "3. Write `video_title` like a real human YouTube Shorts creator: you can spotlight the wildest specific moment "
-            "in the lineup (e.g., referencing what happens in #1 or #3) combined with the ranking theme so viewers immediately click.\n"
+            "3. Match the authentic mood of the clips: do NOT call the video 'Funny Moments' or 'Hilarious' unless the clips are genuinely comedy/fails/pranks! "
+            "If the clips are romantic, wholesome, cute, football skills, or 200 IQ moves, use language that fits their real vibe (with light, natural warmth or wit).\n"
             "4. Write `banner_title`: a clean, punchy 2-4 word top banner header (max 24 chars) that fits the exact vibe of these clips.\n"
             "5. Write `comment_question`: a natural, specific question about a real moment or detail in THIS video that makes viewers want to reply.\n"
             f"6. Today's Adaptive Packaging Note: {strat.get('packaging_directive', 'Be specific to the real clips and avoid repetitive templates.')}\n\n"
@@ -448,7 +436,6 @@ class Director:
         description: str,
         ranked_clips: List[Dict[str, Any]],
     ) -> Dict[str, Any]:
-        """Second, independent pass: does every claim in the title/banner/description hold for the clips that are really in the video?"""
         lines = "\n".join(
             f"#{c.get('rank')}: {c.get('what_happens') or c.get('title')} (evidence: {c.get('theme_evidence', '') or 'n/a'})"
             for c in sorted(ranked_clips, key=lambda x: -int(x.get("rank", 0)))
@@ -472,7 +459,6 @@ class Director:
 
     @staticmethod
     def _qa_unavailable(why: str) -> Dict[str, Any]:
-        """Honest result when QA could not run. (It used to return a made-up 8.5/10 'approved'.)"""
         return {"approved": None, "viral_score": None, "qa_ran": False, "missing_setup_ranks": [], "early_cut_ranks": [],
                 "boring_or_weak_ranks": [], "label_fixes": {}, "title_problems": [], "director_notes": f"QA did not run: {why}"}
 
@@ -482,15 +468,6 @@ class Director:
         expected_title: str = "",
         ranked_clips: Optional[List[Dict[str, Any]]] = None,
     ) -> Dict[str, Any]:
-        """
-        Active Self-Healing Director QA Gate:
-        Watches the entire compiled MP4 video (up to 95s at 360p @ 6fps + audio) and audits EVERY rank segment (#5 down to #1)
-        to verify:
-          1) `missing_setup_ranks`: Did any clip start too late so the viewer missed what caused the action/karma/fail?
-          2) `early_cut_ranks`: Did any clip cut off too early before the result/reaction finished?
-          3) `boring_or_weak_ranks`: Is any clip unfunny, dry, or boring?
-          4) `label_fixes`: Does every on-screen `rank_label` accurately reflect what the viewer actually sees?
-        """
         qa_dir = DATA_DIR / "qa_review_frames"
         qa_dir.mkdir(parents=True, exist_ok=True)
         proxy_video = qa_dir / f"{Path(video_path).stem}_director_qa.mp4"
@@ -509,7 +486,6 @@ class Director:
         media_parts = []
         if proxy_video.exists() and 1000 < proxy_video.stat().st_size < 12 * 1024 * 1024:
             b64_vid = base64.b64encode(proxy_video.read_bytes()).decode("utf-8")
-            # video_metadata.fps: default sampling is 1 frame/second, which misses quick payoffs and reactions
             media_parts.append({"inline_data": {"mime_type": "video/mp4", "data": b64_vid}, "video_metadata": {"fps": settings.GEMINI_QA_FPS}})
             proxy_video.unlink(missing_ok=True)
 
@@ -528,13 +504,13 @@ class Director:
             f"You are the ruthless Senior YouTube Shorts Director QA AI watching our finished compilation: '{expected_title}'.\n"
             f"{clips_manifest}\n"
             "Watch the full compiled video from start to finish and audit EVERY segment (#5 down to #1) strictly:\n"
-            "1. `missing_setup_ranks`: Did any segment start TOO LATE so the viewer could NOT see what happened at the beginning that caused the fail/karma/twist?\n"
+            "1. `missing_setup_ranks`: Did any segment start TOO LATE so the viewer could NOT see what happened at the beginning?\n"
             "2. `early_cut_ranks`: Did any segment cut off TOO EARLY at the end before the viewer could see the final result/payoff/reaction?\n"
-            "3. `boring_or_weak_ranks`: Did any segment feel boring, unfunny, confusing, or weak so it should be swapped out for a better reserve clip?\n"
+            "3. `boring_or_weak_ranks`: Did any segment feel dull, flat, confusing, or uninteresting for its sub-niche so it should be swapped out for a better reserve clip?\n"
             "4. `label_fixes`: If any rank's on-screen `Label` promises something that does not visually happen in that segment, provide a corrected 2-3 word label (e.g. `{\"1\": \"Instant Regret\"}`).\n\n"
             "5. `title_problems`: List every claim in the title '" + expected_title + "' that is NOT true of what you actually SAW and HEARD in this video "
-            "(wrong subject, wrong count, something that never happens). Empty list if the title is truthful.\n"
-            "6. Also LISTEN: judge laughter, reactions and comedic timing from the audio, not just the picture. A segment nobody would laugh at belongs in `boring_or_weak_ranks`.\n"
+            "(wrong subject, wrong count, calling non-funny clips 'funny', or something that never happens). Empty list if the title is truthful.\n"
+            "6. Also LISTEN: judge reactions, emotion, audio energy, and timing from the audio track as well as the picture.\n"
             "Return strict JSON:\n"
             "{\n"
             "  \"approved\": true,\n"
@@ -544,7 +520,7 @@ class Director:
             "  \"boring_or_weak_ranks\": [],\n"
             "  \"label_fixes\": {},\n"
             "  \"title_problems\": [],\n"
-            "  \"director_notes\": \"Concise 1-sentence human summary of the compilation's pacing and humor\"\n"
+            "  \"director_notes\": \"Concise 1-sentence human summary of the compilation's pacing and engagement\"\n"
             "}"
         )
         try:

@@ -1,33 +1,33 @@
 {
-  "niche": "animals",
-  "subniche_label": "Playful & Chaotic Pet Antics",
-  "seed_topic": "Ranking Unscripted Pet Moments Caught On Camera",
+  "niche": "plot_twists",
+  "subniche_label": "Unexpected Plot Twists Nobody Saw Coming",
+  "seed_topic": "Ranking Plot Twists Nobody Saw Coming",
   "analytics_overview": {
-    "subscribers": 8,
-    "total_views": 13726,
-    "total_videos": 6,
+    "subscribers": 10,
+    "total_views": 15555,
+    "total_videos": 7,
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 14123,
-        "watch_minutes": 3936,
+        "views": 14112,
+        "watch_minutes": 3935,
         "share_pct": 93.4
       },
       {
         "source": "YT_SEARCH",
-        "views": 768,
-        "watch_minutes": 160,
+        "views": 770,
+        "watch_minutes": 162,
         "share_pct": 5.1
       },
       {
         "source": "YT_CHANNEL",
-        "views": 104,
+        "views": 108,
         "watch_minutes": 20,
         "share_pct": 0.7
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 98,
+        "views": 97,
         "watch_minutes": 28,
         "share_pct": 0.6
       },
@@ -114,30 +114,54 @@
         "share_pct": 2.1
       }
     ],
-    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,613 views)",
+    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,617 views)",
     "published_videos": [
+      {
+        "id": "QKG1D8AN6Jc",
+        "title": "5 Moments Ranked: #1 Is Chandelier Cat #Shorts",
+        "published_wat": "2026-11-06 22:07 WAT",
+        "hour_wat": 22,
+        "day_of_week": "Friday",
+        "age_hours": 22.4,
+        "duration_sec": 54,
+        "views": 1474,
+        "engaged_views": 0,
+        "stayed_pct": 0.0,
+        "velocity_vph": 65.8,
+        "likes": 61,
+        "like_rate_pct": 4.14,
+        "comments": 4,
+        "comment_rate_pct": 0.271,
+        "avg_view_duration_sec": 0.0,
+        "avg_view_pct": 0.0,
+        "watch_minutes": 0,
+        "shares": 0,
+        "subs_gained": 0,
+        "algo_tier": "too new to judge (under 24h)",
+        "url": "https://www.youtube.com/shorts/QKG1D8AN6Jc"
+      },
       {
         "id": "6mE3zQhp1H8",
         "title": "5 Moments Ranked: #1 Is Puppy Lockdown #Shorts",
         "published_wat": "2026-11-05 04:27 WAT",
         "hour_wat": 4,
         "day_of_week": "Thursday",
-        "age_hours": 41.5,
+        "age_hours": 64.1,
         "duration_sec": 50,
-        "views": 1486,
+        "views": 1825,
         "engaged_views": 836,
         "stayed_pct": 66.1,
-        "velocity_vph": 35.8,
-        "likes": 35,
+        "velocity_vph": 28.5,
+        "likes": 43,
         "like_rate_pct": 2.36,
-        "comments": 1,
-        "comment_rate_pct": 0.067,
+        "comments": 2,
+        "comment_rate_pct": 0.11,
         "avg_view_duration_sec": 33.0,
         "avg_view_pct": 66.7,
         "watch_minutes": 471,
         "shares": 1,
         "subs_gained": 1,
-        "algo_tier": "5% above your median",
+        "algo_tier": "24% above your median",
         "url": "https://www.youtube.com/shorts/6mE3zQhp1H8"
       },
       {
@@ -146,7 +170,7 @@
         "published_wat": "2026-11-03 07:33 WAT",
         "hour_wat": 7,
         "day_of_week": "Tuesday",
-        "age_hours": 86.4,
+        "age_hours": 108.9,
         "duration_sec": 46,
         "views": 1308,
         "engaged_views": 727,
@@ -161,7 +185,7 @@
         "watch_minutes": 310,
         "shares": 0,
         "subs_gained": 0,
-        "algo_tier": "7% below your median",
+        "algo_tier": "11% below your median",
         "url": "https://www.youtube.com/shorts/-CrH8P1MdpQ"
       },
       {
@@ -170,22 +194,22 @@
         "published_wat": "2026-11-02 02:25 WAT",
         "hour_wat": 2,
         "day_of_week": "Monday",
-        "age_hours": 115.5,
+        "age_hours": 138.1,
         "duration_sec": 71,
-        "views": 1312,
+        "views": 1315,
         "engaged_views": 976,
         "stayed_pct": 74.6,
-        "velocity_vph": 18.2,
+        "velocity_vph": 18.3,
         "likes": 28,
         "like_rate_pct": 2.13,
         "comments": 0,
         "comment_rate_pct": 0.0,
         "avg_view_duration_sec": 27.0,
-        "avg_view_pct": 38.6,
+        "avg_view_pct": 38.5,
         "watch_minutes": 451,
         "shares": 0,
         "subs_gained": 0,
-        "algo_tier": "7% below your median",
+        "algo_tier": "11% below your median",
         "url": "https://www.youtube.com/shorts/teSfS3vls0w"
       },
       {
@@ -194,9 +218,9 @@
         "published_wat": "2026-11-01 13:49 WAT",
         "hour_wat": 13,
         "day_of_week": "Sunday",
-        "age_hours": 128.1,
+        "age_hours": 150.7,
         "duration_sec": 60,
-        "views": 1333,
+        "views": 1335,
         "engaged_views": 991,
         "stayed_pct": 74.3,
         "velocity_vph": 18.5,
@@ -205,11 +229,11 @@
         "comments": 0,
         "comment_rate_pct": 0.0,
         "avg_view_duration_sec": 25.0,
-        "avg_view_pct": 42.0,
+        "avg_view_pct": 42.1,
         "watch_minutes": 422,
         "shares": 0,
         "subs_gained": 1,
-        "algo_tier": "5% below your median",
+        "algo_tier": "9% below your median",
         "url": "https://www.youtube.com/shorts/FGb-Qwk3Yjg"
       },
       {
@@ -218,12 +242,12 @@
         "published_wat": "2026-10-29 23:50 WAT",
         "hour_wat": 23,
         "day_of_week": "Thursday",
-        "age_hours": 190.1,
+        "age_hours": 212.7,
         "duration_sec": 57,
-        "views": 3674,
+        "views": 3681,
         "engaged_views": 2271,
         "stayed_pct": 61.8,
-        "velocity_vph": 51.0,
+        "velocity_vph": 51.1,
         "likes": 56,
         "like_rate_pct": 1.52,
         "comments": 0,
@@ -233,7 +257,7 @@
         "watch_minutes": 1101,
         "shares": 0,
         "subs_gained": 1,
-        "algo_tier": "161% above your median",
+        "algo_tier": "150% above your median",
         "url": "https://www.youtube.com/shorts/lYsvH9X9tgI"
       },
       {
@@ -242,9 +266,9 @@
         "published_wat": "2026-10-28 19:15 WAT",
         "hour_wat": 19,
         "day_of_week": "Wednesday",
-        "age_hours": 218.7,
+        "age_hours": 241.2,
         "duration_sec": 52,
-        "views": 4613,
+        "views": 4617,
         "engaged_views": 3137,
         "stayed_pct": 68.0,
         "velocity_vph": 64.1,
@@ -257,172 +281,221 @@
         "watch_minutes": 1249,
         "shares": 0,
         "subs_gained": 5,
-        "algo_tier": "227% above your median",
+        "algo_tier": "213% above your median",
         "url": "https://www.youtube.com/shorts/aQeSmZ8ru9I"
       }
     ]
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel is actively distributed, with 93% of traffic coming directly from the Shorts feed.",
+    "shadowban_or_seed_status": "distributional health is normal, with 93% of views coming directly from the Shorts feed.",
     "per_video_autopsy": [
       {
+        "title": "5 Moments Ranked: #1 Is Chandelier Cat #Shorts",
+        "metrics": "1,474 views | 4.14% likes | 4 comments",
+        "verdict": "Under 24 hours old with a solid like rate, but still gathering distribution data."
+      },
+      {
         "title": "5 Moments Ranked: #1 Is Puppy Lockdown #Shorts",
-        "metrics": "1,486 views | 66.7% AVP | 2.36% likes",
-        "verdict": "Highest percentage viewed (66.7%), but overall reach remains average."
+        "metrics": "1,825 views | 2.36% likes | 2 comments | AVP 66.7%",
+        "verdict": "High retention held viewers well, but passive viewer behavior limited overall push."
       },
       {
         "title": "The Goalie Caught The Ball?! Ranking Football's Most Absurd Moments #Shorts",
-        "metrics": "1,308 views | 53.7% AVP | 1.61% likes",
-        "verdict": "Lower retention limited further distribution despite a targeted topic."
+        "metrics": "1,308 views | 1.61% likes | 0 comments | AVP 53.7%",
+        "verdict": "Average completion rate, but failed to provoke likes or comments."
       },
       {
         "title": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
-        "metrics": "1,312 views | 38.6% AVP | 2.13% likes",
-        "verdict": "A 71-second runtime combined with 38.6% retention slowed down reach."
+        "metrics": "1,315 views | 2.13% likes | 0 comments | AVP 38.5%",
+        "verdict": "Weak 38.5% retention caused viewers to swipe away before reaching the main payoff."
       },
       {
         "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
-        "metrics": "1,333 views | 42.0% AVP | 2.55% likes",
-        "verdict": "Decent like rate, but viewer retention was too low to expand distribution."
+        "metrics": "1,335 views | 2.55% likes | 0 comments | AVP 42.1%",
+        "verdict": "Low retention and zero engagement kept distribution flat."
       },
       {
         "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
-        "metrics": "3,674 views | 49.8% AVP | 1.52% likes",
-        "verdict": "Strong opening curiosity drove higher view counts than the channel median."
+        "metrics": "3,681 views | 1.52% likes | 0 comments | AVP 49.8%",
+        "verdict": "Intrigue title boosted views, but poor engagement stopped further reach."
       },
       {
         "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
-        "metrics": "4,613 views | 45.0% AVP | 0.78% likes",
-        "verdict": "Highest view count so far, though like conversion was very low."
+        "metrics": "4,617 views | 0.78% likes | 0 comments | AVP 45.0%",
+        "verdict": "Specific debate in title drove top view count, but extremely low like rate capped growth."
       }
     ],
-    "viral_vs_stalled_reason": "Top videos used high-curiosity concepts, but six uploads are not enough to confirm a final pattern.",
-    "engagement_diagnosis": "Low subscriber conversion means you should ask viewers a genuine question about which clip was best.",
-    "peak_timing_insight": "With only six videos published so far, it is impossible to determine an optimal upload hour.",
-    "ranking_tactic": "Put your second-best moment first to hook viewers immediately, then save your strongest moment for number one.",
+    "viral_vs_stalled_reason": "Specific curiosity hooks in titles beat repetitive formulas, though 7 videos provide only preliminary hints.",
+    "engagement_diagnosis": "Viewers stay but do not interact, so ask a genuine question about a close decision in the voiceover.",
+    "peak_timing_insight": "With only seven published videos, there is insufficient data to claim an optimal upload hour.",
+    "ranking_tactic": "Place a fast visual clip at #5, put the weaker clip at #3, and hold the visual payoff for #1.",
     "editing_pacing_sec": 9.5,
-    "packaging_directive": "Lead with a clear visual hook that accurately reflects the top moment without relying on repetitive formulas.",
-    "like_rate_pct": 1.53,
-    "comment_rate_pct": 0.007,
-    "active_model": "gemini-3.6-flash"
+    "packaging_directive": "Hook viewers with a genuine question about the main clip without using repetitive titling formats.",
+    "like_rate_pct": 1.79,
+    "comment_rate_pct": 0.039,
+    "active_model": "gemini-3.5-flash"
   },
   "viral_queries": [
-    "playful cat jump moment",
-    "dog funny wholesome reaction",
-    "chaotic pet moment caught on camera",
-    "adorable animal reaction"
+    "unexpected ending plot twist short",
+    "wait for the end plot twist",
+    "never let them know your next move",
+    "unexpected twist caught on camera"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@britaincat/video/7592657279116135698",
+      "url": "https://www.tiktok.com/@gollywoodfilms/video/7691361249354927382",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@cecexbrandon/video/7697783411825577229",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@hassanawanexplorer/video/7664533856766233863",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@lswbfa/video/7699342096947219734",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@ambershehzadi511/video/7656098775689170183",
+      "reason": "rejected: story arc too long to fit without chopping"
+    },
+    {
+      "url": "https://www.tiktok.com/@desiguyz001/video/7680944287541988639",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@lcminhlinh626/video/7681472182064565511",
+      "reason": "ERROR: [TikTok] 7681472182064565511: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@whatif.daily9/video/7702428408071998742",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@hkhctp/video/7703151407993490721",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@jerrycocotv5/video/7695723405097717012",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@suncat5k/video/7662476768145640711",
-      "reason": "ERROR: [TikTok] 7662476768145640711: Your IP address is blocked from accessing this post"
+      "url": "https://www.tiktok.com/@xtheromanempire/video/7683267888525970719",
+      "reason": "rejected: story arc too long to fit without chopping"
     },
     {
-      "url": "https://www.tiktok.com/@cutiefullcreatures/video/7680662215321455905",
+      "url": "https://www.tiktok.com/@funny_videos5797/video/7664628766991224087",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@animalsvised/video/7616232738101677330",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@neemocat/video/7466420006650236193",
+      "url": "https://www.tiktok.com/@ryann4_taule/video/7694786342399610130",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@siberianderpskies/video/7665611701517028622",
+      "url": "https://www.tiktok.com/@moviemasterrr/video/7616492722903436575",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@micah.tinoco/video/7607423768947920158",
+      "url": "https://www.tiktok.com/@moviesexpert01/video/7609221627032767766",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@lelubier29041321/video/7695059070012640525",
-      "reason": "ERROR: [TikTok] 7695059070012640525: Your IP address is blocked from accessing this post"
+      "url": "https://www.tiktok.com/@movieclips0085/video/7649092254669245726",
+      "reason": "ERROR: [TikTok] 7649092254669245726: Your IP address is blocked from accessing this post"
     },
     {
-      "url": "https://www.tiktok.com/@joeyhspam/video/7665406252595383583",
+      "url": "https://www.tiktok.com/@topcinema9/video/7604400728655858966",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@aichad045/video/7682383197006482721",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@irenic.7/video/7445061119720394030",
+      "url": "https://www.tiktok.com/@movieclipsproo/video/7678189304954309918",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@dailydosefuncutemoment/video/7651423000188701982",
-      "reason": "ERROR: [TikTok] 7651423000188701982: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@funnycute404/video/7670481628442922271",
+      "url": "https://www.tiktok.com/@movieclipsexported/video/7658790435770436877",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@happy2find/video/7663580114608786704",
+      "url": "https://www.tiktok.com/@reel.peace2/video/7618543265830194454",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@curious.laugh/video/7684635588149988629",
+      "reason": "ERROR: [TikTok] 7684635588149988629: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@kumro_comedy/video/7677993470128065813",
+      "reason": "ERROR: [TikTok] 7677993470128065813: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@funny.clips0022/video/7659688142991117598",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@team266aly/video/7676812674767818006",
+      "reason": "rejected: watch failed ('list' object has no attribute 'get')"
+    },
+    {
+      "url": "https://www.tiktok.com/@lilvee4life/video/7670924114718199061",
       "reason": "skipped or empty after yt-dlp match_filter"
     }
   ],
   "candidates": 30,
-  "scored": 6,
+  "scored": 5,
   "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "5 Moments Ranked: #1 Is Chandelier Cat #Shorts",
-  "packaging_guard": "fallback: The title implies all clips are ranked unscripted pet moments involving 'bailing cats' and 'chandelier swingers', but only clip #5 features a bailing cat and only clip #1 features a chandelier swinger.; The description opening states 'From dramatic flinches to a chandelier-swinging dinner guest', bu",
+  "final_title": "5 Moments Ranked: #1 Is The Hair Lift #Shorts",
+  "packaging_guard": "fallback: The title asks 'Why Is She Hanging By Her Braids?', but only clip #1 features someone hanging by their hair/braids, while the title implies this question applies to the entire ranking.; The description opening claims 'these endings took a turn nobody saw coming', but the packaging mentions specific ",
   "clips_matching_concept": "5/5",
   "qa_summary": {
     "qa_ran": true,
-    "viral_score": 9.2,
+    "viral_score": 9.5,
     "qa_rounds": 1,
     "self_healed": null,
-    "reviewed_by_model": "gemini-3.5-flash-lite"
+    "reviewed_by_model": "gemini-3-flash-preview"
   },
   "segments": [
     {
       "rank": 5,
-      "rank_label": "Failed Cat Jump",
-      "what_happens": "A white cat on a bathroom counter preps to jump a huge distance into a doorway, hesitates, and then dramatically bails out.",
+      "rank_label": "Glitch In Matrix",
+      "what_happens": "LaMelo Ball takes a practice shot then performs a series of bizarre, glitch-like movements before catching the ball.",
       "start_sec": 0.0,
-      "duration": 9.7,
-      "raw_duration": 9.703991
+      "duration": 12.2,
+      "raw_duration": 12.2
     },
     {
       "rank": 4,
-      "rank_label": "Lens Leaper",
-      "what_happens": "A black and white tuxedo cat sits, stares intently at the camera, then playfully jumps directly into the lens, covering it completely.",
+      "rank_label": "Argument Pivot",
+      "what_happens": "A woman, after realizing she's wrong in an argument, throws her bra, then surprisingly starts arm exercises with a resistance band, smiling.",
       "start_sec": 0.0,
-      "duration": 10.05,
-      "raw_duration": 10.053991
+      "duration": 10.75,
+      "raw_duration": 10.75
     },
     {
       "rank": 3,
-      "rank_label": "Flexible Feline",
-      "what_happens": "An orange and white cat contorts its body into various strange, flexible positions on a bar stool, looking at the camera with wide, bewildered eyes and sometimes its tongue slightly out.",
+      "rank_label": "Budget Shield",
+      "what_happens": "A couple prepares for a stylish transition, but the man hilariously uses a large metal plate as a prop.",
       "start_sec": 0.0,
-      "duration": 13.87,
-      "raw_duration": 13.866667
+      "duration": 12.89,
+      "raw_duration": 12.887007
     },
     {
       "rank": 2,
-      "rank_label": "Drama Queen",
-      "what_happens": "A person repeatedly tries to touch a tabby cat, but the cat dramatically flinches away each time, looking annoyed and swishing its tail.",
+      "rank_label": "The Real Thief",
+      "what_happens": "A person offers chocolate to strangers while a woman in a striped shirt follows, eventually stealing a stone bollard.",
       "start_sec": 0.0,
-      "duration": 11.27,
-      "raw_duration": 11.266667
+      "duration": 22.27,
+      "raw_duration": 22.266667
     },
     {
       "rank": 1,
-      "rank_label": "Chandelier Cat",
-      "what_happens": "An orange cat jumps from a high railing, grabs a chandelier, swings wildly, and eventually lands on the dining table below, startling a family eating dinner.",
+      "rank_label": "The Hair Lift",
+      "what_happens": "Two men prepare to weigh a woman in a large pan, but the reveal shows she is hanging by her hair.",
       "start_sec": 0.0,
-      "duration": 8.85,
-      "raw_duration": 8.845011
+      "duration": 21.01,
+      "raw_duration": 21.013991
     }
   ]
 }

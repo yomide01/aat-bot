@@ -1,5 +1,5 @@
 {
-  "status": "posting",
+  "status": "posted",
   "created_ts": 1794167749,
   "run_id": "42516765072",
   "artifact": "aat-pending",
@@ -1339,8 +1339,8 @@
   "category_id": "22",
   "video_name": "master_youtube_shorts.mp4",
   "tg_offset": 556777491,
-  "video_id": "",
-  "url": "",
-  "updated": "2026-11-08 20:26:35 UTC",
-  "updated_ts": 1794169595
+  "video_id": "Ihz-_DoSjPA",
+  "url": "https://www.youtube.com/shorts/Ihz-_DoSjPA",
+  "updated": "2026-11-08 20:26:44 UTC",
+  "updated_ts": 1794169604
 }

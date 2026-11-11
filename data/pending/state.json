@@ -1,5 +1,5 @@
 {
-  "status": "posting",
+  "status": "posted",
   "created_ts": 1794268519,
   "run_id": "42723376137",
   "artifact": "aat-pending",
@@ -1455,9 +1455,9 @@
   "category_id": "17",
   "video_name": "master_youtube_shorts.mp4",
   "tg_offset": 556777503,
-  "video_id": "",
-  "url": "",
-  "updated": "2026-11-11 10:50:16 UTC",
-  "updated_ts": 1794394216,
+  "video_id": "CoLD5eGGhVI",
+  "url": "https://www.youtube.com/shorts/CoLD5eGGhVI",
+  "updated": "2026-11-11 10:50:24 UTC",
+  "updated_ts": 1794394224,
   "paused_ts": 1794369595
 }

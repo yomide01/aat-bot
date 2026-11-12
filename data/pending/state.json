@@ -1,5 +1,5 @@
 {
-  "status": "awaiting",
+  "status": "rejected",
   "created_ts": 1794435202,
   "run_id": "43108509186",
   "artifact": "aat-pending",
@@ -1550,10 +1550,10 @@
   ],
   "category_id": "23",
   "video_name": "master_youtube_shorts.mp4",
-  "tg_offset": 556777503,
+  "tg_offset": 556777504,
   "video_id": "",
   "url": "",
-  "updated": "2026-11-12 18:04:15 UTC",
-  "updated_ts": 1794506655,
+  "updated": "2026-11-12 22:50:40 UTC",
+  "updated_ts": 1794523840,
   "paused_ts": 1794506655
 }

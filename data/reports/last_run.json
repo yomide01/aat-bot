@@ -1,538 +1,186 @@
 {
-  "niche": "work_fails",
-  "subniche_label": "Bad Day at Work Blunders",
-  "seed_topic": "Ranking People Having An Unforgettable Day At Work",
+  "niche": "skills_200iq",
+  "subniche_label": "200 IQ Moves & Dad Reflex Saves",
+  "seed_topic": "Ranking 200 IQ Moves & Split-Second Saves",
   "analytics_overview": {
-    "subscribers": 12,
-    "total_views": 18710,
-    "total_videos": 8,
-    "traffic_sources": [
-      {
-        "source": "SHORTS",
-        "views": 17810,
-        "watch_minutes": 5224,
-        "share_pct": 93.7
-      },
-      {
-        "source": "YT_SEARCH",
-        "views": 889,
-        "watch_minutes": 206,
-        "share_pct": 4.7
-      },
-      {
-        "source": "YT_CHANNEL",
-        "views": 147,
-        "watch_minutes": 31,
-        "share_pct": 0.8
-      },
-      {
-        "source": "YT_OTHER_PAGE",
-        "views": 119,
-        "watch_minutes": 36,
-        "share_pct": 0.6
-      },
-      {
-        "source": "EXT_URL",
-        "views": 16,
-        "watch_minutes": 6,
-        "share_pct": 0.1
-      },
-      {
-        "source": "NOTIFICATION",
-        "views": 9,
-        "watch_minutes": 3,
-        "share_pct": 0.0
-      },
-      {
-        "source": "SUBSCRIBER",
-        "views": 8,
-        "watch_minutes": 3,
-        "share_pct": 0.0
-      },
-      {
-        "source": "PLAYLIST",
-        "views": 6,
-        "watch_minutes": 1,
-        "share_pct": 0.0
-      },
-      {
-        "source": "NO_LINK_OTHER",
-        "views": 3,
-        "watch_minutes": 1,
-        "share_pct": 0.0
-      },
-      {
-        "source": "RELATED_VIDEO",
-        "views": 2,
-        "watch_minutes": 2,
-        "share_pct": 0.0
-      }
-    ],
-    "top_countries": [
-      {
-        "country": "US",
-        "views": 9817,
-        "watch_minutes": 2907,
-        "avg_view_pct": 50.2,
-        "share_pct": 74.0
-      },
-      {
-        "country": "ID",
-        "views": 836,
-        "watch_minutes": 222,
-        "avg_view_pct": 48.7,
-        "share_pct": 6.3
-      },
-      {
-        "country": "IN",
-        "views": 700,
-        "watch_minutes": 194,
-        "avg_view_pct": 50.5,
-        "share_pct": 5.3
-      },
-      {
-        "country": "GB",
-        "views": 569,
-        "watch_minutes": 167,
-        "avg_view_pct": 50.5,
-        "share_pct": 4.3
-      },
-      {
-        "country": "PH",
-        "views": 563,
-        "watch_minutes": 165,
-        "avg_view_pct": 46.8,
-        "share_pct": 4.2
-      },
-      {
-        "country": "BR",
-        "views": 275,
-        "watch_minutes": 68,
-        "avg_view_pct": 42.3,
-        "share_pct": 2.1
-      },
-      {
-        "country": "MY",
-        "views": 253,
-        "watch_minutes": 77,
-        "avg_view_pct": 51.6,
-        "share_pct": 1.9
-      },
-      {
-        "country": "AU",
-        "views": 246,
-        "watch_minutes": 76,
-        "avg_view_pct": 46.8,
-        "share_pct": 1.9
-      }
-    ],
-    "best_upload_window_wat": "2026-10-28 19:15 WAT ('Ranking The Craziest 200 IQ Moments That L...' -> 4,618 views)",
-    "published_videos": [
-      {
-        "id": "CoLD5eGGhVI",
-        "title": "5 Moments Ranked: #1 Is Lazy Spotter #Shorts",
-        "published_wat": "2026-11-11 11:50 WAT",
-        "hour_wat": 11,
-        "day_of_week": "Wednesday",
-        "age_hours": 11.2,
-        "duration_sec": 48,
-        "views": 1316,
-        "engaged_views": 0,
-        "stayed_pct": 0.0,
-        "velocity_vph": 117.5,
-        "likes": 29,
-        "like_rate_pct": 2.2,
-        "comments": 2,
-        "comment_rate_pct": 0.152,
-        "avg_view_duration_sec": 0.0,
-        "avg_view_pct": 0.0,
-        "watch_minutes": 0,
-        "shares": 0,
-        "subs_gained": 0,
-        "algo_tier": "too new to judge (under 24h)",
-        "url": "https://www.youtube.com/shorts/CoLD5eGGhVI"
-      },
-      {
-        "id": "QKG1D8AN6Jc",
-        "title": "5 Moments Ranked: #1 Is Chandelier Cat #Shorts",
-        "published_wat": "2026-11-06 22:07 WAT",
-        "hour_wat": 22,
-        "day_of_week": "Friday",
-        "age_hours": 120.9,
-        "duration_sec": 54,
-        "views": 3074,
-        "engaged_views": 2071,
-        "stayed_pct": 67.4,
-        "velocity_vph": 42.7,
-        "likes": 110,
-        "like_rate_pct": 3.58,
-        "comments": 9,
-        "comment_rate_pct": 0.293,
-        "avg_view_duration_sec": 29.0,
-        "avg_view_pct": 54.1,
-        "watch_minutes": 1022,
-        "shares": 5,
-        "subs_gained": 3,
-        "algo_tier": "81% above your median",
-        "url": "https://www.youtube.com/shorts/QKG1D8AN6Jc"
-      },
-      {
-        "id": "6mE3zQhp1H8",
-        "title": "5 Moments Ranked: #1 Is Puppy Lockdown #Shorts",
-        "published_wat": "2026-11-05 04:27 WAT",
-        "hour_wat": 4,
-        "day_of_week": "Thursday",
-        "age_hours": 162.6,
-        "duration_sec": 50,
-        "views": 2053,
-        "engaged_views": 1388,
-        "stayed_pct": 67.6,
-        "velocity_vph": 28.5,
-        "likes": 46,
-        "like_rate_pct": 2.24,
-        "comments": 2,
-        "comment_rate_pct": 0.097,
-        "avg_view_duration_sec": 34.0,
-        "avg_view_pct": 68.4,
-        "watch_minutes": 799,
-        "shares": 2,
-        "subs_gained": 2,
-        "algo_tier": "21% above your median",
-        "url": "https://www.youtube.com/shorts/6mE3zQhp1H8"
-      },
-      {
-        "id": "-CrH8P1MdpQ",
-        "title": "The Goalie Caught The Ball?! Ranking Football's Most Absurd Moments #Shorts",
-        "published_wat": "2026-11-03 07:33 WAT",
-        "hour_wat": 7,
-        "day_of_week": "Tuesday",
-        "age_hours": 207.5,
-        "duration_sec": 46,
-        "views": 1306,
-        "engaged_views": 728,
-        "stayed_pct": 55.7,
-        "velocity_vph": 18.1,
-        "likes": 21,
-        "like_rate_pct": 1.61,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 24.0,
-        "avg_view_pct": 53.7,
-        "watch_minutes": 310,
-        "shares": 0,
-        "subs_gained": 0,
-        "algo_tier": "23% below your median",
-        "url": "https://www.youtube.com/shorts/-CrH8P1MdpQ"
-      },
-      {
-        "id": "teSfS3vls0w",
-        "title": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
-        "published_wat": "2026-11-02 02:25 WAT",
-        "hour_wat": 2,
-        "day_of_week": "Monday",
-        "age_hours": 236.7,
-        "duration_sec": 71,
-        "views": 1322,
-        "engaged_views": 985,
-        "stayed_pct": 74.5,
-        "velocity_vph": 18.4,
-        "likes": 29,
-        "like_rate_pct": 2.19,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 27.0,
-        "avg_view_pct": 38.9,
-        "watch_minutes": 460,
-        "shares": 0,
-        "subs_gained": 0,
-        "algo_tier": "22% below your median",
-        "url": "https://www.youtube.com/shorts/teSfS3vls0w"
-      },
-      {
-        "id": "FGb-Qwk3Yjg",
-        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
-        "published_wat": "2026-11-01 13:49 WAT",
-        "hour_wat": 13,
-        "day_of_week": "Sunday",
-        "age_hours": 249.2,
-        "duration_sec": 60,
-        "views": 1336,
-        "engaged_views": 993,
-        "stayed_pct": 74.3,
-        "velocity_vph": 18.6,
-        "likes": 34,
-        "like_rate_pct": 2.54,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 25.0,
-        "avg_view_pct": 42.1,
-        "watch_minutes": 424,
-        "shares": 0,
-        "subs_gained": 1,
-        "algo_tier": "21% below your median",
-        "url": "https://www.youtube.com/shorts/FGb-Qwk3Yjg"
-      },
-      {
-        "id": "lYsvH9X9tgI",
-        "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
-        "published_wat": "2026-10-29 23:50 WAT",
-        "hour_wat": 23,
-        "day_of_week": "Thursday",
-        "age_hours": 311.2,
-        "duration_sec": 57,
-        "views": 3685,
-        "engaged_views": 2275,
-        "stayed_pct": 61.7,
-        "velocity_vph": 51.2,
-        "likes": 56,
-        "like_rate_pct": 1.52,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 28.0,
-        "avg_view_pct": 49.8,
-        "watch_minutes": 1104,
-        "shares": 0,
-        "subs_gained": 1,
-        "algo_tier": "117% above your median",
-        "url": "https://www.youtube.com/shorts/lYsvH9X9tgI"
-      },
-      {
-        "id": "aQeSmZ8ru9I",
-        "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
-        "published_wat": "2026-10-28 19:15 WAT",
-        "hour_wat": 19,
-        "day_of_week": "Wednesday",
-        "age_hours": 339.8,
-        "duration_sec": 52,
-        "views": 4618,
-        "engaged_views": 3139,
-        "stayed_pct": 68.0,
-        "velocity_vph": 64.1,
-        "likes": 36,
-        "like_rate_pct": 0.78,
-        "comments": 0,
-        "comment_rate_pct": 0.0,
-        "avg_view_duration_sec": 23.0,
-        "avg_view_pct": 45.0,
-        "watch_minutes": 1250,
-        "shares": 0,
-        "subs_gained": 5,
-        "algo_tier": "173% above your median",
-        "url": "https://www.youtube.com/shorts/aQeSmZ8ru9I"
-      }
-    ]
+    "subscribers": 0,
+    "total_views": 0,
+    "total_videos": 0,
+    "traffic_sources": [],
+    "top_countries": [],
+    "best_upload_window_wat": "",
+    "published_videos": []
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel is active in the Shorts feed with 94% feed traffic, showing zero signs of algorithmic suppression or a shadowban.",
-    "per_video_autopsy": [
-      {
-        "title": "5 Moments Ranked: #1 Is Lazy Spotter #Shorts",
-        "metrics": "1,316 views, 2.2% likes, 2 comments",
-        "verdict": "Too new to judge fairly, though initial view velocity is promising."
-      },
-      {
-        "title": "5 Moments Ranked: #1 Is Chandelier Cat #Shorts",
-        "metrics": "3,074 views, 3.58% likes, 9 comments, AVP 54.1%",
-        "verdict": "Strongest engagement and retention led to higher overall distribution."
-      },
-      {
-        "title": "5 Moments Ranked: #1 Is Puppy Lockdown #Shorts",
-        "metrics": "2,053 views, 2.24% likes, 2 comments, AVP 68.4%",
-        "verdict": "High retention kept distribution above average despite moderate likes."
-      },
-      {
-        "title": "The Goalie Caught The Ball?! Ranking Football's Most Absurd Moments #Shorts",
-        "metrics": "1,306 views, 1.61% likes, 0 comments, AVP 53.7%",
-        "verdict": "Low interaction rates hindered further reach despite decent retention."
-      },
-      {
-        "title": "5 Moments Ranked: #1 Is Grandma Tower Drop #Shorts",
-        "metrics": "1,322 views, 2.19% likes, 0 comments, AVP 38.9%",
-        "verdict": "Low overall completion rate caused views to stall quickly."
-      },
-      {
-        "title": "5 Moments Ranked: #1 Is Rink Wall Slide #Shorts",
-        "metrics": "1,336 views, 2.54% likes, 0 comments, AVP 42.1%",
-        "verdict": "Weak retention held back performance despite typical like ratios."
-      },
-      {
-        "title": "Ranking The Most Unbelievable Moments Caught On Camera (Wait For #1!) #Shorts",
-        "metrics": "3,685 views, 1.52% likes, 0 comments, AVP 49.8%",
-        "verdict": "Broad intrigue drove high initial distribution despite lower engagement."
-      },
-      {
-        "title": "Ranking The Craziest 200 IQ Moments That Look Like CGI (Did #2 Actually Rob #1?) #Shorts",
-        "metrics": "4,618 views, 0.78% likes, 0 comments, AVP 45.0%",
-        "verdict": "Curiosity title pulled heavy views, but low likes limited long-term reach."
-      }
-    ],
-    "viral_vs_stalled_reason": "Higher performing shorts benefited from stronger curiosity titles and higher viewer retention compared to stalled uploads.",
-    "engagement_diagnosis": "Low subscriber conversion signals weak viewer connection, which can be improved by asking viewers for their honest ranking.",
-    "peak_timing_insight": "With only eight videos published, there is not enough historical data to determine an optimal upload hour.",
-    "ranking_tactic": "Hook viewers instantly with your second-best clip at #5, then deliver the most jaw-dropping moment at #1 to reward watch time.",
+    "shadowban_or_seed_status": "The channel has no published videos yet, so YouTube is ready to test your first upload with a seed audience.",
+    "per_video_autopsy": [],
+    "viral_vs_stalled_reason": "There is not enough video data yet to compare top performance against weak performance.",
+    "engagement_diagnosis": "With zero current analytics, spark genuine comments today by asking viewers which clip surprised them the most.",
+    "peak_timing_insight": "Upload timing cannot be accurately measured yet because there are no published videos to analyze.",
+    "ranking_tactic": "Place your second-best clip at number five as an instant hook, then deliver your absolute best moment at number one.",
     "editing_pacing_sec": 9.5,
-    "packaging_directive": "Create a clear, intriguing title that accurately highlights the strongest clip without using deceptive claims.",
-    "like_rate_pct": 1.93,
-    "comment_rate_pct": 0.069,
+    "packaging_directive": "Start the title with the most shocking detail from your top clip to set an honest expectation immediately.",
+    "like_rate_pct": 0.0,
+    "comment_rate_pct": 0.0,
     "active_model": "gemini-3.5-flash"
   },
   "viral_queries": [
-    "bad day at work fail",
-    "delivery driver blunder caught on camera",
-    "workplace blunder caught on camera",
-    "construction fail moment"
+    "dad reflex save caught on camera",
+    "200 iq moment caught on camera",
+    "insane human skill viral",
+    "impossible trick shot reaction"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@wise6496/video/7679485231686110484",
+      "url": "https://www.tiktok.com/@overtime/video/7330801975304506666",
+      "reason": "ERROR: [TikTok] 7330801975304506666: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@overtime/video/7533118671258979597",
+      "reason": "ERROR: [TikTok] 7533118671258979597: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@unfilteredglobal/video/7611216603014876423",
+      "reason": "ERROR: [TikTok] 7611216603014876423: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@user9265362183619/video/7617839438088981791",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@.mwaya_/video/7701774680507583796",
-      "reason": "rejected: proxy encode failed"
-    },
-    {
-      "url": "https://www.tiktok.com/@highperformance.racing/video/7693505605826366742",
+      "url": "https://www.tiktok.com/@rmvyifgcjef/video/7615967266886225182",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@bigmfb21gang/video/7679507434494266655",
-      "reason": "rejected: viral=8.8 humor=8.2 engaging=True"
+      "url": "https://www.tiktok.com/@funnybabyclipss/video/7571213159340494102",
+      "reason": "ERROR: [TikTok] 7571213159340494102: Your IP address is blocked from accessing this post"
     },
     {
-      "url": "https://www.tiktok.com/@retrorestorer/video/7662061485538938134",
+      "url": "https://www.tiktok.com/@bejames330/video/7639761432820632846",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@kifagioo/video/7670951936450907412",
+      "url": "https://www.tiktok.com/@user7124142868388/video/7706352487292259606",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@corporategags/video/7611226780212481300",
-      "reason": "rejected: viral=8.8 humor=8.2 engaging=True"
-    },
-    {
-      "url": "https://www.tiktok.com/@s__man100/video/7705327122679680277",
+      "url": "https://www.tiktok.com/@itzaeroon/video/7555144518312545544",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@minute/video/7479464044517199134",
-      "reason": "rejected: viral=8.8 humor=8.2 engaging=True"
+      "url": "https://www.tiktok.com/@peter.douglas.tdv.07/video/7706228343720381718",
+      "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@mcnasty81/video/7481709237995965727",
-      "reason": "rejected: viral=8.8 humor=8.2 engaging=True"
+      "url": "https://www.tiktok.com/@footy_frenzy69/video/7519503548552416534",
+      "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@itsgoneviral/video/7509137625903582486",
+      "url": "https://www.tiktok.com/@funnyprank_usa/video/7626004235175398686",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@jiewcs2/video/7700408337212558600",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@theo66611/video/7699571228402584865",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@bork_bros/video/7627299484132838669",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@kona._000/video/7609967405032295711",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@blueryai2/video/7300764257606683950",
+      "url": "https://www.tiktok.com/@gonjutsu/video/7700246211298725138",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@sweetloveshortdrama/video/7680548304060648725",
-      "reason": "ERROR: [TikTok] 7680548304060648725: Video not available, status code 100004; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling "
-    },
-    {
-      "url": "https://www.tiktok.com/@utahisjaz/video/7586640283111148822",
+      "url": "https://www.tiktok.com/@paxton.clips2/video/7700585735405047047",
       "reason": "rejected: story arc too long to fit without chopping"
     },
     {
-      "url": "https://www.tiktok.com/@freedailyshorts/video/7674904005067164944",
-      "reason": "ERROR: [TikTok] 7674904005067164944: Video not available, status code 203008; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling "
-    },
-    {
-      "url": "https://www.tiktok.com/@lupochiropractic/video/7627236771855731981",
+      "url": "https://www.tiktok.com/@ridesharecoach/video/7668652587192831246",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@lemonycreative/video/7699060361877589270",
-      "reason": "rejected: viral=8.0 humor=3.0 engaging=True"
+      "url": "https://www.tiktok.com/@muskmuskedith/video/7661286924014996750",
+      "reason": "ERROR: [TikTok] 7661286924014996750: This post may not be comfortable for some audiences. Log in for access. Use --cookies-from-browser or --cookies for the aut"
     },
     {
-      "url": "https://www.tiktok.com/@lauravictoriaa8/video/7625195662249905430",
-      "reason": "ERROR: [TikTok] 7625195662249905430: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@shxitspodcastclips/video/7696525145678040333",
+      "url": "https://www.tiktok.com/@xhannahmarie/video/7640954924204936470",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@bigredsblueball/video/7637790331248856341",
+      "url": "https://www.tiktok.com/@thelaughterplanet/video/7584641262939163959",
+      "reason": "rejected: story arc too long to fit without chopping"
+    },
+    {
+      "url": "https://www.tiktok.com/@edits/video/7655356805341547797",
       "reason": "rejected: compilation/news edit"
     },
     {
-      "url": "https://www.tiktok.com/@crochetideas74/video/7704396550906170638",
+      "url": "https://www.tiktok.com/@bigmanschlatt/video/7687501924685417746",
+      "reason": "duration 28.6s outside bounds (5.0-28.0s)"
+    },
+    {
+      "url": "https://www.tiktok.com/@oneisnotalex/video/7667645696123751710",
+      "reason": "rejected: compilation/news edit"
+    },
+    {
+      "url": "https://www.tiktok.com/@nsk_football/video/7373499297855212833",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@builtbyjos3/video/7706039794014424333",
-      "reason": "skipped or empty after yt-dlp match_filter"
+      "url": "https://www.tiktok.com/@skill_c_ndf/video/7701782636951276808",
+      "reason": "ERROR: [TikTok] 7701782636951276808: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@elomarmaton/video/7699697835435920654",
+      "reason": "rejected: viral=8.8 humor=8.2 engaging=True"
     }
   ],
   "candidates": 30,
-  "scored": 6,
+  "scored": 4,
   "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "5 Moments Ranked: #1 Is Bear vs Amazon #Shorts",
-  "packaging_guard": "fallback: The title implies *all* delivery drivers and workers in the video had an unforgettable shift, but clips #4 and #5 do not show the workers having unforgettable days themselves (they just impact the customers' days), and clip #4 shows a store employee, not a delivery driver.; The description opening c",
-  "clips_matching_concept": "2/5",
+  "final_title": "4 Moments Ranked: #1 Is Double Vase Save #Shorts",
+  "packaging_guard": "fallback: The title implies a cat trying to break a vase twice, which only happens in clip #1, not across all clips.; The description opening mentions keeping 'kids (and one specific vase) safe', but the vase is only relevant to clip #1.; The description mentions 'Did you see the look the family gave that cat",
+  "clips_matching_concept": "4/4",
   "qa_summary": {
     "qa_ran": true,
-    "viral_score": 9.2,
-    "qa_rounds": 1,
-    "self_healed": null,
-    "reviewed_by_model": "gemini-3.5-flash"
+    "viral_score": 9.0,
+    "qa_rounds": 2,
+    "self_healed": true,
+    "reviewed_by_model": "gemini-2.5-flash"
   },
   "segments": [
     {
-      "rank": 5,
-      "rank_label": "Drive-By Toss",
-      "what_happens": "A delivery driver casually pulls up to a house and carelessly throws a package containing an iPhone from their car window onto the concrete driveway.",
-      "start_sec": 0.0,
-      "duration": 12.4,
-      "raw_duration": 12.398005
-    },
-    {
       "rank": 4,
-      "rank_label": "Caught Filming",
-      "what_happens": "A girl films herself in a store, then pans to a female worker who notices and stares directly at the camera, making the girl look away awkwardly and apologize.",
+      "rank_label": "Mid-Air Baby Catch",
+      "what_happens": "A baby in a pink onesie stands near a wall, then suddenly loses balance and falls forward, but her dad quickly catches her with a split-second reflex.",
       "start_sec": 0.0,
-      "duration": 11.47,
-      "raw_duration": 11.469002
+      "duration": 19.67,
+      "raw_duration": 19.667007
     },
     {
       "rank": 3,
-      "rank_label": "TV Box Drop",
-      "what_happens": "A delivery driver struggles to carry a large TV box to the porch, fumbles with it, and eventually drops it flat on the ground before walking away.",
+      "rank_label": "Leg Block Save",
+      "what_happens": "A baby attempts to crawl under a couch, but its dad quickly extends his leg to block the baby's path, preventing it from getting stuck.",
       "start_sec": 0.0,
-      "duration": 20.05,
-      "raw_duration": 20.052993
+      "duration": 15.07,
+      "raw_duration": 15.066667
     },
     {
       "rank": 2,
-      "rank_label": "Pajama Delivery",
-      "what_happens": "A delivery driver casually drops a package, which bounces several times, then steps on it before walking away, seemingly unfazed.",
+      "rank_label": "Trampoline Save",
+      "what_happens": "A dad demonstrates incredible reflexes, catching his daughter mid-fall from a trampoline, preventing a serious injury, while she remains momentarily dazed.",
       "start_sec": 0.0,
-      "duration": 15.38,
-      "raw_duration": 15.375
+      "duration": 8.9,
+      "raw_duration": 8.9
     },
     {
       "rank": 1,
-      "rank_label": "Bear vs Amazon",
-      "what_happens": "An Amazon delivery driver is warned by a homeowner about a bear near the gate, then sees the bear, and quickly decides to retreat.",
+      "rank_label": "Double Vase Save",
+      "what_happens": "A girl throws a basketball, nearly hitting a vase. After it wobbles, a mischievous cat repeatedly bats the vase, but the dad makes two incredible split-second saves.",
       "start_sec": 0.0,
-      "duration": 12.89,
-      "raw_duration": 12.887007
+      "duration": 15.12,
+      "raw_duration": 15.125
     }
   ]
 }

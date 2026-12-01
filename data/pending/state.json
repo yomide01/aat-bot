@@ -1,5 +1,5 @@
 {
-  "status": "awaiting",
+  "status": "expired",
   "created_ts": 1794605964,
   "run_id": "43510866437",
   "artifact": "aat-pending",
@@ -1541,7 +1541,7 @@
   "tg_offset": 556777504,
   "video_id": "",
   "url": "",
-  "updated": "2026-11-18 03:52:24 UTC",
-  "updated_ts": 1794973944,
+  "updated": "2026-12-01 05:55:40 UTC",
+  "updated_ts": 1796104540,
   "paused_ts": 1794973944
 }

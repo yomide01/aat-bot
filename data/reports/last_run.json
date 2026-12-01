@@ -1,7 +1,7 @@
 {
-  "niche": "skills_200iq",
-  "subniche_label": "200 IQ Moves & Dad Reflex Saves",
-  "seed_topic": "Ranking 200 IQ Moves & Split-Second Saves",
+  "niche": "wild_moments",
+  "subniche_label": "Unbelievable & Wild Moments Caught on Camera",
+  "seed_topic": "Ranking Unbelievable Moments Caught On Camera",
   "analytics_overview": {
     "subscribers": 0,
     "total_views": 0,
@@ -12,175 +12,25 @@
     "published_videos": []
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel has no published videos yet, so YouTube is ready to test your first upload with a seed audience.",
+    "shadowban_or_seed_status": "The channel is in a seed state awaiting its first upload to establish a baseline for distribution.",
     "per_video_autopsy": [],
-    "viral_vs_stalled_reason": "There is not enough video data yet to compare top performance against weak performance.",
-    "engagement_diagnosis": "With zero current analytics, spark genuine comments today by asking viewers which clip surprised them the most.",
-    "peak_timing_insight": "Upload timing cannot be accurately measured yet because there are no published videos to analyze.",
-    "ranking_tactic": "Place your second-best clip at number five as an instant hook, then deliver your absolute best moment at number one.",
+    "viral_vs_stalled_reason": "There is not enough data to compare performance because no videos have been published yet.",
+    "engagement_diagnosis": "No engagement data exists; ask viewers which of the five moments they found most impressive to spark a genuine reaction.",
+    "peak_timing_insight": "There is currently no data to support a specific upload time for this channel.",
+    "ranking_tactic": "Place the second most exciting clip first to hook viewers, then build up to the strongest payoff at the end.",
     "editing_pacing_sec": 9.5,
-    "packaging_directive": "Start the title with the most shocking detail from your top clip to set an honest expectation immediately.",
+    "packaging_directive": "Start the title with a clear description of the most surprising moment to ensure the hook matches the video content.",
     "like_rate_pct": 0.0,
     "comment_rate_pct": 0.0,
-    "active_model": "gemini-3.5-flash"
+    "active_model": "gemini-3-flash-preview"
   },
   "viral_queries": [
-    "dad reflex save caught on camera",
-    "200 iq moment caught on camera",
-    "insane human skill viral",
-    "impossible trick shot reaction"
+    "unbelievable moment caught on camera",
+    "if it wasnt filmed nobody would believe",
+    "crazy close call caught on camera",
+    "wild moment on camera"
   ],
-  "failures": [
-    {
-      "url": "https://www.tiktok.com/@overtime/video/7330801975304506666",
-      "reason": "ERROR: [TikTok] 7330801975304506666: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@overtime/video/7533118671258979597",
-      "reason": "ERROR: [TikTok] 7533118671258979597: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@unfilteredglobal/video/7611216603014876423",
-      "reason": "ERROR: [TikTok] 7611216603014876423: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@user9265362183619/video/7617839438088981791",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@rmvyifgcjef/video/7615967266886225182",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@funnybabyclipss/video/7571213159340494102",
-      "reason": "ERROR: [TikTok] 7571213159340494102: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@bejames330/video/7639761432820632846",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@user7124142868388/video/7706352487292259606",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@itzaeroon/video/7555144518312545544",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@peter.douglas.tdv.07/video/7706228343720381718",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@footy_frenzy69/video/7519503548552416534",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@funnyprank_usa/video/7626004235175398686",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@jiewcs2/video/7700408337212558600",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@theo66611/video/7699571228402584865",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@gonjutsu/video/7700246211298725138",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@paxton.clips2/video/7700585735405047047",
-      "reason": "rejected: story arc too long to fit without chopping"
-    },
-    {
-      "url": "https://www.tiktok.com/@ridesharecoach/video/7668652587192831246",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@muskmuskedith/video/7661286924014996750",
-      "reason": "ERROR: [TikTok] 7661286924014996750: This post may not be comfortable for some audiences. Log in for access. Use --cookies-from-browser or --cookies for the aut"
-    },
-    {
-      "url": "https://www.tiktok.com/@xhannahmarie/video/7640954924204936470",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@thelaughterplanet/video/7584641262939163959",
-      "reason": "rejected: story arc too long to fit without chopping"
-    },
-    {
-      "url": "https://www.tiktok.com/@edits/video/7655356805341547797",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@bigmanschlatt/video/7687501924685417746",
-      "reason": "duration 28.6s outside bounds (5.0-28.0s)"
-    },
-    {
-      "url": "https://www.tiktok.com/@oneisnotalex/video/7667645696123751710",
-      "reason": "rejected: compilation/news edit"
-    },
-    {
-      "url": "https://www.tiktok.com/@nsk_football/video/7373499297855212833",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@skill_c_ndf/video/7701782636951276808",
-      "reason": "ERROR: [TikTok] 7701782636951276808: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@elomarmaton/video/7699697835435920654",
-      "reason": "rejected: viral=8.8 humor=8.2 engaging=True"
-    }
-  ],
-  "candidates": 30,
-  "scored": 4,
-  "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "4 Moments Ranked: #1 Is Double Vase Save #Shorts",
-  "packaging_guard": "fallback: The title implies a cat trying to break a vase twice, which only happens in clip #1, not across all clips.; The description opening mentions keeping 'kids (and one specific vase) safe', but the vase is only relevant to clip #1.; The description mentions 'Did you see the look the family gave that cat",
-  "clips_matching_concept": "4/4",
-  "qa_summary": {
-    "qa_ran": true,
-    "viral_score": 9.0,
-    "qa_rounds": 2,
-    "self_healed": true,
-    "reviewed_by_model": "gemini-2.5-flash"
-  },
-  "segments": [
-    {
-      "rank": 4,
-      "rank_label": "Mid-Air Baby Catch",
-      "what_happens": "A baby in a pink onesie stands near a wall, then suddenly loses balance and falls forward, but her dad quickly catches her with a split-second reflex.",
-      "start_sec": 0.0,
-      "duration": 19.67,
-      "raw_duration": 19.667007
-    },
-    {
-      "rank": 3,
-      "rank_label": "Leg Block Save",
-      "what_happens": "A baby attempts to crawl under a couch, but its dad quickly extends his leg to block the baby's path, preventing it from getting stuck.",
-      "start_sec": 0.0,
-      "duration": 15.07,
-      "raw_duration": 15.066667
-    },
-    {
-      "rank": 2,
-      "rank_label": "Trampoline Save",
-      "what_happens": "A dad demonstrates incredible reflexes, catching his daughter mid-fall from a trampoline, preventing a serious injury, while she remains momentarily dazed.",
-      "start_sec": 0.0,
-      "duration": 8.9,
-      "raw_duration": 8.9
-    },
-    {
-      "rank": 1,
-      "rank_label": "Double Vase Save",
-      "what_happens": "A girl throws a basketball, nearly hitting a vase. After it wobbles, a mischievous cat repeatedly bats the vase, but the dad makes two incredible split-second saves.",
-      "start_sec": 0.0,
-      "duration": 15.12,
-      "raw_duration": 15.125
-    }
-  ]
+  "failures": [],
+  "candidates": 0,
+  "scored": 0
 }

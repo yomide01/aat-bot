@@ -1,7 +1,7 @@
 {
-  "niche": "wild_moments",
-  "subniche_label": "Unbelievable & Wild Moments Caught on Camera",
-  "seed_topic": "Ranking Unbelievable Moments Caught On Camera",
+  "niche": "funny_moments",
+  "subniche_label": "Pure Comedy & Contagious Laughter",
+  "seed_topic": "Ranking Clips With Unstoppable Contagious Laughter",
   "analytics_overview": {
     "subscribers": 0,
     "total_views": 0,
@@ -12,23 +12,23 @@
     "published_videos": []
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel is in a seed state awaiting its first upload to establish a baseline for distribution.",
+    "shadowban_or_seed_status": "The channel is currently in the initial seeding phase with no distribution data available yet.",
     "per_video_autopsy": [],
-    "viral_vs_stalled_reason": "There is not enough data to compare performance because no videos have been published yet.",
-    "engagement_diagnosis": "No engagement data exists; ask viewers which of the five moments they found most impressive to spark a genuine reaction.",
-    "peak_timing_insight": "There is currently no data to support a specific upload time for this channel.",
-    "ranking_tactic": "Place the second most exciting clip first to hook viewers, then build up to the strongest payoff at the end.",
+    "viral_vs_stalled_reason": "There is not enough data to compare video performance at this time.",
+    "engagement_diagnosis": "Engagement is currently zero; ask viewers which specific moment they found most impressive to start a natural conversation.",
+    "peak_timing_insight": "There is no data to support a specific upload time yet.",
+    "ranking_tactic": "Start with the second-best clip to hook viewers, then show clips 5, 4, and 3, saving the strongest payoff for the finale.",
     "editing_pacing_sec": 9.5,
-    "packaging_directive": "Start the title with a clear description of the most surprising moment to ensure the hook matches the video content.",
+    "packaging_directive": "Open with a specific, high-stakes question about the top moment to ensure the title is both honest and captivating.",
     "like_rate_pct": 0.0,
     "comment_rate_pct": 0.0,
     "active_model": "gemini-3-flash-preview"
   },
   "viral_queries": [
-    "unbelievable moment caught on camera",
-    "if it wasnt filmed nobody would believe",
-    "crazy close call caught on camera",
-    "wild moment on camera"
+    "contagious laughter funny moment",
+    "try not to laugh viral clip",
+    "unexpected funny moment caught on camera",
+    "hilarious reaction video"
   ],
   "failures": [],
   "candidates": 0,

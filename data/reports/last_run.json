@@ -1,7 +1,7 @@
 {
-  "niche": "wild_moments",
-  "subniche_label": "Unbelievable & Wild Moments Caught on Camera",
-  "seed_topic": "Ranking Unbelievable Moments Caught On Camera",
+  "niche": "epic_fails",
+  "subniche_label": "Epic Fails & Instant Regret",
+  "seed_topic": "Ranking Epic Fails & Instant Regret Moments",
   "analytics_overview": {
     "subscribers": 0,
     "total_views": 0,
@@ -12,23 +12,23 @@
     "published_videos": []
   },
   "strategy": {
-    "shadowban_or_seed_status": "There is no shadowban; the channel has zero uploads and is waiting for its initial seed audience test.",
+    "shadowban_or_seed_status": "There is no shadowban, and YouTube will test your first Shorts against a small audience to measure viewer response.",
     "per_video_autopsy": [],
-    "viral_vs_stalled_reason": "There is not enough performance data yet to compare top-performing videos against stalled ones.",
-    "engagement_diagnosis": "Zero engagement data exists yet, so ask a genuine question about the top-ranked clip to spark natural viewer comments.",
-    "peak_timing_insight": "Upload timing cannot be measured without publishing history, so focus on consistent posting instead of ideal hours.",
-    "ranking_tactic": "Hook viewers immediately with an energetic clip at number five and save the funniest, highest-payoff moment for number one.",
-    "editing_pacing_sec": 9.5,
-    "packaging_directive": "Write a title that reveals the number one moment's core twist truthfully without resorting to misleading clickbait.",
+    "viral_vs_stalled_reason": "There is not enough data to compare performance since no videos have been published yet.",
+    "engagement_diagnosis": "With zero data yet, ask viewers a genuine question about which clip amazed them most to spark real comments.",
+    "peak_timing_insight": "Upload timing cannot be measured or optimized yet because there are no published videos to analyze.",
+    "ranking_tactic": "Start with a strong quick hook at clip five and build up to the most surprising payoff at clip one.",
+    "editing_pacing_sec": 9.0,
+    "packaging_directive": "Focus the title on the most impressive clip using natural language rather than repetitive numbered formulas.",
     "like_rate_pct": 0.0,
     "comment_rate_pct": 0.0,
     "active_model": "gemini-3.6-flash"
   },
   "viral_queries": [
-    "unbelievable moment caught on camera",
-    "if it wasnt filmed nobody would believe",
-    "crazy close call caught on camera",
-    "wild moment on camera"
+    "epic fail caught on camera",
+    "instant regret fail moment",
+    "funny slip and fall fail",
+    "what could go wrong fail"
   ],
   "failures": [],
   "candidates": 0,

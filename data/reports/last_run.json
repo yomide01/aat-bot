@@ -1,7 +1,7 @@
 {
-  "niche": "epic_fails",
-  "subniche_label": "Epic Fails & Instant Regret",
-  "seed_topic": "Ranking Epic Fails & Instant Regret Moments",
+  "niche": "crazy_moments",
+  "subniche_label": "Jaw-Dropping Stunts & Close Calls",
+  "seed_topic": "Ranking Crazy Stunts & Split-Second Saves",
   "analytics_overview": {
     "subscribers": 0,
     "total_views": 0,
@@ -12,23 +12,23 @@
     "published_videos": []
   },
   "strategy": {
-    "shadowban_or_seed_status": "There is no shadowban, and YouTube will test your first Shorts against a small audience to measure viewer response.",
+    "shadowban_or_seed_status": "The channel has zero published videos, so YouTube is ready to test initial uploads with seed audiences.",
     "per_video_autopsy": [],
-    "viral_vs_stalled_reason": "There is not enough data to compare performance since no videos have been published yet.",
-    "engagement_diagnosis": "With zero data yet, ask viewers a genuine question about which clip amazed them most to spark real comments.",
-    "peak_timing_insight": "Upload timing cannot be measured or optimized yet because there are no published videos to analyze.",
-    "ranking_tactic": "Start with a strong quick hook at clip five and build up to the most surprising payoff at clip one.",
+    "viral_vs_stalled_reason": "There is not enough video performance data yet to compare viral and stalled performance.",
+    "engagement_diagnosis": "With no views yet, spark real engagement by asking viewers to vote for their favorite moment in the comments.",
+    "peak_timing_insight": "Upload timing cannot be evaluated without viewer analytics, so focus first on clip quality and strong hooks.",
+    "ranking_tactic": "Place an energetic hook at number five and save the most dramatic visual surprise for the number one spot.",
     "editing_pacing_sec": 9.0,
-    "packaging_directive": "Focus the title on the most impressive clip using natural language rather than repetitive numbered formulas.",
+    "packaging_directive": "Start the title with an intriguing question that accurately previews the actual climax of the video.",
     "like_rate_pct": 0.0,
     "comment_rate_pct": 0.0,
     "active_model": "gemini-3.6-flash"
   },
   "viral_queries": [
-    "epic fail caught on camera",
-    "instant regret fail moment",
-    "funny slip and fall fail",
-    "what could go wrong fail"
+    "insane stunt caught on camera",
+    "crazy parkour jump moment",
+    "1 in a million luck caught on camera",
+    "extreme reflex save"
   ],
   "failures": [],
   "candidates": 0,

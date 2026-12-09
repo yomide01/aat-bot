@@ -1,7 +1,7 @@
 {
-  "niche": "instant_karma",
-  "subniche_label": "Instant Karma & Showboating Backfires",
-  "seed_topic": "Ranking Instant Karma Moments Caught On Camera",
+  "niche": "epic_fails",
+  "subniche_label": "Epic Fails & Instant Regret",
+  "seed_topic": "Ranking Epic Fails & Instant Regret Moments",
   "analytics_overview": {
     "subscribers": 0,
     "total_views": 0,
@@ -12,58 +12,25 @@
     "published_videos": []
   },
   "strategy": {
-    "shadowban_or_seed_status": "The channel is new with no performance history, so reach depends entirely on initial viewer retention.",
+    "shadowban_or_seed_status": "There is no shadowban, and the channel simply needs its first uploads to begin seed audience testing.",
     "per_video_autopsy": [],
-    "viral_vs_stalled_reason": "There is not enough video data yet to compare performance between uploads.",
-    "engagement_diagnosis": "With zero views to analyze, spark reactions by asking viewers if they agree with the top spot.",
-    "peak_timing_insight": "There is no data to determine a best upload hour, so publish consistently when ready.",
-    "ranking_tactic": "Start with a fast visual hook at clip five and save the most impressive moment for the final reveal.",
-    "editing_pacing_sec": 8.5,
-    "packaging_directive": "State the core topic clearly and describe the top clip truthfully without misleading claims.",
+    "viral_vs_stalled_reason": "There is not enough data to compare performance yet because no Shorts have been published.",
+    "engagement_diagnosis": "With zero baseline data, spark reactions by asking viewers to pick their favorite real moment in the comments.",
+    "peak_timing_insight": "Without video data, no optimal upload hour exists and content quality remains the primary driver of reach.",
+    "ranking_tactic": "Hook viewers immediately with an energetic fifth clip and save the most unbelievable highlight for the final reveal.",
+    "editing_pacing_sec": 9.5,
+    "packaging_directive": "Lead with the exact action in the main highlight to create an honest hook that accurately sets viewer expectations.",
     "like_rate_pct": 0.0,
     "comment_rate_pct": 0.0,
-    "active_model": "gemini-3.6-flash"
+    "active_model": "gemini-3.5-flash"
   },
   "viral_queries": [
-    "instant karma fail caught on camera",
-    "showboating gone wrong",
-    "prank backfire instant karma",
-    "cocky celebration fail"
+    "epic fail caught on camera",
+    "instant regret fail moment",
+    "funny slip and fall fail",
+    "what could go wrong fail"
   ],
-  "failures": [
-    {
-      "url": "https://www.tiktok.com/@top540987/video/7627154548313853206",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@karencam34/video/7603958008737025294",
-      "reason": "ERROR: [TikTok] 7603958008737025294: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@seawarning/video/7600708373553630495",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@just.jello0/video/7681392496924069141",
-      "reason": "ERROR: [TikTok] 7681392496924069141: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@hope.every/video/7623070707534122270",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@y.pictures/video/7531995543224978706",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@petsfunnytimes/video/7614443988539559199",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@.dash.cam.videos/video/7621584472542334238",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    }
-  ],
-  "candidates": 9,
-  "scored": 1
+  "failures": [],
+  "candidates": 0,
+  "scored": 0
 }

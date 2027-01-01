@@ -8,6 +8,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from aat.core import state_store, token_store
 from aat.core.config import settings
+from aat.orchestrator.approval import authorization_code
 from aat.posting import youtube
 from aat.telegram.format import build_started_message
 
@@ -27,45 +28,37 @@ class FakeRemote:
 
 class Persistence(unittest.TestCase):
     def setUp(self):
-        self.remote = FakeRemote()
-        tmp = Path(tempfile.mkdtemp()) / "tokens.json"
+        self.tmp = Path(tempfile.mkdtemp()) / "tokens.json"
         self.patches = [
             mock.patch.object(settings, "YOUTUBE_CLIENT_SECRET", "client-secret"),
             mock.patch.object(settings, "GITHUB_TOKEN", "gh"),
             mock.patch.object(settings, "YOUTUBE_REFRESH_TOKEN", "env-refresh"),
             mock.patch.object(settings, "YOUTUBE_ACCESS_TOKEN", "env-access"),
-            mock.patch.object(token_store, "LOCAL_TOKEN_FILE", tmp),
-            mock.patch.object(state_store, "read_text", self.remote.read),
-            mock.patch.object(state_store, "write_text", self.remote.write),
+            mock.patch.object(token_store, "LOCAL_TOKEN_FILE", self.tmp),
+            mock.patch.object(state_store, "write_text", side_effect=AssertionError("the login must never be committed")),
             mock.patch("httpx.Client", side_effect=RuntimeError("no network in tests")),
         ]
         for p in self.patches:
             p.start()
         self.addCleanup(lambda: [p.stop() for p in self.patches])
 
-    def test_new_login_is_saved_encrypted_on_the_state_branch(self):
+    def test_new_login_is_saved_encrypted_in_the_local_file_only(self):
         token_store.save_tokens({"access_token": "A1", "refresh_token": "R1"})
-        stored = self.remote.files[token_store.REMOTE_TOKEN_PATH]
-        self.assertNotIn("R1", stored)                       # never readable in the public repo
-        self.assertEqual(token_store.remote_tokens()["refresh_token"], "R1")
-
-    def test_unchanged_refresh_token_does_not_create_a_commit_every_run(self):
-        token_store.save_tokens({"access_token": "A1", "refresh_token": "R1"})
-        token_store.save_tokens({"access_token": "A2", "refresh_token": "R1"})
-        self.assertEqual(self.remote.writes, 1)
-        token_store.save_tokens({"access_token": "A3", "refresh_token": "R2"})
-        self.assertEqual(self.remote.writes, 2)
-
-    def test_next_run_on_a_fresh_machine_gets_the_newest_login_first(self):
-        token_store.save_tokens({"access_token": "A1", "refresh_token": "R1"})
-        token_store.LOCAL_TOKEN_FILE.unlink()                # simulate a brand-new runner
+        self.assertNotIn("R1", self.tmp.read_text())
         self.assertEqual(token_store.load_tokens()["refresh_token"], "R1")
         self.assertEqual(token_store.refresh_candidates(), ["R1", "env-refresh"])
-        self.assertEqual(token_store.refresh_candidates("R1"), ["R1", "env-refresh"])   # no duplicates
+        self.assertEqual(token_store.refresh_candidates("R1"), ["R1", "env-refresh"])
 
     def test_repository_secret_still_works_when_nothing_was_saved(self):
         self.assertEqual(token_store.refresh_candidates(), ["env-refresh"])
         self.assertEqual(token_store.load_tokens()["refresh_token"], "env-refresh")
+
+
+class Code(unittest.TestCase):
+    def test_code_or_whole_redirect_address(self):
+        self.assertEqual(authorization_code("http://localhost/?state=x&code=4%2F0Ab&scope=y"), "4/0Ab")
+        self.assertEqual(authorization_code(" 4%2F0Ab "), "4/0Ab")
+        self.assertEqual(authorization_code("4/0Ab"), "4/0Ab")
 
 
 class FakeHttp:

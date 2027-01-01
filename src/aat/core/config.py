@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings
 
@@ -26,13 +27,13 @@ class Settings(BaseSettings):
     # YouTube Data API v3 (OAuth)
     YOUTUBE_CLIENT_ID: str = ""
     YOUTUBE_CLIENT_SECRET: str = ""
-    YOUTUBE_REDIRECT_URI: str = "https://yomide01.github.io/callback"
+    YOUTUBE_REDIRECT_URI: str = ""  # empty = http://localhost
     YOUTUBE_ACCESS_TOKEN: str = ""
     YOUTUBE_REFRESH_TOKEN: str = ""
 
     # GitHub (state storage between runs)
     GITHUB_TOKEN: str = ""
-    GITHUB_REPO: str = "yomide01/aat-bot"
+    GITHUB_REPO: str = os.environ.get("GITHUB_REPOSITORY", "")  # owner/name; set automatically in GitHub Actions
     STATE_BRANCH: str = "bot-state"  # pending-video state, run reports and model health live here, not on main
 
     # Telegram (approval and co-pilot)

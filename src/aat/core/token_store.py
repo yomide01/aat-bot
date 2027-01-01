@@ -1,6 +1,7 @@
-"""Secure OAuth token store for YouTube Channel publishing.
-Uses local PyNaCl SecretBox encryption (untracked by git) and GitHub Actions Encrypted Secrets.
-Never commits token files to the repository so the repo is 100% safe when public."""
+"""OAuth token store for YouTube publishing.
+
+The login is kept in one encrypted file that git ignores. In GitHub Actions the workflows carry that file from run to run
+with the Actions cache, so it is never committed to the repository, which may be public."""
 import base64
 import hashlib
 import json
@@ -12,7 +13,6 @@ from aat.core.config import DATA_DIR, settings
 from aat.core.logger import logger
 
 LOCAL_TOKEN_FILE = DATA_DIR / "private" / "youtube_tokens.json"
-REMOTE_TOKEN_PATH = "data/private/youtube_tokens.json"  # on the bot-state branch; encrypted, useless without the client secret
 
 
 def _box(secret_override: str = "") -> Optional[SecretBox]:
@@ -32,17 +32,8 @@ def _decrypt(raw: str) -> Optional[Dict[str, Any]]:
         return None
 
 
-def remote_tokens(github_token: str = "") -> Optional[Dict[str, Any]]:
-    """The newest tokens saved by any previous run (GitHub Actions secrets cannot be updated by a running workflow)."""
-    from aat.core.state_store import read_text
-    try:
-        return _decrypt(read_text(REMOTE_TOKEN_PATH, github_token or settings.GITHUB_TOKEN) or "")
-    except Exception:
-        return None
-
-
 def refresh_candidates(explicit: str = "") -> list:
-    """Every refresh token worth trying, best first: explicit, newest saved on the state branch, local cache, repository secret."""
+    """Every refresh token worth trying, best first: explicit, the saved login, the repository secret."""
     out: list = []
     local = None
     box = _box()
@@ -51,7 +42,7 @@ def refresh_candidates(explicit: str = "") -> list:
             local = _decrypt(LOCAL_TOKEN_FILE.read_text(encoding="utf-8"))
         except Exception:
             local = None
-    for t in (explicit, (remote_tokens() or {}).get("refresh_token"), (local or {}).get("refresh_token"), settings.YOUTUBE_REFRESH_TOKEN):
+    for t in (explicit, (local or {}).get("refresh_token"), settings.YOUTUBE_REFRESH_TOKEN):
         if t and t not in out:
             out.append(t)
     return out
@@ -70,12 +61,7 @@ def load_tokens(github_token: str = "") -> Optional[Dict[str, Any]]:
         except Exception:
             pass
 
-    # 2. Newest tokens saved on the state branch by a previous run
-    remote = remote_tokens(github_token)
-    if remote and (remote.get("refresh_token") or remote.get("access_token")):
-        return remote
-
-    # 3. Fall back to GitHub Actions Secrets injected via environment variables
+    # 2. Fall back to GitHub Actions Secrets injected via environment variables
     if settings.YOUTUBE_REFRESH_TOKEN or settings.YOUTUBE_ACCESS_TOKEN:
         return {
             "access_token": settings.YOUTUBE_ACCESS_TOKEN,
@@ -93,19 +79,8 @@ def save_tokens(tokens: Dict[str, Any], github_token: str = "") -> None:
         LOCAL_TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
         LOCAL_TOKEN_FILE.write_text(payload, encoding="utf-8")
 
-    # 2. Keep the newest refresh token on the state branch so the next run (a fresh machine) can use it.
-    #    Written only when it changed, so this does not create a commit per run.
     gh_tok = github_token or settings.GITHUB_TOKEN
-    if box and gh_tok and tokens.get("refresh_token"):
-        try:
-            from aat.core.state_store import write_text
-            if (remote_tokens(gh_tok) or {}).get("refresh_token") != tokens["refresh_token"]:
-                blob = base64.b64encode(box.encrypt(json.dumps(tokens).encode("utf-8"))).decode("ascii")
-                write_text(REMOTE_TOKEN_PATH, json.dumps({"blob": blob}), gh_tok, "chore(state): update YouTube login")
-        except Exception as exc:
-            logger.warning(f"Could not save the YouTube login to the state branch: {exc}")
-
-    # 3. If a Personal Access Token is available, also sync directly to GitHub Actions Secrets
+    # 2. If a Personal Access Token is available, also sync directly to GitHub Actions Secrets
     if gh_tok and settings.GITHUB_REPO:
         try:
             headers = {"Authorization": f"Bearer {gh_tok}", "Accept": "application/vnd.github+json"}

@@ -46,7 +46,17 @@ docs/                  architecture, Gemini models, operations
 
 Runtime state (pending video, run reports, model health) is stored on the `bot-state` branch so this branch stays clean.
 
-## Quick start
+## Install your own copy
+
+1. Click **Use this template** (or fork) on GitHub. Each copy uses its own keys, channel and state.
+2. Get a [Gemini API key](https://aistudio.google.com/apikey), create a Telegram bot with @BotFather, and note your chat ID.
+3. In Google Cloud, enable the YouTube Data and YouTube Analytics APIs and create an OAuth client (type **Web application**)
+   with `http://localhost` as an authorised redirect address.
+4. Add the values as [repository secrets](docs/operations.md), then enable the workflows in the **Actions** tab
+   (GitHub switches scheduled workflows off in forks).
+5. Send `/login` to your bot to connect your YouTube channel, then run **Daily Run**.
+
+## Quick start (on your own computer)
 
 ```bash
 pip install -e ".[dev]"          # Python 3.12+, ffmpeg on PATH

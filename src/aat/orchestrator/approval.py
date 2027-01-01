@@ -9,6 +9,7 @@ Handles:
    background watcher wakeup whenever a Short is awaiting approval.
 5. One-time Google/YouTube OAuth code exchange via Telegram commands (`/youtube THECODE`, `/login`, `/status`, `/reset`).
 """
+from urllib.parse import parse_qs, unquote, urlsplit
 import io
 import json
 import os
@@ -133,8 +134,9 @@ def youtube_login_instructions() -> str:
         "▶️ ONE-TIME YOUTUBE CHANNEL CONNECTION:\n"
         "1. Open this link and select your YouTube channel:\n"
         f"{url}\n\n"
-        "2. Copy the command shown on the callback page and send it here:\n"
-        "/youtube THECODE"
+        "2. After you approve, copy the whole address from your browser's address bar "
+        "(the page itself may fail to load, that is fine) and send it here:\n"
+        "/youtube THEADDRESS"
     )
 
 
@@ -142,10 +144,18 @@ def login_instructions() -> str:
     return youtube_login_instructions()
 
 
+def authorization_code(text: str) -> str:
+    """The code from what the user sent: the code itself, or the whole address Google redirected to."""
+    text = text.strip()
+    if text.lower().startswith(("http://", "https://")):
+        return parse_qs(urlsplit(text).query).get("code", [""])[0]
+    return unquote(text)
+
+
 def connect_youtube(code: str, token: str) -> str:
     client = YouTubeShortsClient()
     try:
-        res = client.exchange_code_for_token(code.strip())
+        res = client.exchange_code_for_token(authorization_code(code))
     except Exception as exc:
         return f"❌ YouTube login failed: {exc}"
     access = res.get("access_token")

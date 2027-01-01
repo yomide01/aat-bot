@@ -86,7 +86,7 @@ class YouTubeShortsClient:
     ):
         self.client_id = client_id or settings.YOUTUBE_CLIENT_ID
         self.client_secret = client_secret or settings.YOUTUBE_CLIENT_SECRET
-        self.redirect_uri = redirect_uri or settings.YOUTUBE_REDIRECT_URI or "https://yomide01.github.io/callback"
+        self.redirect_uri = redirect_uri or settings.YOUTUBE_REDIRECT_URI or "http://localhost"
         saved = load_tokens("") or {}
         self.access_token = access_token or saved.get("access_token") or settings.YOUTUBE_ACCESS_TOKEN
         self.refresh_token = refresh_token or saved.get("refresh_token") or settings.YOUTUBE_REFRESH_TOKEN

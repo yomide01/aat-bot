@@ -1,7 +1,7 @@
 {
-  "niche": "instant_karma",
-  "subniche_label": "Instant Karma & Showboating Backfires",
-  "seed_topic": "Ranking Instant Karma Moments Caught On Camera",
+  "niche": "crazy_moments",
+  "subniche_label": "Jaw-Dropping Stunts & Close Calls",
+  "seed_topic": "Ranking Crazy Stunts & Split-Second Saves",
   "analytics_overview": {
     "subscribers": 0,
     "total_views": 0,
@@ -12,175 +12,146 @@
     "published_videos": []
   },
   "strategy": {
-    "shadowban_or_seed_status": "There is no shadowban, and distribution will begin as soon as new Shorts are tested with an initial audience.",
+    "shadowban_or_seed_status": "No published Shorts to analyse yet.",
     "per_video_autopsy": [],
-    "viral_vs_stalled_reason": "There is not enough video data yet to compare performance between viral and stalled uploads.",
-    "engagement_diagnosis": "With no analytics yet, ask a genuine question about a real moment in the clips to spark natural viewer comments.",
-    "peak_timing_insight": "Upload timing is a minor factor and cannot be measured accurately without published video analytics.",
-    "ranking_tactic": "Put the second-best clip first as an instant hook, then place the absolute best moment at clip five for the final payoff.",
+    "viral_vs_stalled_reason": "Too few videos to say why one beat another; keep testing one change at a time.",
+    "engagement_diagnosis": "Engagement looks normal for the channel size.",
+    "peak_timing_insight": "Not enough videos to judge the best upload hour.",
+    "ranking_tactic": "Open on the most gripping visual, build momentum, and save the strongest payoff for #1.",
     "editing_pacing_sec": 9.5,
-    "packaging_directive": "Start the title with a bold, truthful claim about the top moment without using fake tricks or misleading clickbait.",
+    "packaging_directive": "Write a specific title that names the standout moment shown and matches the true vibe of the clips.",
     "like_rate_pct": 0.0,
     "comment_rate_pct": 0.0,
-    "active_model": "gemini-3.6-flash"
+    "active_model": "rules (AI unavailable)"
   },
   "viral_queries": [
-    "instant karma fail caught on camera",
-    "showboating gone wrong",
-    "prank backfire instant karma",
-    "cocky celebration fail"
+    "insane stunt caught on camera",
+    "crazy parkour jump moment",
+    "1 in a million luck caught on camera",
+    "extreme reflex save"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@aifunnytok/video/7569311494756699423",
+      "url": "https://www.tiktok.com/@lainey_and_ben/video/7321108377583586593",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@australiancommunitymedia/video/7187630371373075713",
+      "url": "https://www.tiktok.com/@itsnickholiday/video/7512928449955155246",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@karencam57/video/7585197277497609502",
+      "url": "https://www.tiktok.com/@nancysolisss/video/7504906474150317354",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@cp24breakingnews/video/7553337620453920018",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@houseofhighlights/video/7410915032608902430",
-      "reason": "ERROR: [TikTok] 7410915032608902430: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@clipsy.mike/video/7575335006499851551",
-      "reason": "ERROR: [TikTok] 7575335006499851551: This post may not be comfortable for some audiences. Log in for access. Use --cookies-from-browser or --cookies for the aut"
-    },
-    {
-      "url": "https://www.tiktok.com/@momomikyvt/video/7170700969678769414",
-      "reason": "ERROR: [TikTok] 7170700969678769414: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@karen.cam00/video/7575550434828389687",
-      "reason": "ERROR: [TikTok] 7575550434828389687: Your IP address is blocked from accessing this post"
-    },
-    {
-      "url": "https://www.tiktok.com/@cosh.report/video/7350415717134535982",
+      "url": "https://www.tiktok.com/@onlythemostviral/video/7206818687712775470",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@lukecanhoop/video/7507700839486704926",
+      "url": "https://www.tiktok.com/@marlonwebb/video/7440552133335715118",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@casualscorner_/video/7331839928248077601",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@combatsportcity/video/7362746545625779489",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@ladbible/video/7420188278046969120",
-      "reason": "skipped: max 1 clip per creator (ladbible)"
-    },
-    {
-      "url": "https://www.tiktok.com/@houseofhighlights/video/7504689073349528874",
-      "reason": "rejected: viral=7.5 humor=8.0 engaging=True"
-    },
-    {
-      "url": "https://www.tiktok.com/@inthesport.co/video/7359302123596631329",
-      "reason": "rejected: viral=7.5 humor=8.0 engaging=True"
-    },
-    {
-      "url": "https://www.tiktok.com/@ozzymanreviews/video/7439564978874584328",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@thatufcfan_/video/7618747774070230286",
+      "url": "https://www.tiktok.com/@ryancarter170/video/6939434004634471682",
       "reason": "compilation title rejected"
     },
     {
-      "url": "https://www.tiktok.com/@bigdinereauxx/video/7660660468851281183",
-      "reason": "rejected: viral=7.5 humor=7.0 engaging=True"
+      "url": "https://www.tiktok.com/@jason.nms/video/7127356800697142574",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
     },
     {
-      "url": "https://www.tiktok.com/@fightnightclip/video/7441768834345815339",
+      "url": "https://www.tiktok.com/@oswaldbillybarthomeul/video/7539991903983439117",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@tmz/video/7555660183469329719",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@ironchinned/video/7340374921974992133",
+      "url": "https://www.tiktok.com/@pius_television/video/7428115680693587205",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@knockzmma/video/7304811409597123882",
+      "url": "https://www.tiktok.com/@_theparanormalchic/video/7302117870748699950",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@cmsera/video/7577342904998333709",
+      "url": "https://www.tiktok.com/@kayla.g21/video/7455828557701451054",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@szclipz11/video/7393436214428290346",
-      "reason": "ERROR: [TikTok] 7393436214428290346: Your IP address is blocked from accessing this post"
+      "url": "https://www.tiktok.com/@insaneshayne/video/7496237497878465834",
+      "reason": "rejected: proxy encode failed"
     },
     {
-      "url": "https://www.tiktok.com/@tmz/video/7387099825730358574",
+      "url": "https://www.tiktok.com/@afvofficial/video/7504393647048199470",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@clip_crafters1/video/7632383469800246546",
+      "url": "https://www.tiktok.com/@amanda_jane_nailartist/video/7332261065624948001",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@litchi_76_/video/7257229915496418586",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@rkpranks/video/7282425291622911265",
+      "url": "https://www.tiktok.com/@ben.cante/video/6869049513705835781",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@khedoori/video/6782293379586854150",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@espn/video/7475437858916945182",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@guinnessworldrecords/video/7462727053243174176",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@unilad/video/7511386784056478998",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@ksloadedvibes/video/7274154618018450694",
+      "reason": "ERROR: [TikTok] 7274154618018450694: You do not have permission to view this post. Log into an account that has access. Use --cookies-from-browser or --cookies "
+    },
+    {
+      "url": "https://www.tiktok.com/@crazygames/video/7543248623811808544",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@954fastpitchtv/video/7271801631656643871",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@quinncomedian/video/7489838905437555990",
-      "reason": "ERROR: [TikTok] 7489838905437555990: Video not available, status code 10231; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling o"
+      "url": "https://www.tiktok.com/@extremeofficial/video/7437571123786698016",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@whistle/video/6821919575295282437",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@surprisesinlife808/video/7565850648420371742",
+      "reason": "skipped or empty after yt-dlp match_filter"
+    },
+    {
+      "url": "https://www.tiktok.com/@ethaneggnog/video/7620687938040466718",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@funnycatbehavior1/video/7567326398684122382",
+      "reason": "skipped or empty after yt-dlp match_filter"
     }
   ],
   "candidates": 30,
-  "scored": 4,
-  "video": "/home/runner/work/aat-bot/aat-bot/data/output/master_youtube_shorts.mp4",
-  "final_title": "4 Moments Ranked: #1 Is Dunk Tank Karma #Shorts",
-  "packaging_guard": "fallback: The description opening states 'From referees forcing cocky players to wear tiny caps to carnival workers taking revenge, these humbling moments backfired fast', but carnival workers are not taking revenge in clip #1 (it is a person inside the dunk tank, not a carnival worker).; the title/banner cla",
-  "clips_matching_concept": "4/4",
-  "qa_summary": {
-    "qa_ran": true,
-    "viral_score": 9.2,
-    "qa_rounds": 1,
-    "self_healed": null,
-    "reviewed_by_model": "gemini-2.5-flash"
-  },
-  "segments": [
-    {
-      "rank": 4,
-      "rank_label": "Showboat Penalty",
-      "what_happens": "A football player sits down on the ball to show off, and the referee immediately penalizes him with a yellow card and makes him wear a small cap on his head.",
-      "start_sec": 0.0,
-      "duration": 13.6,
-      "raw_duration": 26.466667
-    },
-    {
-      "rank": 3,
-      "rank_label": "Bush Dive Fail",
-      "what_happens": "A man attempts to spear or tackle his mate into a bush, but misjudges and flies headfirst into the bushes himself.",
-      "start_sec": 0.0,
-      "duration": 12.8,
-      "raw_duration": 22.975986
-    },
-    {
-      "rank": 2,
-      "rank_label": "Poolside Wipeout",
-      "what_happens": "A woman aggressively sprints along the poolside to win a swimming race, but slips and wipes out comically into the water while the man calmly wins.",
-      "start_sec": 0.0,
-      "duration": 16.28,
-      "raw_duration": 16.277007
-    },
-    {
-      "rank": 1,
-      "rank_label": "Dunk Tank Karma",
-      "what_happens": "A young man at a carnival dunk tank tries to hit the target, insults the person inside, misses, and gets instantly dunked by the person inside triggering his own trap.",
-      "start_sec": 0.0,
-      "duration": 11.82,
-      "raw_duration": 11.818957
-    }
-  ]
+  "scored": 0
 }

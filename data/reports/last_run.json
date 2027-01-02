@@ -1,7 +1,7 @@
 {
-  "niche": "crazy_moments",
-  "subniche_label": "Jaw-Dropping Stunts & Close Calls",
-  "seed_topic": "Ranking Crazy Stunts & Split-Second Saves",
+  "niche": "embarrassing_moments",
+  "subniche_label": "Awkward & Embarrassing Moments Caught on Camera",
+  "seed_topic": "Ranking Awkward Moments Caught On Camera",
   "analytics_overview": {
     "subscribers": 0,
     "total_views": 0,
@@ -25,130 +25,130 @@
     "active_model": "rules (AI unavailable)"
   },
   "viral_queries": [
-    "insane stunt caught on camera",
-    "crazy parkour jump moment",
-    "1 in a million luck caught on camera",
-    "extreme reflex save"
+    "embarrassing moment caught on camera",
+    "people dying inside moment",
+    "awkward public fail moment",
+    "premature celebration fail"
   ],
   "failures": [
     {
-      "url": "https://www.tiktok.com/@lainey_and_ben/video/7321108377583586593",
+      "url": "https://www.tiktok.com/@ranklol01/video/7512066200323640582",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@itsnickholiday/video/7512928449955155246",
+      "url": "https://www.tiktok.com/@escapepoddeepcuts/video/7723770590989012237",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@nancysolisss/video/7504906474150317354",
+      "url": "https://www.tiktok.com/@954dagoat/video/7641702006444346638",
       "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
     },
     {
-      "url": "https://www.tiktok.com/@cp24breakingnews/video/7553337620453920018",
+      "url": "https://www.tiktok.com/@theonlybootz/video/7613239985910615319",
+      "reason": "ERROR: [TikTok] 7613239985910615319: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@fart_ab/video/7618703595252239638",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@onlythemostviral/video/7206818687712775470",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@marlonwebb/video/7440552133335715118",
-      "reason": "skipped or empty after yt-dlp match_filter"
-    },
-    {
-      "url": "https://www.tiktok.com/@ryancarter170/video/6939434004634471682",
-      "reason": "compilation title rejected"
-    },
-    {
-      "url": "https://www.tiktok.com/@jason.nms/video/7127356800697142574",
+      "url": "https://www.tiktok.com/@afvofficial/video/7712140923609566477",
       "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
     },
     {
-      "url": "https://www.tiktok.com/@oswaldbillybarthomeul/video/7539991903983439117",
-      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
-    },
-    {
-      "url": "https://www.tiktok.com/@tmz/video/7555660183469329719",
+      "url": "https://www.tiktok.com/@jackthetileruk/video/7693234385256074518",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@pius_television/video/7428115680693587205",
+      "url": "https://www.tiktok.com/@meatxgodgaming/video/7724358613401128205",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@_theparanormalchic/video/7302117870748699950",
+      "url": "https://www.tiktok.com/@str3am.vault/video/7712211926587182357",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@kayla.g21/video/7455828557701451054",
+      "url": "https://www.tiktok.com/@fakekittyb/video/7695881010558356749",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@toniandryanpodcast/video/7426539381428686088",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@mustbefunnytv/video/7624220726446296342",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@adrianoaljanabi/video/7337764747229596961",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@the.specials.official/video/7623865905533062402",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@sleepwithhorror/video/7276288403455413536",
+      "reason": "ERROR: [TikTok] 7276288403455413536: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@idk_lizz1y/video/7617643993521868053",
+      "reason": "ERROR: [TikTok] 7617643993521868053: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@teknosshop3/video/7705496592270249234",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@insaneshayne/video/7496237497878465834",
-      "reason": "rejected: proxy encode failed"
-    },
-    {
-      "url": "https://www.tiktok.com/@afvofficial/video/7504393647048199470",
+      "url": "https://www.tiktok.com/@yourboymoyo/video/6915463724526505217",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@amanda_jane_nailartist/video/7332261065624948001",
+      "url": "https://www.tiktok.com/@btw_makimaa/video/7709780727465856269",
+      "reason": "duration 28.0s outside bounds (5.0-28.0s)"
+    },
+    {
+      "url": "https://www.tiktok.com/@kjshswzz/video/7584740666647923999",
       "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
     },
     {
-      "url": "https://www.tiktok.com/@litchi_76_/video/7257229915496418586",
+      "url": "https://www.tiktok.com/@dean.cinema/video/7724307837794471207",
+      "reason": "ERROR: [TikTok] 7724307837794471207: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@hdpr.tv/video/7517425352528907550",
+      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+    },
+    {
+      "url": "https://www.tiktok.com/@jour.media.hub/video/7598285804221304086",
+      "reason": "ERROR: [TikTok] 7598285804221304086: Your IP address is blocked from accessing this post"
+    },
+    {
+      "url": "https://www.tiktok.com/@simplyfoodbyty/video/7654599055363869966",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@ben.cante/video/6869049513705835781",
-      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
+      "url": "https://www.tiktok.com/@abcnews/video/7718955787967646990",
+      "reason": "skipped news/tabloid channel"
     },
     {
-      "url": "https://www.tiktok.com/@khedoori/video/6782293379586854150",
-      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
-    },
-    {
-      "url": "https://www.tiktok.com/@espn/video/7475437858916945182",
-      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
-    },
-    {
-      "url": "https://www.tiktok.com/@guinnessworldrecords/video/7462727053243174176",
-      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
-    },
-    {
-      "url": "https://www.tiktok.com/@unilad/video/7511386784056478998",
-      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
-    },
-    {
-      "url": "https://www.tiktok.com/@ksloadedvibes/video/7274154618018450694",
-      "reason": "ERROR: [TikTok] 7274154618018450694: You do not have permission to view this post. Log into an account that has access. Use --cookies-from-browser or --cookies "
-    },
-    {
-      "url": "https://www.tiktok.com/@crazygames/video/7543248623811808544",
-      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
-    },
-    {
-      "url": "https://www.tiktok.com/@954fastpitchtv/video/7271801631656643871",
+      "url": "https://www.tiktok.com/@roeofhearts/video/6819227159811378434",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@extremeofficial/video/7437571123786698016",
+      "url": "https://www.tiktok.com/@jontaejontae/video/7364892470724889899",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@whistle/video/6821919575295282437",
-      "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
-    },
-    {
-      "url": "https://www.tiktok.com/@surprisesinlife808/video/7565850648420371742",
+      "url": "https://www.tiktok.com/@hospicenursejulie/video/7161612707521760558",
       "reason": "skipped or empty after yt-dlp match_filter"
     },
     {
-      "url": "https://www.tiktok.com/@ethaneggnog/video/7620687938040466718",
+      "url": "https://www.tiktok.com/@karseliz/video/7476295619334753591",
       "reason": "rejected: watch failed (Gemini model pool exhausted (gemini-3.1-flash-lite:Client error '401 Unauthorized' for url 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401))"
     },
     {
-      "url": "https://www.tiktok.com/@funnycatbehavior1/video/7567326398684122382",
+      "url": "https://www.tiktok.com/@official_jaythekid/video/7315888863053122862",
       "reason": "skipped or empty after yt-dlp match_filter"
     }
   ],
